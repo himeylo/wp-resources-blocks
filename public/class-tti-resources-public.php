@@ -149,7 +149,7 @@ class TTI_Resources_Public {
 	    global $post;
 
 	    $settings = array(
-	        'custom_post_type' => 'exopite-portfolio',
+	        'custom_post_type' => 'resource',
 	        'templates_dir' => 'templates',
 	    );
 
