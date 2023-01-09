@@ -13,7 +13,7 @@
  * @package           TTI_Resources
  *
  * @wordpress-plugin
- * Plugin Name:       TTI Resources plugin
+ * Plugin Name:       TTI Resources
  * Plugin URI:        https://github.com/ttitamu/tti-resources
  * Description:       Creates the custom post types, taxonomies, and templates for Resources
  * Version:           1.0.0
