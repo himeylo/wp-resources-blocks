@@ -160,10 +160,15 @@ class TTI_Resources_Public {
 
 	    }
 
+
+			if ( $settings['custom_post_type'] == is_post_type_archive() ) {
+
+					return $this->locate_template( $template, $settings, 'archive' );
+						// $archive_template = dirname( __FILE__ ) . '/post-type-template.php';
+			}
+
 	    return $template;
 	}
-
-
 
 
 }
