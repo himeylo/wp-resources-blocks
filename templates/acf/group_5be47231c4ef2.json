@@ -54,17 +54,17 @@
                 "id": ""
             },
             "taxonomy": "resource_format",
-            "field_type": "checkbox",
-            "add_term": 0,
+            "add_term": 1,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
+            "field_type": "checkbox",
             "multiple": 0,
             "allow_null": 0
         },
         {
-            "key": "field_5bfc4753bf168",
-            "label": "Focus",
+            "key": "field_5bfc482d1e784",
+            "label": "Focus Area",
             "name": "focus",
             "aria-label": "",
             "type": "taxonomy",
@@ -76,58 +76,12 @@
                 "class": "",
                 "id": ""
             },
-            "taxonomy": "focus",
-            "field_type": "checkbox",
+            "taxonomy": "focus-area",
             "add_term": 1,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "multiple": 0,
-            "allow_null": 0
-        },
-        {
-            "key": "field_5bfc47df93b7f",
-            "label": "Geography",
-            "name": "geography",
-            "aria-label": "",
-            "type": "taxonomy",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "33",
-                "class": "",
-                "id": ""
-            },
-            "taxonomy": "geography",
             "field_type": "checkbox",
-            "add_term": 1,
-            "save_terms": 1,
-            "load_terms": 1,
-            "return_format": "object",
-            "multiple": 0,
-            "allow_null": 0
-        },
-        {
-            "key": "field_5bfc482d1e784",
-            "label": "Topic",
-            "name": "topic",
-            "aria-label": "",
-            "type": "taxonomy",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "33",
-                "class": "",
-                "id": ""
-            },
-            "taxonomy": "topic",
-            "field_type": "checkbox",
-            "add_term": 1,
-            "save_terms": 1,
-            "load_terms": 1,
-            "return_format": "object",
             "multiple": 0,
             "allow_null": 0
         },
@@ -155,32 +109,9 @@
             "allow_null": 0
         },
         {
-            "key": "field_5bfc48571e786",
-            "label": "Field\/Background",
-            "name": "field",
-            "aria-label": "",
-            "type": "taxonomy",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "33",
-                "class": "",
-                "id": ""
-            },
-            "taxonomy": "field",
-            "field_type": "checkbox",
-            "add_term": 1,
-            "save_terms": 1,
-            "load_terms": 1,
-            "return_format": "object",
-            "multiple": 0,
-            "allow_null": 0
-        },
-        {
             "key": "field_5bfc48731e787",
-            "label": "Organization",
-            "name": "organization",
+            "label": "Organizational Area",
+            "name": "organizational_area",
             "aria-label": "",
             "type": "taxonomy",
             "instructions": "",
@@ -191,12 +122,12 @@
                 "class": "",
                 "id": ""
             },
-            "taxonomy": "organization",
-            "field_type": "checkbox",
+            "taxonomy": "organizational-area",
             "add_term": 1,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
+            "field_type": "checkbox",
             "multiple": 0,
             "allow_null": 0
         }
@@ -212,13 +143,11 @@
     ],
     "menu_order": 0,
     "position": "normal",
-    "style": "default",
-    "label_placement": "top",
+    "style": "seamless",
+    "label_placement": "left",
     "instruction_placement": "label",
-    "hide_on_screen": [
-        "the_content"
-    ],
+    "hide_on_screen": "",
     "active": true,
     "description": "",
-    "show_in_rest": false
+    "show_in_rest": 1
 }

@@ -1,5 +1,7 @@
 <?php
 
+// Note: Doesn't seem like Save is working but Load seems to be working
+
 // Save acf field groups
 add_filter('acf/settings/save_json', 'tti_resources_acf_json_save_point');
 function tti_resources_acf_json_save_point($path)

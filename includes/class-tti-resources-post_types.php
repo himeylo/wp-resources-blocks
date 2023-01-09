@@ -46,7 +46,7 @@ class TTI_Resources_Post_Types {
             'parent_item_colon'     => sprintf( __( 'Parent %s:', 'plugin-name' ), $fields['singular'] ),
 
             /* Custom archive label.  Must filter 'post_type_archive_title' to use. */
-			'archive_title'        => $fields['plural'],
+            'archive_title'        => $fields['plural'],
         );
 
         $args = array(
@@ -72,6 +72,8 @@ class TTI_Resources_Post_Types {
                     'trackbacks',
                     'custom-fields',
                     'revisions',
+                    'genesis-layouts',
+                    'genesis-cpt-archives-settings',
                     'page-attributes',
                     'post-formats',
             ),
@@ -277,6 +279,8 @@ class TTI_Resources_Post_Types {
                     'trackbacks',
                     'custom-fields',
                     'revisions',
+                    'genesis-layouts',
+                    'genesis-cpt-archives-settings',
                     'page-attributes',
                     'post-formats',
                 ),
