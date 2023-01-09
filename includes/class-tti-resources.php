@@ -130,7 +130,7 @@ class TTI_Resources {
     /**
      * Include Resources cpt ACF fields.
      */
-		// require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/fields/resources.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/resources-fields.php';
 
 		$this->loader = new TTI_Resources_Loader();
 
@@ -180,7 +180,6 @@ class TTI_Resources {
      * @link https://github.com/DevinVinson/WordPress-Plugin-Boilerplate/issues/261
      */
     $this->loader->add_action( 'init', $plugin_post_types, 'create_custom_post_type', 999 );
-
 	}
 
 	/**
