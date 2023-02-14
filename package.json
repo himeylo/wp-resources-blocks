@@ -1,0 +1,36 @@
+{
+  "name": "tti-resources",
+  "version": "1.0.0",
+  "description": "Organizes resource custom post type items into expandable groupings on a page",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "scss:dev": "node-sass public/scss -o public/css --output-style 'expanded' --source-map true -q",
+    "scss:prod": "node-sass public/scss -o public/css --output-style 'compressed' --source-map false -q",
+    "postcss": "postcss -u autoprefixer -r public/css/*.css",
+    "uglify:dev": "uglifyjs public/js/src/*.js -b -o public/js/tti-resources-public.min.js",
+    "uglify:prod": "uglifyjs public/js/src/*.js -c -m -o public/js/tti-resources-public.min.js",
+    "prod": "npm run scss:prod & npm run postcss & npm run uglify:prod",
+    "watch:scss": "nodemon --watch public/scss -e scss -x \"npm run scss:dev\"",
+    "watch:js": "nodemon --watch public/js/src -e js -x \"npm run uglify:dev\"",
+    "watch": "npm run watch:scss & npm run watch:js"
+  },
+  "author": "TTI Communications",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^9.8.6",
+    "node-sass": "^8.0.0",
+    "nodemon": "^2.0.4",
+    "postcss-cli": "^7.1.2",
+    "uglify-js": "^3.10.4"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/ttitamu/tti-resources-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ttitamu/tti-resources-plugin/issues"
+  },
+  "homepage": "https://github.com/ttitamu/tti-resources-plugin#readme"
+}
