@@ -4,7 +4,7 @@
     "fields": [
         {
             "key": "field_5be4959f7400f",
-            "label": "Link",
+            "label": "Link to resource",
             "name": "link",
             "aria-label": "",
             "type": "url",
@@ -12,7 +12,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "75",
+                "width": "100",
                 "class": "",
                 "id": ""
             },
@@ -20,28 +20,8 @@
             "placeholder": ""
         },
         {
-            "key": "field_5be49964745d9",
-            "label": "Use a separate Download link?",
-            "name": "use_a_separate_download_link",
-            "aria-label": "Use if the link to download the document is different from the link to the online resource -- may not be needed",
-            "type": "true_false",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "25",
-                "class": "",
-                "id": ""
-            },
-            "message": "",
-            "default_value": 0,
-            "ui_on_text": "",
-            "ui_off_text": "",
-            "ui": 1
-        },
-        {
             "key": "field_63ebe29141643",
-            "label": "Select to feature this resource",
+            "label": "Feature this resource?",
             "name": "featured_type",
             "aria-label": "",
             "type": "taxonomy",
@@ -57,9 +37,9 @@
             "add_term": 0,
             "save_terms": 1,
             "load_terms": 1,
-            "return_format": "",
+            "return_format": "object",
             "field_type": "radio",
-            "allow_null": 0,
+            "allow_null": 1,
             "multiple": 0
         },
         {
@@ -81,9 +61,9 @@
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "field_type": "multi_select",
-            "allow_null": 0,
-            "multiple": 0
+            "field_type": "checkbox",
+            "multiple": 0,
+            "allow_null": 0
         },
         {
             "key": "field_5bfc482d1e784",
@@ -104,9 +84,9 @@
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "field_type": "multi_select",
-            "allow_null": 0,
-            "multiple": 0
+            "field_type": "checkbox",
+            "multiple": 0,
+            "allow_null": 0
         },
         {
             "key": "field_5bfc48731e787",
@@ -127,9 +107,9 @@
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "field_type": "multi_select",
-            "allow_null": 1,
-            "multiple": 0
+            "field_type": "checkbox",
+            "multiple": 0,
+            "allow_null": 0
         }
     ],
     "location": [
@@ -145,12 +125,13 @@
     "position": "normal",
     "style": "seamless",
     "label_placement": "top",
-    "instruction_placement": "label",
+    "instruction_placement": "field",
     "hide_on_screen": [
         "discussion",
         "comments",
         "revisions",
         "author",
+        "categories",
         "tags",
         "send-trackbacks"
     ],
