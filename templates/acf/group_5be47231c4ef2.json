@@ -12,7 +12,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "80",
+                "width": "75",
                 "class": "",
                 "id": ""
             },
@@ -23,21 +23,44 @@
             "key": "field_5be49964745d9",
             "label": "Use a separate Download link?",
             "name": "use_a_separate_download_link",
-            "aria-label": "",
+            "aria-label": "Use if the link to download the document is different from the link to the online resource -- may not be needed",
             "type": "true_false",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "20",
+                "width": "25",
                 "class": "",
                 "id": ""
             },
             "message": "",
             "default_value": 0,
-            "ui": 0,
             "ui_on_text": "",
-            "ui_off_text": ""
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
+            "key": "field_63ebe29141643",
+            "label": "Select to feature this resource",
+            "name": "featured_type",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "resource_type",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "",
+            "field_type": "radio",
+            "allow_null": 0,
+            "multiple": 0
         },
         {
             "key": "field_5be48fa3d5a9c",
@@ -49,7 +72,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "33",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
@@ -58,32 +81,9 @@
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "field_type": "checkbox",
-            "multiple": 0,
-            "allow_null": 0
-        },
-        {
-            "key": "field_5bfc48431e785",
-            "label": "Resource Type",
-            "name": "type",
-            "aria-label": "",
-            "type": "taxonomy",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "33",
-                "class": "",
-                "id": ""
-            },
-            "taxonomy": "resource_type",
-            "add_term": 1,
-            "save_terms": 1,
-            "load_terms": 1,
-            "return_format": "",
-            "field_type": "checkbox",
-            "multiple": 0,
-            "allow_null": 0
+            "field_type": "multi_select",
+            "allow_null": 0,
+            "multiple": 0
         },
         {
             "key": "field_5bfc482d1e784",
@@ -95,18 +95,18 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "33",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
             "taxonomy": "focus-area",
-            "add_term": 1,
+            "add_term": 0,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "field_type": "checkbox",
-            "multiple": 0,
-            "allow_null": 0
+            "field_type": "multi_select",
+            "allow_null": 0,
+            "multiple": 0
         },
         {
             "key": "field_5bfc48731e787",
@@ -118,18 +118,18 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "33",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
             "taxonomy": "organizational-area",
-            "add_term": 1,
+            "add_term": 0,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "field_type": "checkbox",
-            "multiple": 0,
-            "allow_null": 0
+            "field_type": "multi_select",
+            "allow_null": 1,
+            "multiple": 0
         }
     ],
     "location": [
@@ -144,9 +144,16 @@
     "menu_order": 0,
     "position": "normal",
     "style": "seamless",
-    "label_placement": "left",
+    "label_placement": "top",
     "instruction_placement": "label",
-    "hide_on_screen": "",
+    "hide_on_screen": [
+        "discussion",
+        "comments",
+        "revisions",
+        "author",
+        "tags",
+        "send-trackbacks"
+    ],
     "active": true,
     "description": "",
     "show_in_rest": 1

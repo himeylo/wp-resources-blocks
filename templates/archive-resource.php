@@ -32,7 +32,7 @@ add_filter( 'body_class', 'tti_resources_resources_body_class' );
 
 //* Move breadscrumbs
 remove_action( 'genesis_before_loop', 'genesis_do_breadcrumbs' );
-add_action( 'genesis_after_header', 'genesis_do_breadcrumbs' );
+add_action( 'genesis_before_content_sidebar_wrap', 'genesis_do_breadcrumbs' );
 
 
 //* Do 'Resources' page title
@@ -49,7 +49,7 @@ remove_action('genesis_loop', 'genesis_do_loop');
 
 //* Featured Resources
 function tti_resources_do_featured_resources() {
-  $types = get_terms( 'type', array( 'order'=>'ASC' ) ); // 'orderby'=>'name',
+  $types = get_terms( 'resource_type', array( 'order'=>'ASC' ) ); // 'orderby'=>'name',
   if ( ! empty( $types ) && ! is_wp_error( $types ) ) {
     foreach( $types as $type ) {
       $this_slug = $type->slug;
@@ -59,7 +59,7 @@ function tti_resources_do_featured_resources() {
         'post_type'   => 'resource',
         'tax_query'   => array(
           array(
-            'taxonomy'  => 'type',
+            'taxonomy'  => 'resource_type',
             'field'   => 'slug',
             'terms'   =>  'featured' ) ),
         'posts_per_page'  => -1,
@@ -108,7 +108,7 @@ function tti_resources_do_sidebar() {
   // $resource_taxonomies = get_object_taxonomies('resource', 'objects');
   // var_dump($resource_taxonomies);
 
-  $topics = get_terms( 'topic', array( 'orderby'=>'name', 'order'=>'ASC' ) );
+  $topics = get_terms( 'focus-area', array( 'orderby'=>'name', 'order'=>'ASC' ) );
   // var_dump($topics);
   if ( ! empty( $topics ) && ! is_wp_error( $topics ) ) {
     echo '<div class="topics">';
@@ -127,7 +127,7 @@ function tti_resources_do_sidebar() {
 // remove_action( 'genesis_after_content', 'genesis_get_sidebar' );
 // add_action( 'genesis_before_content', 'genesis_get_sidebar' );
 remove_action( 'genesis_sidebar', 'genesis_do_sidebar' );
-add_action( 'genesis_sidebar', 'tti_resources_do_sidebar', 15 );
+add_action( 'genesis_sidebar', 'tti_resources_do_sidebar' );
 
 
 function tti_resources_do_resource_archive_loop() {
@@ -174,7 +174,7 @@ function tti_resources_do_resource_archive_loop() {
           }
           echo '</a>';
 
-          $topics = get_field('topic');
+          $topics = get_field('focus-area');
           if ( $topics ) {
             echo '<div class="topics">';
             echo '<h4>Topics</h4>';
