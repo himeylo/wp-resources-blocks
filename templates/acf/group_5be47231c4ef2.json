@@ -63,6 +63,29 @@
             "allow_null": 0
         },
         {
+            "key": "field_5bfc48431e785",
+            "label": "Resource Type",
+            "name": "type",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "resource_type",
+            "add_term": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "",
+            "field_type": "checkbox",
+            "multiple": 0,
+            "allow_null": 0
+        },
+        {
             "key": "field_5bfc482d1e784",
             "label": "Focus Area",
             "name": "focus",
@@ -82,29 +105,6 @@
             "load_terms": 1,
             "return_format": "object",
             "field_type": "checkbox",
-            "multiple": 0,
-            "allow_null": 0
-        },
-        {
-            "key": "field_5bfc48431e785",
-            "label": "Type",
-            "name": "type",
-            "aria-label": "",
-            "type": "taxonomy",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "33",
-                "class": "",
-                "id": ""
-            },
-            "taxonomy": "type",
-            "field_type": "checkbox",
-            "add_term": 1,
-            "save_terms": 1,
-            "load_terms": 1,
-            "return_format": "object",
             "multiple": 0,
             "allow_null": 0
         },
