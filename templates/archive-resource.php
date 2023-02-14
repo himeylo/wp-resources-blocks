@@ -10,22 +10,24 @@
  * @subpackage Customizations
  */
 
+ echo 'ARCHIVE-resource.php';
+
 //* Enqueue scripts
-function tshsp_enqueue_resources_scripts() {
-  wp_enqueue_script( 'tshsp', get_stylesheet_directory_uri() . '/js/tshsp-resources.js', array('jquery'), CHILD_THEME_VERSION );
+function tti_resources_enqueue_resources_scripts() {
+  wp_enqueue_script( 'tti-resources-public', get_stylesheet_directory_uri() . 'public/js/tti-resources-public.min.js', array('jquery'), filemtime( get_stylesheet_directory() . 'public/js/tti-resources-public.min.js' ), true, true );
 }
-// add_action( 'wp_enqueue_scripts', 'tshsp_enqueue_resources_scripts' );
+// add_action( 'wp_enqueue_scripts', 'tti_resources_enqueue_resources_scripts' );
 
 //* Force sidebar-content layout setting
-// add_filter( 'genesis_pre_get_option_site_layout', '__genesis_return_sidebar_content' );
+add_filter( 'genesis_pre_get_option_site_layout', '__genesis_return_sidebar_content' );
 
 //* Adds `resources` body class
-function tshsp_resources_body_class( $classes ) {
+function tti_resources_resources_body_class( $classes ) {
 
   $classes[] = 'resources';
   return $classes;
 }
-add_filter( 'body_class', 'tshsp_resources_body_class' );
+add_filter( 'body_class', 'tti_resources_resources_body_class' );
 
 
 //* Move breadscrumbs
@@ -34,19 +36,19 @@ add_action( 'genesis_after_header', 'genesis_do_breadcrumbs' );
 
 
 //* Do 'Resources' page title
-function tshsp_do_resources_header_area() {
+function tti_resources_do_resources_header_area() {
   echo '<header class="entry-header">';
   // echo '<a name="top" id="top"></a>';
   echo '<h1 class="entry-title">Resources</h1>';
   echo '</header>';
 }
 // remove_action( 'genesis_entry_header', 'genesis_do_entry_header' );
-add_action( 'genesis_before_content', 'tshsp_do_resources_header_area', 10 );
+add_action( 'genesis_before_content', 'tti_resources_do_resources_header_area', 10 );
 
 remove_action('genesis_loop', 'genesis_do_loop');
 
 //* Featured Resources
-function tshsp_do_featured_resources() {
+function tti_resources_do_featured_resources() {
   $types = get_terms( 'type', array( 'order'=>'ASC' ) ); // 'orderby'=>'name',
   if ( ! empty( $types ) && ! is_wp_error( $types ) ) {
     foreach( $types as $type ) {
@@ -91,12 +93,15 @@ function tshsp_do_featured_resources() {
   }
     // echo '<h1 class="entry-title hidden">Resources</h1>';
 }
-add_action('genesis_after_header', 'tshsp_do_featured_resources', 10); // place after breadcrumbs
+add_action('genesis_after_header', 'tti_resources_do_featured_resources', 10); // place after breadcrumbs
 
 
+/* 
+ * Do Resources sidebar
+ * 
+ */
 
-// Do Resources sidebar
-function tshsp_do_resources_sidebar() {
+function tti_resources_do_sidebar() {
   // echo '<aside class="sidebar sidebar-primary widget-area" role="complementary" aria-label="Primary Sidebar" itemscope="" itemtype="https://schema.org/WPSideBar" id="genesis-sidebar-primary"><h2 class="genesis-sidebar-title screen-reader-text">Resources Sidebar</h2>';
   // echo '<div class="widget-area">';
 
@@ -119,13 +124,13 @@ function tshsp_do_resources_sidebar() {
   // echo '</div><!-- end .sidebar.widget-area -->';
   // echo '</aside>';
 }
-remove_action( 'genesis_after_content', 'genesis_get_sidebar' );
-add_action( 'genesis_before_content', 'genesis_get_sidebar' );
-remove_action( 'genesis_sidebar', 'ss_do_sidebar' );
-add_action( 'genesis_sidebar', 'tshsp_do_resources_sidebar', 15 );
+// remove_action( 'genesis_after_content', 'genesis_get_sidebar' );
+// add_action( 'genesis_before_content', 'genesis_get_sidebar' );
+remove_action( 'genesis_sidebar', 'genesis_do_sidebar' );
+add_action( 'genesis_sidebar', 'tti_resources_do_sidebar', 15 );
 
 
-function tshsp_do_resource_archive_loop() {
+function tti_resources_do_resource_archive_loop() {
   // echo '<article class="page type-page entry" >';
   // echo '<div class="entry-content" itemprop="text">';
 
@@ -187,6 +192,6 @@ function tshsp_do_resource_archive_loop() {
   }
   // echo '</div><!-- end .entry-content -->';
 }
-add_action( 'genesis_loop', 'tshsp_do_resource_archive_loop', 15 );
+add_action( 'genesis_loop', 'tti_resources_do_resource_archive_loop', 15 );
 
 genesis();
