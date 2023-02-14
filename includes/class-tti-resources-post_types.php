@@ -3,7 +3,7 @@
 /**
  * Register custom post type
  *
- * @link       http://joe.szalai.org
+ * @link       https://github.com/ttitamu/tti-resources-plugin
  * @since      1.0.0
  *
  * @package    TTI_Resources
@@ -27,23 +27,23 @@ class TTI_Resources_Post_Types {
             'name'                  => $fields['plural'],
             'singular_name'         => $fields['singular'],
             'menu_name'             => $fields['menu_name'],
-            'new_item'              => sprintf( __( 'New %s', 'plugin-name' ), $fields['singular'] ),
-            'add_new_item'          => sprintf( __( 'Add new %s', 'plugin-name' ), $fields['singular'] ),
-            'edit_item'             => sprintf( __( 'Edit %s', 'plugin-name' ), $fields['singular'] ),
-            'view_item'             => sprintf( __( 'View %s', 'plugin-name' ), $fields['singular'] ),
-            'view_items'            => sprintf( __( 'View %s', 'plugin-name' ), $fields['plural'] ),
-            'search_items'          => sprintf( __( 'Search %s', 'plugin-name' ), $fields['plural'] ),
-            'not_found'             => sprintf( __( 'No %s found', 'plugin-name' ), strtolower( $fields['plural'] ) ),
-            'not_found_in_trash'    => sprintf( __( 'No %s found in trash', 'plugin-name' ), strtolower( $fields['plural'] ) ),
-            'all_items'             => sprintf( __( 'All %s', 'plugin-name' ), $fields['plural'] ),
-            'archives'              => sprintf( __( '%s Archives', 'plugin-name' ), $fields['singular'] ),
-            'attributes'            => sprintf( __( '%s Attributes', 'plugin-name' ), $fields['singular'] ),
-            'insert_into_item'      => sprintf( __( 'Insert into %s', 'plugin-name' ), strtolower( $fields['singular'] ) ),
-            'uploaded_to_this_item' => sprintf( __( 'Uploaded to this %s', 'plugin-name' ), strtolower( $fields['singular'] ) ),
+            'new_item'              => sprintf( __( 'New %s', 'tti-resources' ), $fields['singular'] ),
+            'add_new_item'          => sprintf( __( 'Add new %s', 'tti-resources' ), $fields['singular'] ),
+            'edit_item'             => sprintf( __( 'Edit %s', 'tti-resources' ), $fields['singular'] ),
+            'view_item'             => sprintf( __( 'View %s', 'tti-resources' ), $fields['singular'] ),
+            'view_items'            => sprintf( __( 'View %s', 'tti-resources' ), $fields['plural'] ),
+            'search_items'          => sprintf( __( 'Search %s', 'tti-resources' ), $fields['plural'] ),
+            'not_found'             => sprintf( __( 'No %s found', 'tti-resources' ), strtolower( $fields['plural'] ) ),
+            'not_found_in_trash'    => sprintf( __( 'No %s found in trash', 'tti-resources' ), strtolower( $fields['plural'] ) ),
+            'all_items'             => sprintf( __( 'All %s', 'tti-resources' ), $fields['plural'] ),
+            'archives'              => sprintf( __( '%s Archives', 'tti-resources' ), $fields['singular'] ),
+            'attributes'            => sprintf( __( '%s Attributes', 'tti-resources' ), $fields['singular'] ),
+            'insert_into_item'      => sprintf( __( 'Insert into %s', 'tti-resources' ), strtolower( $fields['singular'] ) ),
+            'uploaded_to_this_item' => sprintf( __( 'Uploaded to this %s', 'tti-resources' ), strtolower( $fields['singular'] ) ),
 
             /* Labels for hierarchical post types only. */
-            'parent_item'           => sprintf( __( 'Parent %s', 'plugin-name' ), $fields['singular'] ),
-            'parent_item_colon'     => sprintf( __( 'Parent %s:', 'plugin-name' ), $fields['singular'] ),
+            'parent_item'           => sprintf( __( 'Parent %s', 'tti-resources' ), $fields['singular'] ),
+            'parent_item_colon'     => sprintf( __( 'Parent %s:', 'tti-resources' ), $fields['singular'] ),
 
             /* Custom archive label.  Must filter 'post_type_archive_title' to use. */
             'archive_title'        => $fields['plural'],
@@ -61,7 +61,7 @@ class TTI_Resources_Post_Types {
             'show_in_admin_bar'  => ( isset( $fields['show_in_admin_bar'] ) ) ? $fields['show_in_admin_bar'] : true,
             'capability_type'    => ( isset( $fields['capability_type'] ) ) ? $fields['capability_type'] : 'post',
             'has_archive'        => ( isset( $fields['has_archive'] ) ) ? $fields['has_archive'] : true,
-            'hierarchical'       => ( isset( $fields['hierarchical'] ) ) ? $fields['hierarchical'] : true,
+            'hierarchical'       => ( isset( $fields['hierarchical'] ) ) ? $fields['hierarchical'] : false,
             'supports'           => ( isset( $fields['supports'] ) ) ? $fields['supports'] : array(
                     'title',
                     'editor',
@@ -71,13 +71,13 @@ class TTI_Resources_Post_Types {
                     'comments',
                     'trackbacks',
                     'custom-fields',
-                    'revisions',
-                    'genesis-layouts',
-                    'genesis-cpt-archives-settings',
+                    // 'revisions',
+                    // 'genesis-layouts',
+                    // 'genesis-cpt-archives-settings',
                     'page-attributes',
                     'post-formats',
             ),
-            'menu_position'      => ( isset( $fields['menu_position'] ) ) ? $fields['menu_position'] : 21,
+            'menu_position'      => ( isset( $fields['menu_position'] ) ) ? $fields['menu_position'] : 5,
             'menu_icon'          => ( isset( $fields['menu_icon'] ) ) ? $fields['menu_icon']: 'dashicons-admin-generic',
             'show_in_nav_menus'  => ( isset( $fields['show_in_nav_menus'] ) ) ? $fields['show_in_nav_menus'] : true,
             'show_in_rest'       => ( isset( $fields['show_in_rest'] ) ) ? $fields['show_in_rest'] : true,
@@ -152,11 +152,30 @@ class TTI_Resources_Post_Types {
         if ( isset( $fields['taxonomies'] ) && is_array( $fields['taxonomies'] ) ) {
 
             foreach ( $fields['taxonomies'] as $taxonomy ) {
+              
+              if ( ! taxonomy_exists( $taxonomy ) ) {
 
                 $this->register_single_post_type_taxnonomy( $taxonomy );
 
+              }
+
             }
 
+        // 2. Add existing taxonomies to post type
+        // add_action( 'init', 'tti_resources_add_taxonomies_to_resources' );
+        // function tti_resources_add_taxonomies_to_resources() {
+          // if ( taxonomy_exists( 'focus-area' ) ) {
+          //   register_taxonomy_for_object_type( $fields['slug'] );
+          // }
+          // if ( taxonomy_exists( 'organizational-area' ) ) {
+          //   register_taxonomy_for_object_type( $fields['slug'] );
+          // }
+          // if ( taxonomy_exists( 'what-we-do' ) ) {
+          //   register_taxonomy_for_object_type( $fields['slug'] );
+          // }
+          // register_taxonomy_for_object_type( 'focus-area', 'resource' );
+          // register_taxonomy_for_object_type( 'organizational-area', 'resource' );
+          // register_taxonomy_for_object_type( 'what-we-do', 'resource' );
         }
 
     }
@@ -167,20 +186,20 @@ class TTI_Resources_Post_Types {
             'name'                       => $tax_fields['plural'],
             'singular_name'              => $tax_fields['single'],
             'menu_name'                  => $tax_fields['plural'],
-            'all_items'                  => sprintf( __( 'All %s' , 'plugin-name' ), $tax_fields['plural'] ),
-            'edit_item'                  => sprintf( __( 'Edit %s' , 'plugin-name' ), $tax_fields['single'] ),
-            'view_item'                  => sprintf( __( 'View %s' , 'plugin-name' ), $tax_fields['single'] ),
-            'update_item'                => sprintf( __( 'Update %s' , 'plugin-name' ), $tax_fields['single'] ),
-            'add_new_item'               => sprintf( __( 'Add New %s' , 'plugin-name' ), $tax_fields['single'] ),
-            'new_item_name'              => sprintf( __( 'New %s Name' , 'plugin-name' ), $tax_fields['single'] ),
-            'parent_item'                => sprintf( __( 'Parent %s' , 'plugin-name' ), $tax_fields['single'] ),
-            'parent_item_colon'          => sprintf( __( 'Parent %s:' , 'plugin-name' ), $tax_fields['single'] ),
-            'search_items'               => sprintf( __( 'Search %s' , 'plugin-name' ), $tax_fields['plural'] ),
-            'popular_items'              => sprintf( __( 'Popular %s' , 'plugin-name' ), $tax_fields['plural'] ),
-            'separate_items_with_commas' => sprintf( __( 'Separate %s with commas' , 'plugin-name' ), $tax_fields['plural'] ),
-            'add_or_remove_items'        => sprintf( __( 'Add or remove %s' , 'plugin-name' ), $tax_fields['plural'] ),
-            'choose_from_most_used'      => sprintf( __( 'Choose from the most used %s' , 'plugin-name' ), $tax_fields['plural'] ),
-            'not_found'                  => sprintf( __( 'No %s found' , 'plugin-name' ), $tax_fields['plural'] ),
+            'all_items'                  => sprintf( __( 'All %s' , 'tti-resources' ), $tax_fields['plural'] ),
+            'edit_item'                  => sprintf( __( 'Edit %s' , 'tti-resources' ), $tax_fields['single'] ),
+            'view_item'                  => sprintf( __( 'View %s' , 'tti-resources' ), $tax_fields['single'] ),
+            'update_item'                => sprintf( __( 'Update %s' , 'tti-resources' ), $tax_fields['single'] ),
+            'add_new_item'               => sprintf( __( 'Add New %s' , 'tti-resources' ), $tax_fields['single'] ),
+            'new_item_name'              => sprintf( __( 'New %s Name' , 'tti-resources' ), $tax_fields['single'] ),
+            'parent_item'                => sprintf( __( 'Parent %s' , 'tti-resources' ), $tax_fields['single'] ),
+            'parent_item_colon'          => sprintf( __( 'Parent %s:' , 'tti-resources' ), $tax_fields['single'] ),
+            'search_items'               => sprintf( __( 'Search %s' , 'tti-resources' ), $tax_fields['plural'] ),
+            'popular_items'              => sprintf( __( 'Popular %s' , 'tti-resources' ), $tax_fields['plural'] ),
+            'separate_items_with_commas' => sprintf( __( 'Separate %s with commas' , 'tti-resources' ), $tax_fields['plural'] ),
+            'add_or_remove_items'        => sprintf( __( 'Add or remove %s' , 'tti-resources' ), $tax_fields['plural'] ),
+            'choose_from_most_used'      => sprintf( __( 'Choose from the most used %s' , 'tti-resources' ), $tax_fields['plural'] ),
+            'not_found'                  => sprintf( __( 'No %s found' , 'tti-resources' ), $tax_fields['plural'] ),
         );
 
         $args = array(
@@ -258,9 +277,9 @@ class TTI_Resources_Post_Types {
                     'with_front'            => true,
                     'pages'                 => true,
                     'feeds'                 => true,
-                    'ep_mask'               => EP_PERMALINK,
+                    // 'ep_mask'               => EP_PERMALINK,
                 ),
-                'menu_position'         => 21,
+                'menu_position'         => 6,
                 'public'                => true,
                 'publicly_queryable'    => true,
                 'exclude_from_search'   => false,
@@ -272,18 +291,19 @@ class TTI_Resources_Post_Types {
                 'supports'              => array(
                     'title',
                     'editor',
-                    'excerpt',
-                    'author',
+                    // 'excerpt',
+                    // 'author',
                     'thumbnail',
                     // 'comments',
-                    'trackbacks',
+                    // 'trackbacks',
                     'custom-fields',
-                    'revisions',
-                    'genesis-layouts',
-                    'genesis-cpt-archives-settings',
+                    // 'revisions',
+                    // 'genesis-layouts',
+                    // 'genesis-cpt-archives-settings',
                     'page-attributes',
                     'post-formats',
                 ),
+                // 'capability_type'       => 'post',
                 'custom_caps'           => true,
                 'custom_caps_users'     => array(
                     'administrator',
@@ -294,26 +314,14 @@ class TTI_Resources_Post_Types {
                         'plural'            => 'Resource Formats',
                         'single'            => 'Resource Format',
                         'post_types'        => array( 'resource' ),
+                        'hierarchical'      => false
                     ),
                     array(
-                        'taxonomy'          => 'type',
+                        'taxonomy'          => 'resource_type',
                         'plural'            => 'Resource Types',
                         'single'            => 'Resource Type',
                         'post_types'        => array( 'resource' ),
                         'hierarchical'      => false
-                    ),
-                    array(
-                        'taxonomy'          => 'topic',
-                        'plural'            => 'Topics',
-                        'single'            => 'Topic',
-                        'post_types'        => array( 'post', 'page', 'attachment', 'resource', 'tribe_events' ),
-                        'hierarchical'      => false
-                    ),
-                    array(
-                        'taxonomy'          => 'post_tag',
-                        'plural'            => 'Tags',
-                        'single'            => 'Tag',
-                        'post_types'        => array( 'post', 'page', 'attachment', 'resource', 'tribe_events' )
                     )
                 )
             )
@@ -324,6 +332,10 @@ class TTI_Resources_Post_Types {
             $this->register_single_post_type( $fields );
 
         }
+
+        register_taxonomy_for_object_type('focus-area', 'resource');
+        register_taxonomy_for_object_type('organizational-area', 'resource');
+        // register_taxonomy_for_object_type('what-we-do', $fields['slug']);
 
         /**
          * OLD post type declarations '/inc/tti-post-types.php'
