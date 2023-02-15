@@ -1,4 +1,13 @@
+p.toggle-all {
+  display: none;
+  visibility: hidden;
+}
+
 .resources {
+  p.toggle-all {
+    display: block;
+    visibility: visible;
+  }
   // HIDE article.post-summary because WTF
   article.post-summary {
     display: none;
