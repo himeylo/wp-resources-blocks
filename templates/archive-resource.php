@@ -5,16 +5,16 @@
  *
  * Template Name: Resources
  *
- * @author TTI Communications
- * @package Minimum Pro
- * @subpackage Customizations
+ * @link       https://github.com/ttitamu/tti-resources-plugin
+ * @since      1.0.0
+ * 
+ * @package    TTI_Resources
+ * @subpackage TTI_Resources/templates
  */
-
- echo 'ARCHIVE-resource.php';
 
 //* Enqueue scripts
 function tti_resources_enqueue_resources_scripts() {
-  wp_enqueue_script( 'tti-resources-public', get_stylesheet_directory_uri() . 'public/js/tti-resources-public.min.js', array('jquery'), filemtime( get_stylesheet_directory() . 'public/js/tti-resources-public.min.js' ), true, true );
+  wp_enqueue_script( 'tti-resources-public', get_stylesheet_directory_uri() . 'js/tti-resources-public.min.js', array('jquery'), filemtime( get_stylesheet_directory() . 'js/tti-resources-public.min.js' ), true, true );
 }
 // add_action( 'wp_enqueue_scripts', 'tti_resources_enqueue_resources_scripts' );
 
@@ -32,20 +32,20 @@ add_filter( 'body_class', 'tti_resources_resources_body_class' );
 
 //* Move breadscrumbs
 remove_action( 'genesis_before_loop', 'genesis_do_breadcrumbs' );
-add_action( 'genesis_before_content_sidebar_wrap', 'genesis_do_breadcrumbs' );
+add_action( 'genesis_after_header', 'genesis_do_breadcrumbs', 7 );
 
 
 //* Do 'Resources' page title
 function tti_resources_do_resources_header_area() {
-  echo '<header class="entry-header">';
+  echo '<header class="entry-header wrap">';
   // echo '<a name="top" id="top"></a>';
   echo '<h1 class="entry-title">Resources</h1>';
+  echo '<p class="intro">Search our list of resources</p>';
   echo '</header>';
 }
-// remove_action( 'genesis_entry_header', 'genesis_do_entry_header' );
-add_action( 'genesis_before_content', 'tti_resources_do_resources_header_area', 10 );
+// add_action( 'genesis_entry_header', 'genesis_do_entry_header' );
+add_action( 'genesis_after_header', 'tti_resources_do_resources_header_area', 8 );
 
-remove_action('genesis_loop', 'genesis_do_loop');
 
 //* Featured Resources
 function tti_resources_do_featured_resources() {
@@ -112,7 +112,7 @@ function tti_resources_do_sidebar() {
   // var_dump($topics);
   if ( ! empty( $topics ) && ! is_wp_error( $topics ) ) {
     echo '<div class="topics">';
-    echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>Emphasis Areas&nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
+    echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>Organizational Areas&nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
     echo '<ul>';
     foreach( $topics as $topics ) {
       $this_slug = $topics->slug;
@@ -124,9 +124,9 @@ function tti_resources_do_sidebar() {
   // echo '</div><!-- end .sidebar.widget-area -->';
   // echo '</aside>';
 }
-// remove_action( 'genesis_after_content', 'genesis_get_sidebar' );
-// add_action( 'genesis_before_content', 'genesis_get_sidebar' );
-remove_action( 'genesis_sidebar', 'genesis_do_sidebar' );
+remove_action( 'genesis_after_content', 'genesis_get_sidebar' );
+add_action( 'genesis_before_content', 'genesis_get_sidebar' );
+remove_action( 'genesis_sidebar', 'ss_do_sidebar' );
 add_action( 'genesis_sidebar', 'tti_resources_do_sidebar' );
 
 

@@ -35,7 +35,7 @@ class TTI_Resources_Post_Types {
             'search_items'          => sprintf( __( 'Search %s', 'tti-resources' ), $fields['plural'] ),
             'not_found'             => sprintf( __( 'No %s found', 'tti-resources' ), strtolower( $fields['plural'] ) ),
             'not_found_in_trash'    => sprintf( __( 'No %s found in trash', 'tti-resources' ), strtolower( $fields['plural'] ) ),
-            'all_items'             => sprintf( __( 'All %s', 'tti-resources' ), $fields['plural'] ),
+            'all_items'             => sprintf( __( '%s', 'tti-resources' ), $fields['plural'] ),
             'archives'              => sprintf( __( '%s Archives', 'tti-resources' ), $fields['singular'] ),
             'attributes'            => sprintf( __( '%s Attributes', 'tti-resources' ), $fields['singular'] ),
             'insert_into_item'      => sprintf( __( 'Insert into %s', 'tti-resources' ), strtolower( $fields['singular'] ) ),
@@ -271,7 +271,7 @@ class TTI_Resources_Post_Types {
                 'description'           => 'Resources',
                 'has_archive'           => true,
                 'hierarchical'          => false,
-                'menu_icon'             => 'dashicons-id-alt',
+                'menu_icon'             => 'dashicons-vault',
                 'rewrite' => array(
                     'slug'                  => 'resources',
                     'with_front'            => true,
