@@ -160,11 +160,9 @@ ul {
   }
 }
 
-.resources {
-  /* article.post-summary {
-    display: none;
-    visibility: hidden;
-  } */
+.resources article.post-summary {
+  display: none;
+  visibility: hidden;
 }
 
 .resources .site-inner {
@@ -221,8 +219,8 @@ ul {
   color: #fff;
   cursor: pointer;
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
   margin: 0 0 10px 0;
   padding: 10px;
   text-shadow: 1px 1px 0 #444;
@@ -285,6 +283,10 @@ ul {
 
 .resources .topics ul li {
   list-style-type: none;
+}
+
+.resources.archive .sidebar .topics ul {
+  padding-left: 0;
 }
 
 .resources .featured-box {
@@ -418,6 +420,7 @@ ul {
 
 .resources .format-group .item p.with-thumbnail {
   float: right;
+  margin-bottom: 5px;
   width: 55%;
 }
 
@@ -428,10 +431,22 @@ ul {
 }
 
 .resources .format-group .item p {
-  font-weight: 700;
-  letter-spacing: -0.6px;
+  font-weight: 500;
   line-height: 1.2;
   margin: 0;
+}
+
+.resources .format-group .item p.link-text {
+  color: #80828d;
+  font-size: 12px;
+  font-weight: 400;
+  line-break: anywhere;
+  line-height: 1;
+  margin-top: 5px;
+}
+
+.resources .format-group .item p.link-text span {
+  margin-right: 5px;
 }
 
 .resources .format-group .item span {
@@ -465,8 +480,8 @@ ul {
   font-size: 22px;
   letter-spacing: 1px;
   line-height: 1;
-  margin-bottom: 0;
-  padding: 0 0 4px 0;
+  margin-bottom: 5px;
+  padding: 0 0 10px 0;
   text-transform: uppercase;
 }
 
@@ -503,19 +518,23 @@ ul {
   cursor: pointer;
   font-size: 16px;
   line-height: 1.35;
-  margin: 6px 0;
-  padding: 0.25rem 1rem 0.25rem 0.25rem;
+  margin: 3px 0;
+  padding: 0.25rem 1rem 0.25rem 0.0;
 }
 
 .resources .sidebar ul li.selected {
   background: #be1e2d;
   color: #eee;
-  margin: 6px 0 6px -9999rem;
-  padding: 0.25rem 1rem 0.25rem 9999.25rem;
+  margin: 3px 0 3px -9999rem;
+  padding: 0.25rem 1rem 0.25rem 9999rem;
 }
 
 .resources .footer-widgets {
   padding: 20px !important;
+}
+
+.resources.archive main.site-main {
+  display: block;
 }
 
 @media only screen and (max-width: 479px) {

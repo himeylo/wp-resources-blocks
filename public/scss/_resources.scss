@@ -1,9 +1,9 @@
 .resources {
   // HIDE article.post-summary because WTF
-  /* article.post-summary {
+  article.post-summary {
     display: none;
     visibility: hidden;
-  } */
+  }
 
   .site-inner {
     margin-bottom: 40px;
@@ -78,8 +78,8 @@
     cursor: pointer;
     // font-family: myriad-pro, sans-serif;
     font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
     margin: 0 0 10px 0;
     padding: 10px;
     text-shadow: 1px 1px 0 #444; // -1px -1px 0 $lightgrey, 1px -1px 0 $lightgrey, -1px 1px 0 $lightgrey,
@@ -147,6 +147,12 @@
 
     ul li {
       list-style-type: none;
+    }
+  }
+
+  &.archive .sidebar .topics {
+    ul {
+      padding-left: 0;
     }
   }
 
@@ -287,6 +293,7 @@
 
   .format-group .item p.with-thumbnail {
     float: right;
+    margin-bottom: 5px;
     width: 55%;
   }
 
@@ -297,10 +304,22 @@
   }
 
   .format-group .item p {
-    font-weight: 700;
-    letter-spacing: -0.6px;
+    font-weight: 500;
     line-height: 1.2;
     margin: 0;
+
+    &.link-text {
+      color: $darkgrey;
+      font-size: 12px;
+      font-weight: 400;
+      line-break: anywhere;
+      line-height: 1;
+      margin-top: 5px;
+
+      span {
+        margin-right: 5px;
+      }
+    }
   }
 
   .format-group .item span {
@@ -334,8 +353,8 @@
     font-size: 22px;
     letter-spacing: 1px;
     line-height: 1;
-    margin-bottom: 0;
-    padding: 0 0 4px 0;
+    margin-bottom: 5px;
+    padding: 0 0 10px 0;
     text-transform: uppercase;
   }
 
@@ -371,20 +390,24 @@
       cursor: pointer;
       font-size: 16px;
       line-height: 1.35;
-      margin: 6px 0;
-      padding: 0.25rem 1rem 0.25rem 0.25rem;
+      margin: 3px 0;
+      padding: 0.25rem 1rem 0.25rem 0.0;
 
       &.selected {
         background: $red;
         color: #eee;
-        margin: 6px 0 6px -9999rem;
-        padding: 0.25rem 1rem 0.25rem 9999.25rem;
+        margin: 3px 0 3px -9999rem;
+        padding: 0.25rem 1rem 0.25rem 9999rem;
       }
     }
   }
 
   .footer-widgets {
     padding: 20px !important;
+  }
+
+  &.archive main.site-main {
+    display: block;
   }
 
   @media only screen and (max-width: 479px) {
