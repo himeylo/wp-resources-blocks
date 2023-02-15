@@ -11,6 +11,7 @@
     "uglify:dev": "uglifyjs public/js/src/*.js -b -o public/js/tti-resources-public.min.js",
     "uglify:prod": "uglifyjs public/js/src/*.js -c -m -o public/js/tti-resources-public.min.js",
     "prod": "npm run scss:prod & npm run postcss & npm run uglify:prod",
+    "build": "npm run scss:dev & npm run postcss & npm run uglify:dev",
     "watch:scss": "nodemon --watch public/scss -e scss -x \"npm run scss:dev\"",
     "watch:js": "nodemon --watch public/js/src -e js -x \"npm run uglify:dev\"",
     "watch": "npm run watch:scss & npm run watch:js"
