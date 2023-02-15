@@ -1,20 +1,12 @@
 <?php
-
-/**
- * The public-facing functionality of the plugin.
- *
- * @link       https://tti.tamu.edu/communications
- * @since      1.0.0
- *
- * @package    TTI_Resources
- * @subpackage TTI_Resources/public
- */
-
 /**
  * The public-facing functionality of the plugin.
  *
  * Defines the plugin name, version, and two examples hooks for how to
  * enqueue the public-facing stylesheet and JavaScript.
+ *
+ * @link       https://tti.tamu.edu/communications
+ * @since      1.0.0
  *
  * @package    TTI_Resources
  * @subpackage TTI_Resources/public
@@ -96,7 +88,7 @@ class TTI_Resources_Public {
 		 * class.
 		 */
 
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/tti-resources-public.js', array( 'jquery' ), $this->version, false );
+		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/tti-resources-public.min.js', array( 'jquery' ), $this->version, false );
 
 	}
 
@@ -111,63 +103,64 @@ class TTI_Resources_Public {
 	 */
 	function locate_template( $template, $settings, $page_type ) {
 
-	    $theme_files = array(
-	        $page_type . '-' . $settings['custom_post_type'] . '.php',
-	        $this->plugin_name . DIRECTORY_SEPARATOR . $page_type . '-' . $settings['custom_post_type'] . '.php',
-	    );
+		$theme_files = array(
+			$page_type . '-' . $settings['custom_post_type'] . '.php',
+			$this->plugin_name . DIRECTORY_SEPARATOR . $page_type . '-' . $settings['custom_post_type'] . '.php',
+		);
 
-	    $exists_in_theme = locate_template( $theme_files, false );
+		$exists_in_theme = locate_template( $theme_files, false );
 
-	    if ( $exists_in_theme != '' ) {
+		if ( $exists_in_theme != '' ) {
 
-	        // Try to locate in theme first
-	        return $template;
+			// Try to locate in theme first
+			return $template;
 
-	    } else {
+		} else {
 
-	        // Try to locate in plugin base folder,
-	        // try to locate in plugin $settings['templates'] folder,
-	        // return $template if non of above exist
-	        $locations = array(
-	            join( DIRECTORY_SEPARATOR, array( WP_PLUGIN_DIR, $this->plugin_name, '' ) ),
-	            join( DIRECTORY_SEPARATOR, array( WP_PLUGIN_DIR, $this->plugin_name, $settings['templates_dir'], '' ) ), //plugin $settings['templates'] folder
-	        );
+			// Try to locate in plugin base folder,
+			// try to locate in plugin $settings['templates'] folder,
+			// return $template if non of above exist
+			$locations = array(
+				join( DIRECTORY_SEPARATOR, array( WP_PLUGIN_DIR, $this->plugin_name, '' ) ),
+				join( DIRECTORY_SEPARATOR, array( WP_PLUGIN_DIR, $this->plugin_name, $settings['templates_dir'], '' ) ), //plugin $settings['templates'] folder
+			);
 
-	        foreach ( $locations as $location ) {
-	            if ( file_exists( $location . $theme_files[0] ) ) {
-	                return $location . $theme_files[0];
-	            }
-	        }
+			foreach ( $locations as $location ) {
+				if ( file_exists( $location . $theme_files[0] ) ) {
+					return $location . $theme_files[0];
+				}
+			}
 
-	        return $template;
+			return $template;
 
-	    }
+		}
 
 	}
 
 	function get_custom_post_type_templates( $template ) {
-	    global $post;
+		global $post;
 
-	    $settings = array(
-	        'custom_post_type' => 'resource',
-	        'templates_dir' => 'templates',
-	    );
+		$settings = array(
+			'custom_post_type' => 'resource',
+			'templates_dir' => 'templates',
+		);
 
-	    //if ( $settings['custom_post_type'] == get_post_type() && ! is_archive() && ! is_search() ) {
-	    if ( $settings['custom_post_type'] == get_post_type() && is_single() ) {
+		//if ( $settings['custom_post_type'] == get_post_type() && ! is_archive() && ! is_search() ) {
+		if ( $settings['custom_post_type'] == get_post_type() && is_single() ) {
 
-	        return $this->locate_template( $template, $settings, 'single' );
+			return $this->locate_template( $template, $settings, 'single' );
 
-	    }
+		}
 
 
-			if ( $settings['custom_post_type'] == is_post_type_archive() ) {
+		if ( $settings['custom_post_type'] == is_post_type_archive() ) {
 
-					return $this->locate_template( $template, $settings, 'archive' );
-						// $archive_template = dirname( __FILE__ ) . '/post-type-template.php';
-			}
+			return $this->locate_template( $template, $settings, 'archive' );
+			// $archive_template = dirname( __FILE__ ) . '/post-type-template.php';
+			
+		}
 
-	    return $template;
+		return $template;
 	}
 
 
