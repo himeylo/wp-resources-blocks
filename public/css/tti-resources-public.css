@@ -408,11 +408,11 @@ p.toggle-all {
   display: block;
 }
 
-.resources .format-group .item:nth-child(3n) {
+.resources .format-group .item:not(.hidden):nth-child(3n) {
   margin-right: 0;
 }
 
-.resources .format-group .item:nth-child(3n + 1) {
+.resources .format-group .item:not(.hidden):nth-child(3n + 1) {
   clear: left;
 }
 
