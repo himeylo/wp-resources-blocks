@@ -26,6 +26,8 @@ add_filter( 'body_class', 'tti_resources_resources_body_class' );
 remove_action( 'genesis_before_loop', 'genesis_do_breadcrumbs' );
 add_action( 'genesis_after_header', 'genesis_do_breadcrumbs', 7 );
 
+remove_action( 'genesis_after_endwhile', 'genesis_posts_nav' );
+
 // Do 'Resources' page title
 function tti_resources_do_resources_header_area() {
   echo '<header class="entry-header wrap">';
