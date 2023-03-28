@@ -259,6 +259,11 @@ p.toggle-all {
   // Format groups
   .format-group {
     background-color: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 20px;
+    margin-bottom: 10px;
   }
 
   .format-group .collapsed {
@@ -267,34 +272,13 @@ p.toggle-all {
 
   .format-group .item {
     background-color: #eee;
-    float: left;
-    height: auto;
-    margin: 0 3.5% 20px 0;
     min-height: 88px;
     padding: 10px;
     overflow: auto;
-    width: 31%;
   }
 
   .format-group .item a {
     display: block;
-  }
-
-  .format-group .item:not(.hidden) {
-    &:nth-child(3n) {
-      margin-right: 0;
-    }
-
-    &:nth-child(3n + 1) {
-      clear: left;
-    }
-  }
-
-  .format-group:after,
-  .format-group a:after {
-    clear: both;
-    content: '';
-    display: table;
   }
 
   .format-group .item img,
