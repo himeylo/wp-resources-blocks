@@ -54,13 +54,13 @@ jobs:
           PRD_ENV: ttigroups
           PRD_BRANCH: main
           
-      - name: GitHub Action for WP Engine Git Deployment
-        uses: wpengine/github-action-wpe-site-deploy@v3
-        with:
-          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
-          TPO_PATH: "wp-content/plugins/tti-resources/"
+#       - name: GitHub Action for WP Engine Git Deployment
+#         uses: wpengine/github-action-wpe-site-deploy@v3
+#         with:
+#           WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
+#           TPO_PATH: "wp-content/plugins/tti-resources/"
 
-          # Branches & Environments 
-          PRD_ENV: sumatti
-          PRD_BRANCH: main
+#           # Branches & Environments 
+#           PRD_ENV: sumatti
+#           PRD_BRANCH: main
           
