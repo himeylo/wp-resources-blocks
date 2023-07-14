@@ -35,23 +35,3 @@ jobs:
 
       - name: Remove node_modules
         run: rm -Rf node_modules
-
-      - name: Remove .git
-        run: rm -Rf .git
-
-      - name: GitHub Action for WP Engine Git Deployment
-        uses: wpengine/github-action-wpe-site-deploy@v3
-        with:
-
-          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
-          PHP_LINT: FALSE
-          #FLAGS: -azvr --inplace --exclude=".*"
-          CACHE_CLEAR: FALSE
-          TPO_SRC_PATH: "."
-          TPO_PATH: "wp-content/plugins/tti-resources/"
-
-          # Branches & Environments 
-          PRD_ENV: ttigroups
-          PRD_BRANCH: main
-          
-          
