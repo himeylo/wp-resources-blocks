@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v2
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@v2.3.3
+        uses: actions/setup-node@v2.2.0
         with:
           # Version Spec of the version to use.  Examples: 12.x, 10.15.1, >=10.15.0
           node-version: '14.6'
@@ -35,3 +35,21 @@ jobs:
 
       - name: Remove node_modules
         run: rm -Rf node_modules
+
+      - name: Remove .git
+        run: rm -Rf .git
+
+      - name: GitHub Action for WP Engine Git Deployment
+        uses: wpengine/github-action-wpe-site-deploy@v2.3.3
+        with:
+
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
+          PHP_LINT: FALSE
+          #FLAGS: -azvr --inplace --exclude=".*"
+          CACHE_CLEAR: FALSE
+          TPO_SRC_PATH: "."
+          TPO_PATH: "wp-content/plugins/tti-resources/"
+
+          # Branches & Environments 
+          PRD_ENV: ttigroups
+          PRD_BRANCH: main
