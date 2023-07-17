@@ -43,8 +43,17 @@ jobs:
         run: rm -Rf .git
 
 
-      - name: GitHub Action for WP Engine Git Deployment - sumatti
-        uses: wpengine/github-action-wpe-site-deploy@v3
+      - name: GitHub Action for WP Engine Git Deployment
+        uses: wpengine/github-action-wpe-site-deploy@v2.3.3
         with:
-          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
-          WPE_ENV: sumatti
+
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
+          PHP_LINT: FALSE
+          #FLAGS: -azvr --inplace --exclude=".*"
+          CACHE_CLEAR: FALSE
+          TPO_SRC_PATH: "."
+          TPO_PATH: "wp-content/plugins/tti-resources/"
+
+          # Branches & Environments 
+          PRD_ENV: sumatti
+          PRD_BRANCH: dev
