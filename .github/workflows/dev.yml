@@ -34,7 +34,7 @@ jobs:
       - run: npm install
 
       - name: Compile production assets
-        run: npm run build
+        run: npm run prod
 
       - name: Remove node_modules
         run: rm -Rf node_modules
