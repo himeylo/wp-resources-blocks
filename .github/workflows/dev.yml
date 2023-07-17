@@ -52,7 +52,7 @@ jobs:
           #FLAGS: -azvr --inplace --exclude=".*"
           CACHE_CLEAR: FALSE
           TPO_SRC_PATH: "."
-          TPO_PATH: "wp-content/plugins/tti-resources/"
+          TPO_PATH: "wp-content/plugins/tti-resources-plugin/"
 
           # Branches & Environments 
           PRD_ENV: sumatti
