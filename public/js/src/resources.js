@@ -60,10 +60,10 @@ jQuery(document).ready(function($) {
         }
   
         var $topics = $('.sidebar .topics li');
+        var partsArr = []
   
         var $items = $('.item');
         $topics.on('click', function() {
-          var selectedArray = []
             $clicked = $(this);
             $clicked.toggleClass('selected');
             $topicsSelected = $('.sidebar .topics li.selected');
@@ -77,18 +77,15 @@ jQuery(document).ready(function($) {
                 });
             }
             var selectedArr = []
+            var postsArray = []
+
             $topicsSelected.each(function() {
                 var $thistopic = $(this);
                 $topicslug = $thistopic.attr('class').replace(' selected', '');
-                selectedArray.push($topicslug)
-                for (var index = 0; index < selectedArray.length; index++) {
-                  // Splitting each class into two parts, the taxonomy and its value, using the underscore '_' as a delimiter
-                  var parts = selectedArray[index].split('_');
-                  // Storing the first part as the key and the second part as the value in the 'topicsObject'
-                  selectedArr.push([parts[0],  parts[1]])
-              }
+                // console.log($topicslug)
+                selectedArr.push($topicslug)
+
               
-              var postsArray = []
                 $items.each(function() {
                     $thisitem = $(this);
                     $itemspans = $thisitem.find('span');
@@ -143,7 +140,7 @@ jQuery(document).ready(function($) {
   
                         // if array of taxonomy-1 includes slug AND array of taxonomy-2 includes slug
                         var slug = $topicslug.split('_')[1];
-                        console.log(slug)
+                        // console.log(slug)
 
                         if (valuesArray.includes(slug)) {
                             $thisitem.removeClass('hidden');
@@ -153,15 +150,81 @@ jQuery(document).ready(function($) {
                         // if ( $topicslug == $thisspan.attr('class') ) { $thisitem.removeClass('hidden'); }
                     });
                   });
-                //   console.log(postsArray);
+                  
+                  
+                  
                 });
+                // console.log("postsArray", postsArray)
+            console.log("selectedArr", selectedArr)
+            // var selectedArr = []
+            for (var index = 0; index < selectedArr.length; index++) {
+                //       // Splitting each class into two parts, the taxonomy and its value, using the underscore '_' as a delimiter
+                      var parts = selectedArr[index].split('_');
+                //       // Storing the first part as the key and the second part as the value in the 'topicsObject'
+                //     //   selectedArr.push(parts[0],  parts[1]])
+                      partsArr.push(parts)
+                      console.log("parts", parts)
+                  }
+
+                console.log("partsArr", partsArr)
+                  
+                var filterCriteria = {
+                    "application-type-i": [],
+                    "application-type-ii": [],
+                    "associated-group": [],
+                    "data-aggregation": [],
+                    "data-science-skill": [],
+                    "data-source": [],
+                    "data-vendor": [],
+                    "geography": []
+                  };
+//    console.log("selectedArr", selectedArr);
+                  // Update filterCriteria based on additionalCriteria
+                  partsArr.forEach(function(criteriaArray) {
+                    var key = criteriaArray[0];
+                    var value = criteriaArray[1];
+                    
+                    if (filterCriteria.hasOwnProperty(key)) {
+                      filterCriteria[key].push(value);
+                    }
+                  });
+                  
+                  console.log(filterCriteria);
+                  
+                  
+                  
+                  
+                  
+                  
+                  // Function to check if a data entry meets the criteria for a specific category
+                  function meetsCategoryCriteria(dataEntry, categoryCriteria) {
+                    if (Object.keys(categoryCriteria).length === 0) {
+                      return true; // No criteria, so all entries pass
+                    }
+                    
+                    return Object.entries(categoryCriteria).every(function(entry) {
+                      var key = entry[0];
+                      var values = entry[1];
+                      
+                      if (values.length === 0) {
+                        return true; // Empty criteria array, so this criterion is not used for filtering
+                      }
+                      
+                      return values.includes(dataEntry[key]);
+                    });
+                  }
+                  
+                  // Filter the data based on the criteria
+                  var filteredData = postsArray.filter(function(entry) {
+                    return meetsCategoryCriteria(entry, filterCriteria);
+                  });
+                  console.log("filteredData", filteredData);
 
                 // console.log(selectedObj);
                 // console.log("When his gang have grown up to adulthood, they perform a similarly elaborate heist on a group of bank robbers who have stolen several briefcases of cash. They succeed in stealing the cash, and the video concludes with the gang's leader leaving one of the cases with the ice-cream man, walking away happily eating the same ice cream.")
   
             
-                // console.log(selectedArr)
-          });
+            });
 
   
         var $topicsSelectall = $('.sidebar .topics h2 span.select-all');
