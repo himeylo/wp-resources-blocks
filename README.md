@@ -30,6 +30,6 @@ TTI Resources plugin works with TTI Base theme for TTI groups sites depends on [
 - How to setup Github Actions: [Github Actions for WP Engine Build Deploy (comweb)](https://comweb.tti.tamu.edu/github-actions-for-wp-engine-build-deploy/) and, more recently, [Deploying to WPEngine via a Github Action](https://cognition.happycog.com/article/deploying-to-wpe-through-a-git-action)
 
 - ## NOTE:
-The dev branch has a version of the tti resources plugin that works on multple categories/taxonomies
+The dev branch has a version of the tti resources plugin that works on multiple categories/taxonomies
 
 ![resources](https://github.com/ttitamu/tti-resources-plugin/assets/58955802/2dc17a84-95ba-4330-bd07-66a59edbdfbf)
