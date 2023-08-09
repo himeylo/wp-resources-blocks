@@ -97,7 +97,7 @@ jQuery(document).ready(function($) {
                             var parts = classesArray[index].split('_');
                             topicsObject[parts[0]] = parts[1];
                         }
-                        postsArray.push(topicsObject);
+                        postsArray.push([$thisitem, topicsObject]);
 
                         var valuesArray = [];
                         for (var key in topicsObject) {
@@ -106,9 +106,8 @@ jQuery(document).ready(function($) {
                             }
                         }
                         var slug = $topicslug.split('_')[1];
-
                         if (valuesArray.includes(slug)) {
-                            $thisitem.removeClass('hidden');
+                            // $thisitem.removeClass('hidden');
                         }
                     });
                 });
@@ -145,9 +144,15 @@ jQuery(document).ready(function($) {
             }
 
             var filteredData = postsArray.filter(function(entry) {
-                return meetsCategoryCriteria(entry, filterCriteria);
+                return meetsCategoryCriteria(entry[1], filterCriteria);
             });
             console.log("filteredData", filteredData);
+
+            filteredData.map(function(item) {
+                if (item[0]) {
+                   item[0].removeClass('hidden');
+                }
+            });
 
 
 
