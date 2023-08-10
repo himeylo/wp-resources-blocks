@@ -70,12 +70,11 @@ jQuery(document).ready(function($) {
             var x = []
             x.push(classAttribute.split('_'));
             var individualClasses = x[0][0];
-            // console.log(individualClasses)
+            
             topicsArr = topicsArr.concat(individualClasses);
           }
         });
         
-        // console.log(topicsArr);
         $topics.on('click', function() {
             $clicked = $(this);
             $clicked.toggleClass('selected');
@@ -128,17 +127,7 @@ jQuery(document).ready(function($) {
 
             });
             addSelectedCategories(selectedArr, partsArr);
-            // console.log(partsArr)
-            // var filterCriteria = {
-            //     "application-type-i": [],
-            //     "application-type-ii": [],
-            //     "associated-group": [],
-            //     "data-aggregation": [],
-            //     "data-science-skill": [],
-            //     "data-source": [],
-            //     "data-vendor": [],
-            //     "geography": []
-            // };
+
             function createObjectWithEmptyArrays(keysArray) {
                 var result = {};
               
@@ -152,7 +141,7 @@ jQuery(document).ready(function($) {
 
               var filterCriteria = createObjectWithEmptyArrays(topicsArr);
 
-// console.log(filterCriteria);
+
 
             addSelectedToFilterCriteria(partsArr, filterCriteria);
           
@@ -173,7 +162,6 @@ jQuery(document).ready(function($) {
             var filteredData = postsArray.filter(function(entry) {
                 return meetsCategoryCriteria(entry[1], filterCriteria);
             });
-            // console.log("filteredData", filteredData);
 
             filteredData.map(function(item) {
                 if (item[0]) {
