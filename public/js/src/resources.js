@@ -48,28 +48,27 @@ jQuery(document).ready(function($) {
         var $items = $('.item');
 
         function hideAll(items) {
-            items = $('.item');
-            items.each(function() {
+            $items = $('.item');
+            $items.each(function() {
                 $(this).addClass('hidden');
             });
         }
 
         function showAll(items) {
-            items = $('.item');
-            items.each(function() {
+            $items = $('.item');
+            $items.each(function() {
                 $(this).removeClass('hidden');
             });
         }
-        var partsslug;
         var $topics = $('.sidebar .topics li');
         var topicsArr = [];
 
         $topics.each(function() {
           var classAttribute = $(this).attr('class').trim();
           if (classAttribute) {
-            var x = []
-            x.push(classAttribute.split('_'));
-            var individualClasses = x[0][0];
+            var splitClass = []
+            splitClass.push(classAttribute.split('_'));
+            var individualClasses = splitClass[0][0];
             
             topicsArr = topicsArr.concat(individualClasses);
           }
@@ -128,36 +127,11 @@ jQuery(document).ready(function($) {
             });
             addSelectedCategories(selectedArr, partsArr);
 
-            function createObjectWithEmptyArrays(keysArray) {
-                var result = {};
-              
-                for (var i = 0; i < keysArray.length; i++) {
-                  var key = keysArray[i];
-                  result[key] = [];
-                }
-              
-                return result;
-              }
-
-              var filterCriteria = createObjectWithEmptyArrays(topicsArr);
-
-
+              var filterCriteria = generateFilterCriteria(topicsArr);
 
             addSelectedToFilterCriteria(partsArr, filterCriteria);
           
-            function meetsCategoryCriteria(postObjectArray, categoryCriteria) {
-                if (Object.keys(categoryCriteria).length === 0) {
-                    return true;
-                }
-                return Object.entries(categoryCriteria).every(function(entry) {
-                    var key = entry[0];
-                    var values = entry[1];
-                    if (values.length === 0) {
-                        return true;
-                    }
-                    return values.includes(postObjectArray[key]);
-                });
-            }
+
 
             var filteredData = postsArray.filter(function(entry) {
                 return meetsCategoryCriteria(entry[1], filterCriteria);
@@ -207,6 +181,31 @@ jQuery(document).ready(function($) {
 });
 
 
+function generateFilterCriteria(categories) {
+    var result = {};
+  
+    for (var i = 0; i < categories.length; i++) {
+      var key = categories[i];
+      result[key] = [];
+    }
+  
+    return result;
+  }
+
+
+function meetsCategoryCriteria(postObjectArray, categoryCriteria) {
+    if (Object.keys(categoryCriteria).length === 0) {
+        return true;
+    }
+    return Object.entries(categoryCriteria).every(function(entry) {
+        var key = entry[0];
+        var values = entry[1];
+        if (values.length === 0) {
+            return true;
+        }
+        return values.includes(postObjectArray[key]);
+    });
+}
 
 function addSelectedToFilterCriteria(partsArr, filterCriteria) {
     partsArr.forEach(function(criteriaArray) {
