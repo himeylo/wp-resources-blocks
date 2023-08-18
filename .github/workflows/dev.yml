@@ -48,3 +48,4 @@ jobs:
         with:
           WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
           WPE_ENV: sumatti
+          TPO_PATH: "wp-content/plugins/suma-ttibase/"
