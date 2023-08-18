@@ -391,6 +391,8 @@ p.toggle-all {
 
   .sidebar ul {
     background-color: $white;
+    margin: 10px 0px;
+
     display: flex;
     flex-direction: column;
     align-items: baseline;
