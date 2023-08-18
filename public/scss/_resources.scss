@@ -1,3 +1,5 @@
+
+
 p.toggle-all {
   display: none;
   visibility: hidden;
@@ -80,7 +82,7 @@ p.toggle-all {
   }
 
   h3 {
-    background: $blue url('../images/angle-up.svg') 97% center no-repeat;
+    background: $blue url('../images/expand-up.png') 97% center no-repeat;
     background-size: 1.2rem;
     clear: both;
     color: $white;
@@ -131,10 +133,8 @@ p.toggle-all {
 
   h3.collapsed,
   .toggle-all.collapsed {
-    background-image: url('../images/angle-down.svg');
+    background-image: url('../images/expand-down.png');
   }
-
-
 
   .toggle-all .hideall {
     display: inline-flex;
@@ -167,22 +167,6 @@ p.toggle-all {
     }
   }
 
-  .topics-header {
-    background: #500000 url("../images/angle-up.svg") 97% center no-repeat;
-    background-size: 1.2rem;
-    clear: both;
-    color: #fff;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.6px;
-    margin: 0 0 10px 0;
-    text-shadow: 1px 1px 0 #444;
-    text-transform: uppercase;
-  }
-  .topics-header.collapsed {
-    background-image: url("../images/angle-down.svg");
-  }
 
   .featured-box {
     display: -ms-grid;
@@ -360,16 +344,14 @@ p.toggle-all {
   }
 
   .sidebar h2 {
-    background-size: 1.2rem;
-    clear: both;
-    color: #fff;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.6px;
-    margin: 0 0 10px 0;
-    padding: 10px;
-    text-shadow: 1px 1px 0 #444;
+    border-bottom: 3px solid $darkgrey;
+    color: $red;
+    font-family: 'myriad pro', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 5px;
+    padding: 0 0 10px 0;
     text-transform: uppercase;
   }
 
@@ -391,8 +373,6 @@ p.toggle-all {
 
   .sidebar ul {
     background-color: $white;
-    margin: 10px 0px;
-
     display: flex;
     flex-direction: column;
     align-items: baseline;
@@ -413,8 +393,8 @@ p.toggle-all {
       &.selected {
         background: $red;
         color: #eee;
-        width: 100%;
-
+        margin: 3px 0 3px -9999rem;
+        padding: 0.25rem 1rem 0.25rem 9999rem;
       }
     }
   }
