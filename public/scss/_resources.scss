@@ -165,6 +165,23 @@ p.toggle-all {
     }
   }
 
+  .topics-header {
+    background: url("../images/expand-up.png") 97% center no-repeat;
+    background-size: 1.2rem;
+    clear: both;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    margin: 0 0 10px 0;
+    padding: 10px;
+    text-shadow: 1px 1px 0 #444;
+    text-transform: uppercase;
+  }
+  .topics-header.collapsed {
+    background-image: url("../images/expand-down.png");
+  }
 
   .featured-box {
     display: -ms-grid;
@@ -386,12 +403,13 @@ p.toggle-all {
       font-size: 16px;
       line-height: 1.35;
       margin: 3px 0;
-      padding: 0.1rem 0rem 0.25rem 0.45rem;
+      padding: 0.25rem 1rem 0.25rem 0.0;
 
       &.selected {
         background: $red;
         color: #eee;
         width: 100%;
+
       }
     }
   }
