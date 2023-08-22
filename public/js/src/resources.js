@@ -1,5 +1,7 @@
 jQuery(document).ready(function($) {
 	// 'use strict';
+
+  // check
   
   function toggleResources() {
     // $('.format-group').hide();
