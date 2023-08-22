@@ -1,6 +1,6 @@
 jQuery(document).ready(function($) {
   // 'use strict';
-
+// suma checkkkk
   function toggleResources() {
       // $('.format-group').hide();
       $('.content-area').before('<p class="toggle-all"><span class="showall">Show</span><span class="hideall">Hide</span> All</p>');
