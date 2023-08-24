@@ -1,9 +1,17 @@
 <?php
 
 /**
- * Template Name: SUMA Resources TEMPLATE
- * Description: Used as a page template to show resources with robust filtering
+ * This file adds the Resources template to SHSP.
+ *
+ * Template Name: Resources
+ *
+ * @link       https://github.com/ttitamu/tti-resources-plugin
+ * @since      1.0.0
+ * 
+ * @package    TTI_Resources
+ * @subpackage TTI_Resources/templates
  */
+
 
 //* Enqueue scripts
 function tshsp_enqueue_resources_scripts()
@@ -123,7 +131,7 @@ function tshsp_do_resources_sidebar()
         $this_slug = $topic->slug;
         $class = $topic->slug;
         $classes .= $taxonomy . "_" . $class . ' ';
-        echo '<li class="' . $classes . ' ">' . $topic->name . '</li>';
+        echo '<li class="' . $classes . ' ">' . $topic->slug . '</li>';
         // echo $topic;
         // echo '<div class="hidden"><span class="' . $classes . '"></span></div> ';
       }
@@ -187,7 +195,6 @@ function tshsp_do_resource_archive_loop()
         'data-source',
         'data-vendor',
         // 'resource-levels',
-
       );
       $classes = '';
       foreach ($taxonomies as $tax) {
