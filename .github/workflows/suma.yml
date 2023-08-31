@@ -1,0 +1,51 @@
+name: SUMA CI
+
+on:
+  push:
+    branches: suma
+
+  pull_request:
+    branches: suma
+
+# Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v2
+
+
+      - name: Use Node.js 12.x
+        uses: actions/setup-node@v1
+        with:
+          node-version: 12.x
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v2.2.0
+        with:
+          # Version Spec of the version to use.  Examples: 12.x, 10.15.1, >=10.15.0
+          node-version: '14.6'
+      - run: npm install
+
+      - name: Compile production assets
+        run: npm run build
+
+      - name: Remove node_modules
+        run: rm -Rf node_modules
+
+      - name: Remove .git
+        run: rm -Rf .git
+
+
+      - name: GitHub Action for WP Engine Git Deployment - sumatti
+        uses: wpengine/github-action-wpe-site-deploy@v3
+        with:
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
+          WPE_ENV: sumatti
+          TPO_PATH: "wp-content/plugins/suma-ttibase/"

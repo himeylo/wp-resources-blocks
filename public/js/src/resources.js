@@ -1,226 +1,246 @@
 jQuery(document).ready(function($) {
-  // 'use strict';
-// suma checkkkk
-  function toggleResources() {
-      // $('.format-group').hide();
-      $('.content-area').before('<p class="toggle-all"><span class="showall">Show</span><span class="hideall">Hide</span> All</p>');
+    // 'use strict';
 
-      var $toggleall = $('.toggle-all');
-      var $contentblocks = $('.format-group');
-      $toggleall.on('click', function() {
-          $(this).toggleClass('collapsed');
-          $contentblocks.slideToggle(200, function() {
-              $header = $(this).prev();
-              $header.each(function() {
-                  $(this).toggleClass('collapsed');
-              });
-          });
-      });
+    function toggleResources() {
+        // $('.format-group').hide();
+        $('.content-area').before('<p class="toggle-all"><span class="showall">Show</span><span class="hideall">Hide</span> All</p>');
 
-      function hideAll() {
-          $items = $('.item');
-          $items.each(function() {
-              $(this).addClass('hidden');
-          });
-      }
+        var $toggleall = $('.toggle-all');
+        var $contentblocks = $('.format-group');
+        $toggleall.on('click', function() {
+            $(this).toggleClass('collapsed');
+            $contentblocks.slideToggle(200, function() {
+                $header = $(this).prev();
+                $header.each(function() {
+                    $(this).toggleClass('collapsed');
+                });
+            });
+        });
 
-      function showAll() {
-          $items = $('.item');
-          $items.each(function() {
-              $(this).removeClass('hidden');
-          });
-      }
-
-      $headers = $('.resources h3');
-      $headers.on('click', function() {
-          $header = $(this);
-          $content = $header.next();
-          $content.slideToggle(200, function() {
-              $header.toggleClass('collapsed');
-          });
-      });
-  }
-
-  toggleResources();
-
-
-  function connectTaxesWithResources() {
-      var $items = $('.item');
-
-      function hideAll(items) {
-          $items = $('.item');
-          $items.each(function() {
-              $(this).addClass('hidden');
-          });
-      }
-
-      function showAll(items) {
-          $items = $('.item');
-          $items.each(function() {
-              $(this).removeClass('hidden');
-          });
-      }
-      var $topics = $('.sidebar .topics li');
-      var topicsArr = [];
-
-      $topics.each(function() {
-        var classAttribute = $(this).attr('class').trim();
-        if (classAttribute) {
-          var splitClass = []
-          splitClass.push(classAttribute.split('_'));
-          var individualClasses = splitClass[0][0];
-          
-          topicsArr = topicsArr.concat(individualClasses);
+        function hideAll() {
+            $items = $('.item');
+            $items.each(function() {
+                $(this).addClass('hidden');
+            });
         }
-      });
-      
-      $topics.on('click', function() {
-          $clicked = $(this);
-          $clicked.toggleClass('selected');
-          $topicsSelected = $('.sidebar .topics li.selected');
-          $items.each(function() {
-              $(this).addClass('hidden');
-          });
 
-          if ($topicsSelected.length == 0) {
-              $items.each(function() {
-                  $(this).removeClass('hidden');
-              });
+        function showAll() {
+            $items = $('.item');
+            $items.each(function() {
+                $(this).removeClass('hidden');
+            });
+        }
+
+        $headers = $('.resources h3');
+        $headers.on('click', function() {
+            $header = $(this);
+            $content = $header.next();
+            $content.slideToggle(200, function() {
+                $header.toggleClass('collapsed');
+            });
+        });
+    }
+
+    toggleResources();
+
+
+    function connectTaxesWithResources() {
+        var $items = $('.item');
+
+        function hideAll(items) {
+            $items = $('.item');
+            $items.each(function() {
+                $(this).addClass('hidden');
+            });
+        }
+
+        function showAll(items) {
+            $items = $('.item');
+            $items.each(function() {
+                $(this).removeClass('hidden');
+            });
+        }
+        var $topics = $('.sidebar .topics li');
+        var topicsArr = [];
+
+        $topics.each(function() {
+          var classAttribute = $(this).attr('class').trim();
+          if (classAttribute) {
+            var splitClass = []
+            splitClass.push(classAttribute.split('_'));
+            var individualClasses = splitClass[0][0];
+            
+            topicsArr = topicsArr.concat(individualClasses);
+           
           }
-          var selectedArr = []
-          var postsArray = []
-          var partsArr = []
-
-
-          $topicsSelected.each(function() {
-              var $thistopic = $(this);
-              $topicslug = $thistopic.attr('class').replace(' selected', '');
-              selectedArr.push($topicslug)
-              $items.each(function() {
-                  $thisitem = $(this);
-                  $itemspans = $thisitem.find('span');
-                  $itemspans.each(function() {
-                      $thisspan = $(this);
-                      var classesArray = $itemspans.attr('class').split(' ');
-                      var topicsObject = {};
-                      for (var index = 0; index < classesArray.length; index++) {
-                          var parts = classesArray[index].split('_');
-                          topicsObject[parts[0]] = parts[1];
-                      }
-                      postsArray.push([$thisitem, topicsObject]);
-
-                      var valuesArray = [];
-                      for (var key in topicsObject) {
-                          if (topicsObject.hasOwnProperty(key)) {
-                              valuesArray.push(topicsObject[key]);
-                          }
-                      }
-                      var slug = $topicslug.split('_')[1];
-                      if (valuesArray.includes(slug)) {
-                          // $thisitem.removeClass('hidden');
-                      }
-                  });
-              });
-
-
-
-          });
-          addSelectedCategories(selectedArr, partsArr);
-
-            var filterCriteria = generateFilterCriteria(topicsArr);
-
-          addSelectedToFilterCriteria(partsArr, filterCriteria);
+        });
         
+        $topics.on('click', function() {
+            $clicked = $(this);
+            $clicked.toggleClass('selected');
+            $topicsSelected = $('.sidebar .topics li.selected');
+            $items.each(function() {
+                $(this).addClass('hidden');
+            });
+
+            if ($topicsSelected.length == 0) {
+                $items.each(function() {
+                    $(this).removeClass('hidden');
+                });
+            }
+            var selectedArr = []
+            var postsArray = []
+            var partsArr = []
 
 
-          var filteredData = postsArray.filter(function(entry) {
-              return meetsCategoryCriteria(entry[1], filterCriteria);
-          });
+            $topicsSelected.each(function() {
+                var $thistopic = $(this);
+                $topicslug = $thistopic.attr('class').replace(' selected', '');
+                selectedArr.push($topicslug)
+                $items.each(function() {
+                    $thisitem = $(this);
+                    $itemspans = $thisitem.find('span');
+                    $itemspans.each(function() {
+                        $thisspan = $(this);
+                        var classesArray = $itemspans.attr('class').split(' ');
+                        var topicsObject = {};
+                        for (var index = 0; index < classesArray.length; index++) {
+                            var parts = classesArray[index].split('_');
+                            var taxKey = parts[0]
+                            var taxVal = parts[1]
+                            // topicsObject[taxKey] = taxVal;
+                            if (topicsObject.hasOwnProperty(taxKey)) {
+                                // Push the additional value to the existing array
+                                topicsObject[taxKey].push(taxVal);
+                              } else {
+                                // If the key doesn't exist, create a new array with the value
+                                topicsObject[taxKey] = [taxVal];
+                              }
 
-          filteredData.map(function(item) {
-              if (item[0]) {
-                 item[0].removeClass('hidden');
-              }
-          });
+                        }
+                        postsArray.push([$thisitem, topicsObject]);
+
+                        var valuesArray = [];
+                        for (var key in topicsObject) {
+                            if (topicsObject.hasOwnProperty(key)) {
+                                valuesArray.push(topicsObject[key]);
+                            }
+                        }
+                        var slug = $topicslug.split('_')[1];
+                        if (valuesArray.includes(slug)) {
+                            // $thisitem.removeClass('hidden');
+                        }
+                    });
+                });
 
 
 
-      });
+            });
+            addSelectedCategories(selectedArr, partsArr);
+
+              var filterCriteria = generateFilterCriteria(topicsArr);
+
+            addSelectedToFilterCriteria(partsArr, filterCriteria);
+          
 
 
-      var $topicsSelectall = $('.sidebar .topics h2 span.select-all');
-      var $topicsDeselectall = $('.sidebar .topics h2 span.deselect-all');
+            var filteredData = postsArray.filter(function(entry) {
+                return meetsCategoryCriteria(entry[1], filterCriteria);
+            });
 
-      $topicsSelectall.on('click', function() {
-          showAll($items);
-          $(this).hide();
-          $(this).parent().find('.deselect-all').show();
-          $topics.each(function() {
-              $thistopic = $(this);
-              if (!$thistopic.hasClass('selected')) {
-                  $thistopic.addClass('selected');
-              }
-          });
-      });
+            filteredData.map(function(item) {
+                if (item[0]) {
+                   item[0].removeClass('hidden');
+                }
+            });
 
-      $topicsDeselectall.on('click', function() {
-          hideAll($items);
-          $(this).hide();
-          $(this).parent().find('.select-all').show();
-          $topics.each(function() {
-              $thistopic = $(this);
-              if ($thistopic.hasClass('selected')) {
-                  $thistopic.removeClass('selected');
-              }
-          });
-      });
-  }
 
-  connectTaxesWithResources();
+
+        });
+
+
+        var $topicsSelectall = $('.sidebar .topics h2 span.select-all');
+        var $topicsDeselectall = $('.sidebar .topics h2 span.deselect-all');
+
+        $topicsSelectall.on('click', function() {
+            showAll($items);
+            $(this).hide();
+            $(this).parent().find('.deselect-all').show();
+            $topics.each(function() {
+                $thistopic = $(this);
+                if (!$thistopic.hasClass('selected')) {
+                    $thistopic.addClass('selected');
+                }
+            });
+        });
+
+        $topicsDeselectall.on('click', function() {
+            hideAll($items);
+            $(this).hide();
+            $(this).parent().find('.select-all').show();
+            $topics.each(function() {
+                $thistopic = $(this);
+                if ($thistopic.hasClass('selected')) {
+                    $thistopic.removeClass('selected');
+                }
+            });
+        });
+    }
+
+    connectTaxesWithResources();
 
 });
 
 
 function generateFilterCriteria(categories) {
-  var result = {};
-
-  for (var i = 0; i < categories.length; i++) {
-    var key = categories[i];
-    result[key] = [];
+    var result = {};
+  
+    for (var i = 0; i < categories.length; i++) {
+      var key = categories[i];
+      result[key] = [];
+    }
+  
+    return result;
   }
 
-  return result;
-}
-
-
+//   console.log("postObjectArray", postObjectArray)
+//   console.log("postObjectArray[key]",postObjectArray[key])
+//   console.log("values", values)
 function meetsCategoryCriteria(postObjectArray, categoryCriteria) {
-  if (Object.keys(categoryCriteria).length === 0) {
-      return true;
-  }
-  return Object.entries(categoryCriteria).every(function(entry) {
-      var key = entry[0];
-      var values = entry[1];
-      if (values.length === 0) {
-          return true;
-      }
-      return values.includes(postObjectArray[key]);
-  });
+    var objectVals = Object.values(postObjectArray);
+    var valsBucket = objectVals.flat()
+    if (Object.keys(categoryCriteria).length === 0) {
+        return true;
+    }
+    return Object.entries(categoryCriteria).every(function(entry) {
+        var key = entry[0];
+        var values = entry[1];
+        if (values.length === 0) {
+            return true;
+        }
+        var multiTaxVal = postObjectArray[key]
+        for (var i = 0; i < multiTaxVal.length; i++){
+             if (values.includes(multiTaxVal[i])){
+                return true
+             }
+        }
+    });
 }
 
 function addSelectedToFilterCriteria(partsArr, filterCriteria) {
-  partsArr.forEach(function(criteriaArray) {
-      var key = criteriaArray[0];
-      var value = criteriaArray[1];
+    partsArr.forEach(function(criteriaArray) {
+        var key = criteriaArray[0];
+        var value = criteriaArray[1];
 
-      if (filterCriteria.hasOwnProperty(key)) {
-          filterCriteria[key].push(value);
-      }
-  });
+        if (filterCriteria.hasOwnProperty(key)) {
+            filterCriteria[key].push(value);
+        }
+    });
 }
 
 function addSelectedCategories(selectedTaxValue, splitPartsArr) {
-  for (var index = 0; index < selectedTaxValue.length; index++) {
-      var parts = selectedTaxValue[index].split('_');
-      splitPartsArr.push(parts);
-  }
+    for (var index = 0; index < selectedTaxValue.length; index++) {
+        var parts = selectedTaxValue[index].split('_');
+        splitPartsArr.push(parts);
+    }
 }
