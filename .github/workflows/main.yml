@@ -3,10 +3,8 @@ name: CI
 # events but only for the main branch
 on:
   push:
-    branches: main
-
-  pull_request:
-    branches: main
+    branches: 
+    - main
 
 # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -21,7 +19,7 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v3
 
       - name: Setup Node.js environment
         uses: actions/setup-node@v2.2.0
@@ -40,17 +38,16 @@ jobs:
         run: rm -Rf .git
 
       - name: GitHub Action for WP Engine Git Deployment
-        uses: wpengine/github-action-wpe-site-deploy@v2.3.3
+        uses: wpengine/github-action-wpe-site-deploy@v3
         with:
 
           WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
           PHP_LINT: FALSE
           #FLAGS: -azvr --inplace --exclude=".*"
-          CACHE_CLEAR: FALSE
-          TPO_SRC_PATH: "."
-          TPO_PATH: "wp-content/plugins/tti-resources/"
+          CACHE_CLEAR: TRUE
+          REMOTE_PATH: "wp-content/plugins/tti-resources/"
 
           # Branches & Environments 
-          PRD_ENV: ttigroups
-          PRD_BRANCH: main
+          WPE_ENV: ttigroups
+
           
