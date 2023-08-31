@@ -1,5 +1,3 @@
-
-
 p.toggle-all {
   display: none;
   visibility: hidden;
@@ -82,7 +80,7 @@ p.toggle-all {
   }
 
   h3 {
-    background: $blue url('../images/angle-up.svg') 97% center no-repeat;
+    background: $blue url('../images/expand-up.png') 97% center no-repeat;
     background-size: 1.2rem;
     clear: both;
     color: $white;
@@ -133,7 +131,7 @@ p.toggle-all {
 
   h3.collapsed,
   .toggle-all.collapsed {
-    background-image: url('../images/angle-down.svg');
+    background-image: url('../images/expand-down.png');
   }
 
   .toggle-all .hideall {
@@ -165,23 +163,6 @@ p.toggle-all {
     ul {
       padding-left: 0;
     }
-  }
-
-  .topics-header {
-    background: #500000 url("../images/angle-up.svg") 97% center no-repeat;
-    background-size: 1.2rem;
-    clear: both;
-    color: #fff;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.6px;
-    margin: 0 0 10px 0;
-    text-shadow: 1px 1px 0 #444;
-    text-transform: uppercase;
-  }
-  .topics-header.collapsed {
-    background-image: url("../images/angle-down.svg");
   }
 
 
