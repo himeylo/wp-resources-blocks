@@ -2,10 +2,10 @@ name: Dev CI
 
 on:
   push:
-    branches: dev
+    branches: rebuild-files-css-js
 
   pull_request:
-    branches: dev
+    branches: rebuild-files-css-js
 
 # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -47,5 +47,5 @@ jobs:
         uses: wpengine/github-action-wpe-site-deploy@v3
         with:
           WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
-          WPE_ENV: sumatti
-          TPO_PATH: "wp-content/plugins/suma-ttibase/"
+          WPE_ENV: ttigrouspsst
+          REMOTE_PATH: "wp-content/plugins/tti-resources/"
