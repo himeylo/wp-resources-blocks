@@ -32,7 +32,7 @@ remove_action( 'genesis_after_endwhile', 'genesis_posts_nav' );
 function tti_resources_do_resources_header_area() {
   echo '<header class="entry-header wrap">';
   echo '<h1 class="entry-title">Resources</h1>';
-  echo '<p class="intro">Search our list of resources</p>';
+  echo '<p class="intro">Explore our list of resources</p>';
   echo '</header>';
 }
 add_action( 'genesis_after_header', 'tti_resources_do_resources_header_area', 8 );
