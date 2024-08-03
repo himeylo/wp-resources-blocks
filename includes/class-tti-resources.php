@@ -127,11 +127,6 @@ class TTI_Resources {
      */
     require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-tti-resources-post_types.php';
 
-    /**
-     * Include Resources cpt ACF fields.
-     */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/resources-fields.php';
-
 		$this->loader = new TTI_Resources_Loader();
 
 	}
@@ -167,6 +162,8 @@ class TTI_Resources {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 
+		$this->loader->add_filter( 'acf/settings/save_json/name=resource', $plugin_admin, 'tti_resources_acf_json_save_points' );
+
     $plugin_post_types = new TTI_Resources_Post_Types();
 
     /**
@@ -197,7 +194,6 @@ class TTI_Resources {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
 
 		// Override archive template location for custom post type
-		// $this->loader->add_filter( 'template_include', $plugin_public, 'get_custom_post_type_template' );
 		$this->loader->add_filter( 'archive_template', $plugin_public, 'get_custom_post_type_template' );
 
 	}

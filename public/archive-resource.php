@@ -109,6 +109,11 @@ function tti_resources_do_sidebar() {
 
     echo '</ul></div><!-- end .topicsmenu -->';
   }
+
+$dates = get_terms( 'resource_date', array(
+  'orderby'=>'name',
+  'order'=>'ASC'
+));
 }
 // Replaces primary sidebar with resources sidebar
 remove_action( 'genesis_after_content', 'genesis_get_sidebar' );

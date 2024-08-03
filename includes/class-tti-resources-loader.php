@@ -115,5 +115,4 @@ class TTI_Resources_Loader {
 		}
 
 	}
-
 }

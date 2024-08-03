@@ -100,4 +100,14 @@ class TTI_Resources_Admin {
 
 	}
 
+	/**
+	 * Saves ACF resources fields group
+	 *
+	 * @since    1.0.1
+	 */
+	function tti_resources_acf_json_save_point($path) {
+		$path = plugin_dir_url( __FILE__ ) . 'acf';
+		return $path;
+	}
+
 }
