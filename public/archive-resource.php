@@ -7,7 +7,7 @@
  *
  * @link       https://github.com/ttitamu/tti-resources-plugin
  * @since      1.0.0
- * 
+ *
  * @package    TTI_Resources
  * @subpackage TTI_Resources/templates
  */
@@ -27,6 +27,7 @@ remove_action( 'genesis_before_loop', 'genesis_do_breadcrumbs' );
 add_action( 'genesis_after_header', 'genesis_do_breadcrumbs', 7 );
 
 remove_action( 'genesis_after_endwhile', 'genesis_posts_nav' );
+remove_action( 'genesis_sidebar', 'genesis_do_sidebar' );
 
 // Do 'Resources' page title
 function tti_resources_do_resources_header_area() {
@@ -37,9 +38,9 @@ function tti_resources_do_resources_header_area() {
 }
 add_action( 'genesis_after_header', 'tti_resources_do_resources_header_area', 8 );
 
-/* 
+/*
  * Do Featured Resources section
- * 
+ *
  */
 function tti_resources_do_featured_resources() {
   $types = get_terms( 'resource_type', array( 'order'=>'ASC' ) ); // 'orderby'=>'name',
@@ -86,21 +87,21 @@ function tti_resources_do_featured_resources() {
 }
 add_action('genesis_after_header', 'tti_resources_do_featured_resources', 10);
 
-/* 
+/*
  * Do Resources sidebar
- * 
+ *
  */
 function tti_resources_do_sidebar() {
-  $topics = get_terms( 'focus-area', array( 
-    'orderby'=>'name', 
-    'order'=>'ASC' 
+  $topics = get_terms( 'focus-area', array(
+    'orderby'=>'name',
+    'order'=>'ASC'
   ));
 
   if ( ! empty( $topics ) && ! is_wp_error( $topics ) ) {
     echo '<div class="topics">';
     echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>Focus Areas&nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
     echo '<ul>';
-    
+
     foreach( $topics as $topics ) {
       $this_slug = $topics->slug;
       echo '<li class="' . $this_slug . '">' . $topics->name . '</li>';
@@ -116,14 +117,14 @@ remove_action( 'genesis_sidebar', 'ss_do_sidebar' );
 add_action( 'genesis_sidebar', 'tti_resources_do_sidebar' );
 
 
-/* 
+/*
  * Loops through resources within each format
- * 
+ *
  */
 function tti_resources_do_resource_archive_loop() {
-  $formats = get_terms( 'resource_format', array( 
-    'orderby'=>'name', 
-    'order'=>'ASC' 
+  $formats = get_terms( 'resource_format', array(
+    'orderby'=>'name',
+    'order'=>'ASC'
   ));
 
   if ( ! empty( $formats ) && ! is_wp_error( $formats ) ) {
@@ -178,7 +179,7 @@ function tti_resources_do_resource_archive_loop() {
             }
             echo '</div><!-- end .topic -->';
           }
-  
+
           echo '</div><!-- end .item -->';
         }
       }

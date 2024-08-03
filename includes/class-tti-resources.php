@@ -197,7 +197,8 @@ class TTI_Resources {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
 
 		// Override archive template location for custom post type
-		$this->loader->add_filter( 'template_include', $plugin_public, 'get_custom_post_type_templates' );
+		// $this->loader->add_filter( 'template_include', $plugin_public, 'get_custom_post_type_template' );
+		$this->loader->add_filter( 'archive_template', $plugin_public, 'get_custom_post_type_template' );
 
 	}
 
