@@ -162,8 +162,6 @@ class TTI_Resources {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 
-		$this->loader->add_filter( 'acf/settings/save_json/name=resource', $plugin_admin, 'tti_resources_acf_json_save_points' );
-
     $plugin_post_types = new TTI_Resources_Post_Types();
 
     /**
@@ -177,6 +175,10 @@ class TTI_Resources {
      * @link https://github.com/DevinVinson/WordPress-Plugin-Boilerplate/issues/261
      */
     $this->loader->add_action( 'init', $plugin_post_types, 'create_custom_post_type', 999 );
+
+		// Save acf field groups
+    $this->loader->add_filter('acf/settings/save_json/key=group_5be47231c4ef2', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources
+    $this->loader->add_filter('acf/settings/load_json', $plugin_admin, 'ttiresources_acf_json_load_point');
 	}
 
 	/**

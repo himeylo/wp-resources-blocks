@@ -324,5 +324,3 @@ class TTI_Resources_Post_Types {
     }
 
 }
-
-// endif;
