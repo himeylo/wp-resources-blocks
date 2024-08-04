@@ -1,9 +1,9 @@
 jQuery(document).ready(function($) {
 	// 'use strict';
-  
+
   function toggleResources() {
     // $('.format-group').hide();
-    $('.content-area').before('<p class="toggle-all"><span class="showall">Show</span><span class="hideall">Hide</span> All</p>');
+    // $('.content-area').before('<p class="toggle-all"><span class="showall">Show</span><span class="hideall">Hide</span> All</p>');
 
     var $toggleall = $('.toggle-all');
     var $contentblocks = $('.format-group');
@@ -41,10 +41,11 @@ jQuery(document).ready(function($) {
     });
   }
 
-  toggleResources();
+  // toggleResources();
 
 
   function connectTaxesWithResources() {
+    hideAll();
     function hideAll() {
       $items = $('.item');
       $items.each(function() {
@@ -60,6 +61,8 @@ jQuery(document).ready(function($) {
     }
 
     var $topics = $('.sidebar .topics li');
+    var $formats = $('.format-group');
+    var $taxes = $topics.add($formats);
 
     var $items = $('.item');
     $topics.on('click', function() {
@@ -67,12 +70,12 @@ jQuery(document).ready(function($) {
       $clicked.toggleClass('selected');
       $topicsSelected = $('.sidebar .topics li.selected');
       $items.each(function() {
-        $(this).addClass('hidden');
+        // $(this).addClass('hidden');
       });
 
       if ( $topicsSelected.length == 0 ) {
         $items.each(function() {
-          $(this).removeClass('hidden');
+          $(this).addClass('hidden');
         });
       }
       $topicsSelected.each(function() {
