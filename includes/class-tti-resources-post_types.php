@@ -294,6 +294,8 @@ class TTI_Resources_Post_Types {
                     'administrator',
                 ),
                 'taxonomies'            => array(
+                    'category',
+                    'post_tag',
                     array(
                         'taxonomy'          => 'resource_format',
                         'plural'            => 'Resource Formats',
@@ -320,6 +322,8 @@ class TTI_Resources_Post_Types {
 
         register_taxonomy_for_object_type('focus-area', 'resource');
         register_taxonomy_for_object_type('organizational-area', 'resource');
+        register_taxonomy_for_object_type('category', 'resource');
+        register_taxonomy_for_object_type('post_tag', 'resource');
 
     }
 
