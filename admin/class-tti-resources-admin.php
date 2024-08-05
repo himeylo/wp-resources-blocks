@@ -135,4 +135,35 @@ class TTI_Resources_Admin {
 		return $paths;
 	}
 
+	public function ttiresources_acf_fields_taxonomy_query( $args, $field, $post_id ) {
+
+		$args['orderby'] = 'count';
+		$args['hide_empty'] = true;
+
+		// $args['tax_query'] = array(
+		// 	// 'relation' => 'OR',
+		// 	array(
+		// 		'taxonomy' => 'post_tag',
+		// 		'field' => 'slug',
+		// 		'terms' => array( 'sponsored-project', 'featured' ),
+		// 		'operator' => 'EXISTS',
+		// 	),
+		// );
+
+		return $args;
+}
+
+public function ttiresources_acf_fields_taxonomy_result( $text, $term, $field, $post_id ) {
+
+	if ( $term->slug == 'sponsored-project' ) {
+		$text = $term->slug;
+	} else {
+		$text = null;
+	}
+
+	return $text;
+
+}
+
+
 }

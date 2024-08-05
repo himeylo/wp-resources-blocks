@@ -125,7 +125,7 @@ class TTI_Resources {
     /**
      * The class responsible for registering custom post types
      */
-    require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-tti-resources-post_types.php';
+    // require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-tti-resources-post_types.php';
 
 		$this->loader = new TTI_Resources_Loader();
 
@@ -162,7 +162,7 @@ class TTI_Resources {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 
-    $plugin_post_types = new TTI_Resources_Post_Types();
+    // $plugin_post_types = new TTI_Resources_Post_Types();
 
     /**
      * The problem with the initial activation code is that when the activation hook runs, it's after the init hook has run,
@@ -174,11 +174,17 @@ class TTI_Resources {
      *
      * @link https://github.com/DevinVinson/WordPress-Plugin-Boilerplate/issues/261
      */
-    $this->loader->add_action( 'init', $plugin_post_types, 'create_custom_post_type', 999 );
+    // $this->loader->add_action( 'init', $plugin_post_types, 'create_custom_post_type', 999 );
 
 		// Save acf field groups
-    $this->loader->add_filter('acf/settings/save_json/key=group_5be47231c4ef2', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources
+    $this->loader->add_filter('acf/settings/save_json/key=group_5be47231c4ef2', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources fields
+    $this->loader->add_filter('acf/settings/save_json/key=post_type_66b015aad4616', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources post type
+    $this->loader->add_filter('acf/settings/save_json/key=taxonomy_66b017e9f021e', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources Format taxonomy
+    $this->loader->add_filter('acf/settings/save_json/key=taxonomy_66b0193c6ba38', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources Type taxonomy
     $this->loader->add_filter('acf/settings/load_json', $plugin_admin, 'ttiresources_acf_json_load_point');
+
+		// $this->loader->add_filter('acf/fields/taxonomy/query/key=field_66b01f1aa0cba',  $plugin_admin, 'ttiresources_acf_fields_taxonomy_query', 10, 3);
+		$this->loader->add_filter('acf/fields/taxonomy/result/key=field_66b01f1aa0cba',  $plugin_admin, 'ttiresources_acf_fields_taxonomy_result', 10, 4);
 	}
 
 	/**
