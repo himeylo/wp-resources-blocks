@@ -1,6 +1,6 @@
 {
     "key": "group_5be47231c4ef2",
-    "title": "Resources Fields",
+    "title": "Resources",
     "fields": [
         {
             "key": "field_5be4959f7400f",
@@ -12,7 +12,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "50",
+                "width": "70",
                 "class": "",
                 "id": ""
             },
@@ -20,26 +20,52 @@
             "placeholder": ""
         },
         {
-            "key": "field_63ebe29141643",
-            "label": "Feature this resource?",
-            "name": "featured_type",
+            "key": "field_66ae5fe28b447",
+            "label": "Date of Publication",
+            "name": "resource_date",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "year",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": 1998,
+            "max": 2099,
+            "placeholder": "Enter year (ex: 2000)",
+            "step": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66b01f1aa0cba",
+            "label": "Resource Attributes",
+            "name": "resource_attributes",
             "aria-label": "",
             "type": "taxonomy",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "50",
+                "width": "",
                 "class": "",
                 "id": ""
             },
-            "taxonomy": "resource_type",
+            "taxonomy": "post_tag",
             "add_term": 0,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "field_type": "radio",
+            "field_type": "multi_select",
             "allow_null": 1,
+            "bidirectional": 1,
+            "bidirectional_target": [
+                "field_66b02bf163bfd"
+            ],
             "multiple": 0
         },
         {
@@ -52,7 +78,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "33",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
@@ -62,8 +88,10 @@
             "load_terms": 1,
             "return_format": "object",
             "field_type": "checkbox",
+            "bidirectional": 0,
             "multiple": 0,
-            "allow_null": 0
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_5bfc482d1e784",
@@ -75,7 +103,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "33",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
@@ -85,8 +113,10 @@
             "load_terms": 1,
             "return_format": "object",
             "field_type": "checkbox",
+            "bidirectional": 0,
             "multiple": 0,
-            "allow_null": 0
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_5bfc48731e787",
@@ -98,7 +128,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "33",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
@@ -108,8 +138,10 @@
             "load_terms": 1,
             "return_format": "object",
             "field_type": "checkbox",
+            "bidirectional": 0,
             "multiple": 0,
-            "allow_null": 0
+            "allow_null": 0,
+            "bidirectional_target": []
         }
     ],
     "location": [
@@ -122,20 +154,20 @@
         ]
     ],
     "menu_order": 0,
-    "position": "normal",
-    "style": "seamless",
-    "label_placement": "top",
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "left",
     "instruction_placement": "field",
     "hide_on_screen": [
+        "the_content",
         "discussion",
         "comments",
         "revisions",
         "author",
-        "categories",
-        "tags",
         "send-trackbacks"
     ],
     "active": true,
-    "description": "",
-    "show_in_rest": 1
+    "description": "Resource fields updated",
+    "show_in_rest": 1,
+    "modified": 1722920266
 }

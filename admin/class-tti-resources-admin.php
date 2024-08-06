@@ -100,4 +100,51 @@ class TTI_Resources_Admin {
 
 	}
 
+
+	public function ttiresources_acf_json_filename( $filename, $post, $load_path) {
+
+		$parts = explode('_', $post['key']);
+		$type = $parts[0];
+		$filename = str_replace(
+			array(' ','_'),
+			array('-','-'),
+			$post['title']
+		);
+
+		$filename = $type . '_' . strtolower( $filename ) . '.json';
+
+		return $filename;
+	}
+
+	public function ttiresources_acf_json_save_point($path)
+	{
+
+		$path =  plugin_dir_path( __FILE__ ) . 'acf';
+
+		return $path;
+	}
+
+	// Load acf field groups
+	public function ttiresources_acf_json_load_point($paths)
+	{
+
+		// remove original path (optional)
+		// unset($paths[0]);
+		$paths[] =  plugin_dir_path( __FILE__ ) . 'acf';
+
+		return $paths;
+	}
+
+	public function ttiresources_acf_fields_taxonomy_result( $text, $term, $field, $post_id ) {
+
+		if ( $term->slug == 'sponsored-project' ) {
+			$text = $term->slug;
+		} else {
+			$text = null;
+		}
+
+		return $text;
+
+	}
+
 }

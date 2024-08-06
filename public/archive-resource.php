@@ -7,7 +7,7 @@
  *
  * @link       https://github.com/ttitamu/tti-resources-plugin
  * @since      1.0.0
- * 
+ *
  * @package    TTI_Resources
  * @subpackage TTI_Resources/templates
  */
@@ -27,19 +27,19 @@ remove_action( 'genesis_before_loop', 'genesis_do_breadcrumbs' );
 add_action( 'genesis_after_header', 'genesis_do_breadcrumbs', 7 );
 
 remove_action( 'genesis_after_endwhile', 'genesis_posts_nav' );
+remove_action( 'genesis_sidebar', 'genesis_do_sidebar' );
 
 // Do 'Resources' page title
 function tti_resources_do_resources_header_area() {
-  echo '<header class="entry-header wrap">';
-  echo '<h1 class="entry-title">Resources</h1>';
-  echo '<p class="intro">Explore our list of resources</p>';
-  echo '</header>';
+  echo '<header class="entry-header wrap">'; ?>
+  <h1 class="entry-title"><?php post_type_archive_title(); ?></h1>
+  <?php echo '</header>';
 }
 add_action( 'genesis_after_header', 'tti_resources_do_resources_header_area', 8 );
 
-/* 
+/**
  * Do Featured Resources section
- * 
+ *
  */
 function tti_resources_do_featured_resources() {
   $types = get_terms( 'resource_type', array( 'order'=>'ASC' ) ); // 'orderby'=>'name',
@@ -86,21 +86,29 @@ function tti_resources_do_featured_resources() {
 }
 add_action('genesis_after_header', 'tti_resources_do_featured_resources', 10);
 
-/* 
+/**
  * Do Resources sidebar
- * 
  */
 function tti_resources_do_sidebar() {
-  $topics = get_terms( 'focus-area', array( 
-    'orderby'=>'name', 
-    'order'=>'ASC' 
+    echo '<div class="dates">';
+    echo '<p><label for="year" class="topics-header"><h2 style="display: inline; border-bottom: none;">Publication Years: </h2></label>';
+    echo '<input type="text" id="year" readonly="" style="font-weight: bold;"></p>';
+    echo '<div id="slider-range"></div>';
+    echo '</div><!-- end .dates -->';
+
+  $topics_list = get_terms( 'focus-area', array(
+    'orderby'=>'name',
+    'order'=>'ASC'
   ));
+
+  $cts_sponsored = get_term_by('slug', 'sponsored-project', 'post_tag');
+  $topics = array_merge( array( $cts_sponsored ), $topics_list );
 
   if ( ! empty( $topics ) && ! is_wp_error( $topics ) ) {
     echo '<div class="topics">';
-    echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>Focus Areas&nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
+    echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>Topics &nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
     echo '<ul>';
-    
+
     foreach( $topics as $topics ) {
       $this_slug = $topics->slug;
       echo '<li class="' . $this_slug . '">' . $topics->name . '</li>';
@@ -108,6 +116,7 @@ function tti_resources_do_sidebar() {
 
     echo '</ul></div><!-- end .topicsmenu -->';
   }
+
 }
 // Replaces primary sidebar with resources sidebar
 remove_action( 'genesis_after_content', 'genesis_get_sidebar' );
@@ -115,15 +124,13 @@ add_action( 'genesis_before_content', 'genesis_get_sidebar' );
 remove_action( 'genesis_sidebar', 'ss_do_sidebar' );
 add_action( 'genesis_sidebar', 'tti_resources_do_sidebar' );
 
-
-/* 
- * Loops through resources within each format
- * 
+/**
+ * Loops through resources within each format.
  */
 function tti_resources_do_resource_archive_loop() {
-  $formats = get_terms( 'resource_format', array( 
-    'orderby'=>'name', 
-    'order'=>'ASC' 
+  $formats = get_terms( 'resource_format', array(
+    'orderby'=>'name',
+    'order'=>'ASC'
   ));
 
   if ( ! empty( $formats ) && ! is_wp_error( $formats ) ) {
@@ -148,9 +155,11 @@ function tti_resources_do_resource_archive_loop() {
       if ( $query->have_posts() ) {
         while ( $query->have_posts() ) {
           $query->the_post();
+          global $post;
 
           $link = get_field('link');
-          echo '<div class="item">';
+          $date = get_field('resource_date');
+          echo '<div class="item" data-year="' . $date . '">';
           echo '<a href="' . $link . '">';
 
           $thumbnail = get_the_post_thumbnail();
@@ -169,6 +178,11 @@ function tti_resources_do_resource_archive_loop() {
           echo '</a>';
 
           $topics = get_field('focus');
+          $sponsored = get_the_terms( $post->ID, 'post_tag' );
+          if($sponsored) {
+            $topics = array_merge( $sponsored, $topics );
+          }
+
           if ( $topics ) {
             echo '<div class="topics">';
             echo '<h4>Topics</h4>';
@@ -178,7 +192,7 @@ function tti_resources_do_resource_archive_loop() {
             }
             echo '</div><!-- end .topic -->';
           }
-  
+
           echo '</div><!-- end .item -->';
         }
       }

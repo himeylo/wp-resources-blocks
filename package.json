@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "scss:dev": "node-sass public/scss -o public/css --output-style 'expanded' --source-map true -q",
-    "scss:prod": "node-sass public/scss -o public/css --output-style 'compressed' --source-map false -q",
+    "scss:dev": "sass public/scss/:public/css/ --source-map public/css",
+    "scss:prod": "sass public/scss/:public/css/ --style 'compressed' --no-source-map -q",
     "postcss": "postcss -u autoprefixer -r public/css/*.css",
     "uglify:dev": "uglifyjs public/js/src/*.js -b -o public/js/tti-resources-public.min.js",
     "uglify:prod": "uglifyjs public/js/src/*.js -c -m -o public/js/tti-resources-public.min.js",
@@ -20,10 +20,10 @@
   "license": "ISC",
   "devDependencies": {
     "autoprefixer": "^9.8.6",
-    "node-sass": "^8.0.0",
     "nodemon": "^2.0.4",
     "postcss-cli": "^7.1.2",
-    "uglify-js": "^3.10.4"
+    "sass": "^1.65.1",
+    "uglify-js": "^3.17.4"
   },
   "dependencies": {},
   "repository": {
