@@ -33,14 +33,11 @@ remove_action( 'genesis_sidebar', 'genesis_do_sidebar' );
 function tti_resources_do_resources_header_area() {
   echo '<header class="entry-header wrap">'; ?>
   <h1 class="entry-title"><?php post_type_archive_title(); ?></h1>
-  <?php
-
-  // echo '<p class="intro">Explore our list of resources</p>';
-  echo '</header>';
+  <?php echo '</header>';
 }
 add_action( 'genesis_after_header', 'tti_resources_do_resources_header_area', 8 );
 
-/*
+/**
  * Do Featured Resources section
  *
  */
@@ -89,9 +86,8 @@ function tti_resources_do_featured_resources() {
 }
 add_action('genesis_after_header', 'tti_resources_do_featured_resources', 10);
 
-/*
+/**
  * Do Resources sidebar
- *
  */
 function tti_resources_do_sidebar() {
     echo '<div class="dates">';
@@ -100,16 +96,13 @@ function tti_resources_do_sidebar() {
     echo '<div id="slider-range"></div>';
     echo '</div><!-- end .dates -->';
 
-
   $topics_list = get_terms( 'focus-area', array(
     'orderby'=>'name',
     'order'=>'ASC'
   ));
 
   $cts_sponsored = get_term_by('slug', 'sponsored-project', 'post_tag');
-
   $topics = array_merge( array( $cts_sponsored ), $topics_list );
-  print_r($topics);
 
   if ( ! empty( $topics ) && ! is_wp_error( $topics ) ) {
     echo '<div class="topics">';
@@ -131,11 +124,9 @@ add_action( 'genesis_before_content', 'genesis_get_sidebar' );
 remove_action( 'genesis_sidebar', 'ss_do_sidebar' );
 add_action( 'genesis_sidebar', 'tti_resources_do_sidebar' );
 
-
-// /*
-//  * Loops through resources within each format
-//  *
-//  */
+/**
+ * Loops through resources within each format.
+ */
 function tti_resources_do_resource_archive_loop() {
   $formats = get_terms( 'resource_format', array(
     'orderby'=>'name',
@@ -187,11 +178,15 @@ function tti_resources_do_resource_archive_loop() {
           echo '</a>';
 
           $topics = get_field('focus');
+          $sponsored = get_the_terms( $post->ID, 'post_tag' );
+          if($sponsored) {
+            $topics = array_merge( $sponsored, $topics );
+          }
+
           if ( $topics ) {
             echo '<div class="topics">';
             echo '<h4>Topics</h4>';
             foreach( $topics as $topics ) {
-              // var_dump($topics);
               $this_slug = $topics->slug;
               echo '<span class="' . $this_slug . '">' . $topics->name . '</span> &nbsp; ';
             }
