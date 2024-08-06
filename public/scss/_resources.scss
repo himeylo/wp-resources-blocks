@@ -399,6 +399,11 @@ input#year {
         margin: 3px 0 3px -9999rem;
         padding: 0.25rem 1rem 0.25rem 9999rem;
       }
+
+      &.sponsored-project {
+        font-weight: 700;
+        margin-block: 1em 0.5em;
+      }
     }
   }
 

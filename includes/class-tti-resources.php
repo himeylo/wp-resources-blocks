@@ -179,6 +179,7 @@ class TTI_Resources {
 		// Save acf field groups
     $this->loader->add_filter('acf/settings/save_json/key=group_5be47231c4ef2', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources
     $this->loader->add_filter('acf/settings/load_json', $plugin_admin, 'ttiresources_acf_json_load_point');
+		$this->loader->add_filter('acf/fields/taxonomy/result/key=field_66b01f1aa0cba',  $plugin_admin, 'ttiresources_acf_fields_taxonomy_result', 10, 4);
 	}
 
 	/**

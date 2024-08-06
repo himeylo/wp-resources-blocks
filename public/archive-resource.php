@@ -101,10 +101,15 @@ function tti_resources_do_sidebar() {
     echo '</div><!-- end .dates -->';
 
 
-  $topics = get_terms( 'focus-area', array(
+  $topics_list = get_terms( 'focus-area', array(
     'orderby'=>'name',
     'order'=>'ASC'
   ));
+
+  $cts_sponsored = get_term_by('slug', 'sponsored-project', 'post_tag');
+
+  $topics = array_merge( array( $cts_sponsored ), $topics_list );
+  print_r($topics);
 
   if ( ! empty( $topics ) && ! is_wp_error( $topics ) ) {
     echo '<div class="topics">';
