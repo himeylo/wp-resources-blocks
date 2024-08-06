@@ -33,7 +33,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
+            "default_value": 1999,
             "min": "",
             "max": "",
             "placeholder": 2000,
@@ -42,8 +42,8 @@
             "append": ""
         },
         {
-            "key": "field_63ebe29141643",
-            "label": "Resource attributes",
+            "key": "field_66b01f1aa0cba",
+            "label": "Resource Attributes",
             "name": "resource_attributes",
             "aria-label": "",
             "type": "taxonomy",
@@ -51,45 +51,22 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "50",
+                "width": "",
                 "class": "",
                 "id": ""
             },
-            "taxonomy": "resource_type",
-            "add_term": 0,
-            "save_terms": 1,
-            "load_terms": 1,
-            "return_format": "id",
-            "field_type": "checkbox",
-            "bidirectional": 0,
-            "multiple": 0,
-            "allow_null": 0,
-            "bidirectional_target": []
-        },
-        {
-            "key": "field_5bfc48731e787",
-            "label": "Organizational Area",
-            "name": "organizational_area",
-            "aria-label": "",
-            "type": "taxonomy",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "taxonomy": "organizational-area",
+            "taxonomy": "post_tag",
             "add_term": 0,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "object",
-            "field_type": "checkbox",
-            "bidirectional": 0,
-            "multiple": 0,
-            "allow_null": 0,
-            "bidirectional_target": []
+            "field_type": "multi_select",
+            "allow_null": 1,
+            "bidirectional": 1,
+            "bidirectional_target": [
+                "field_66b02bf163bfd"
+            ],
+            "multiple": 0
         },
         {
             "key": "field_5be48fa3d5a9c",
@@ -140,6 +117,31 @@
             "multiple": 0,
             "allow_null": 0,
             "bidirectional_target": []
+        },
+        {
+            "key": "field_5bfc48731e787",
+            "label": "Organizational Area",
+            "name": "organizational_area",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "organizational-area",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "object",
+            "field_type": "checkbox",
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         }
     ],
     "location": [
@@ -154,7 +156,7 @@
     "menu_order": 0,
     "position": "acf_after_title",
     "style": "default",
-    "label_placement": "top",
+    "label_placement": "left",
     "instruction_placement": "field",
     "hide_on_screen": [
         "the_content",
@@ -162,11 +164,10 @@
         "comments",
         "revisions",
         "author",
-        "tags",
         "send-trackbacks"
     ],
     "active": true,
     "description": "Resource fields updated",
     "show_in_rest": 1,
-    "modified": 1722723926
+    "modified": 1722914298
 }

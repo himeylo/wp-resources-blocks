@@ -188,7 +188,7 @@ p.toggle-all {
   border-right: 0;
 }
 .resources h3 {
-  background: #2a3b90 url("../images/expand-up.png") 97% center no-repeat;
+  background: #2a3b90;
   background-size: 1.2rem;
   clear: both;
   color: #fff;
@@ -215,7 +215,7 @@ p.toggle-all {
   z-index: 999;
 }
 .resources .toggle-all {
-  background: transparent url("../images/expand-up.png") right center no-repeat;
+  background: transparent;
   background-size: 1.2rem;
   color: #2a3b90;
   cursor: pointer;
@@ -226,9 +226,9 @@ p.toggle-all {
   text-align: right;
   text-transform: uppercase;
 }
-.resources h3.collapsed,
-.resources .toggle-all.collapsed {
-  background-image: url("../images/expand-down.png");
+.resources input#year {
+  background-color: #fff;
+  border-color: #fff;
 }
 .resources .toggle-all .hideall {
   display: inline-flex;

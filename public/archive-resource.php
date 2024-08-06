@@ -94,42 +94,10 @@ add_action('genesis_after_header', 'tti_resources_do_featured_resources', 10);
  *
  */
 function tti_resources_do_sidebar() {
-  // $taxonomies = get_object_taxonomies( 'resource', 'objects' );
-  // // print_r($taxonomies);
-
-  // if ($taxonomies) :
-  //   foreach ( $taxonomies as $taxonomy ):
-  //     if ('resource_format' == $taxonomy->name || true === $taxonomy->_builtin ) continue;
-  //     // var_dump($taxonomy);
-  //     $terms = get_terms( $taxonomy->name, array(
-  //   'orderby'=>'name',
-  //   'order'=>'ASC'
-  // ));
-
-  //     if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
-  //   echo '<div class="topics">';
-  //       echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>' . $taxonomy->label . '&nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
-  //   echo '<ul>';
-
-  //       foreach( $terms as $term ) {
-  //         $this_slug = $term->slug;
-  //         echo '<li class="' . $this_slug . '">' . $term->name . '</li>';
-  //   }
-
-  //   echo '</ul></div><!-- end .topicsmenu -->';
-  // }
-  //   endforeach;
-  // endif;
-
     echo '<div class="dates">';
-
-
-    echo '<p>';
-    echo '<label for="year" class="topics-header"><h2 style="display: inline; border-bottom: none;">Publication Years: </h2></label>';
-    echo '<input type="text" id="year" readonly="" style="font-weight: bold;">';
-    echo '</p>';
+    echo '<p><label for="year" class="topics-header"><h2 style="display: inline; border-bottom: none;">Publication Years: </h2></label>';
+    echo '<input type="text" id="year" readonly="" style="font-weight: bold;"></p>';
     echo '<div id="slider-range"></div>';
-
     echo '</div><!-- end .dates -->';
 
 

@@ -4,13 +4,14 @@ jQuery(document).ready(function($) {
   var $items = $('.item').addClass('hidden'); // Add hidden class to all items initially
   var visibilityState = {
     topicsSelected: [],
-    sliderRange: [2000, new Date().getFullYear()]
+    sliderRange: [0, 0]
   };
+  console.log(visibilityState);
 
   function updateVisibility() {
     $items.each(function() {
       var $item = $(this);
-      var year = $item.data('year');
+      var year = $item.data('year') ? $item.data('year') : ( $item.text().match(/\b2\d{3}\b/) ? $item.text().match(/\b2\d{3}\b/)[0] : 1999);
       var isVisible = true;
 
       // Check topic selection
@@ -21,7 +22,7 @@ jQuery(document).ready(function($) {
       }
 
       // Check date range
-      if (year < visibilityState.sliderRange[0] || year > visibilityState.sliderRange[1]) {
+      if (typeof year === undefined || year < visibilityState.sliderRange[0] || year > visibilityState.sliderRange[1]) {
         isVisible = false;
       }
 
@@ -74,29 +75,42 @@ jQuery(document).ready(function($) {
 
     $("#slider-range").slider({
       range: true,
-      min: 2000,
+      min: 1999,
       max: currentYear,
       values: [2000, 2000],
       slide: function(event, ui) {
-        $("#year").val(ui.values[0] + " - " + ui.values[1]);
+        const startYear = ui.values[0] === 1999 ? "unknown" : ui.values[0];
+        const endYear = ui.values[1] === 1999 ? "unknown" : ui.values[1];
+        $("#year").val(startYear + " - " + endYear);
         visibilityState.sliderRange = ui.values;
         updateVisibility();
       }
     });
 
-    $("#year").val($("#slider-range").slider("values", 0) + " - " + $("#slider-range").slider("values", 1));
+    const initialStartYear = $("#slider-range").slider("values", 0) === 1999 ? "unknown" : $("#slider-range").slider("values", 0);
+    const initialEndYear = $("#slider-range").slider("values", 1) === 1999 ? "unknown" : $("#slider-range").slider("values", 1);
+    $("#year").val(initialStartYear + " - " + initialEndYear);
     visibilityState.sliderRange = $("#slider-range").slider("values");
     updateVisibility();
 
-      // Add event listener for click event on the document
-      $(document).on('click', function() {
-          // Set the slider values to a specific range, e.g., 2005 to 2015
-          const newValues = [2000, currentYear];
-          $("#slider-range").slider("values", newValues);
-          $("#year").val(newValues[0] + " - " + newValues[1]);
-          visibilityState.sliderRange = newValues;
-          updateVisibility();
-      });
+    // Add event listener for click event on the document
+    let isFirstClick = true;
+
+    $(document).on('click', function() {
+      if (isFirstClick) {
+        // Set the slider values to a specific range, e.g., 1999 to currentYear
+        const newValues = [1999, currentYear];
+        $("#slider-range").slider("values", newValues);
+        const startYear = newValues[0] === 1999 ? "unknown" : newValues[0];
+        const endYear = newValues[1] === 1999 ? "unknown" : newValues[1];
+        $("#year").val(startYear + " - " + endYear);
+        visibilityState.sliderRange = newValues;
+        updateVisibility();
+
+        // Set the flag to false after the first click
+        isFirstClick = false;
+      }
+    });
   }
 
   connectTaxesWithResources();

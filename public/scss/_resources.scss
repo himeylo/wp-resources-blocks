@@ -80,7 +80,7 @@ p.toggle-all {
   }
 
   h3 {
-    background: $blue url('../images/expand-up.png') 97% center no-repeat;
+    background: $blue;
     background-size: 1.2rem;
     clear: both;
     color: $white;
@@ -112,7 +112,7 @@ p.toggle-all {
     }
 
   .toggle-all {
-    background: transparent url('../images/expand-up.png') right center no-repeat;
+    background: transparent;
     background-size: 1.2rem;
     color: $blue;
     cursor: pointer;
@@ -129,9 +129,14 @@ p.toggle-all {
     }
   }
 
+input#year {
+  background-color:#fff;
+  border-color: #fff;
+}
+
   h3.collapsed,
   .toggle-all.collapsed {
-    background-image: url('../images/expand-down.png');
+    // background-image: url('../images/expand-down.png');
   }
 
   .toggle-all .hideall {
