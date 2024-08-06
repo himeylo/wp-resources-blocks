@@ -135,4 +135,16 @@ class TTI_Resources_Admin {
 		return $paths;
 	}
 
+	public function ttiresources_acf_fields_taxonomy_result( $text, $term, $field, $post_id ) {
+
+		if ( $term->slug == 'sponsored-project' ) {
+			$text = $term->slug;
+		} else {
+			$text = null;
+		}
+
+		return $text;
+
+	}
+
 }
