@@ -57,7 +57,7 @@ p.toggle-all {
     // -ms-flex-pack: justify;
     // justify-content: space-between;
     h1 {
-      margin-bottom: 0;
+      margin-bottom: 1em;
     }
 
     p {
@@ -139,7 +139,7 @@ p.toggle-all {
   }
 
   .toggle-all .showall,
-  .item.hidden {
+  .item.hidden.hidden-year {
     display: none;
   }
 

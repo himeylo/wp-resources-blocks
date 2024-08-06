@@ -31,9 +31,11 @@ remove_action( 'genesis_sidebar', 'genesis_do_sidebar' );
 
 // Do 'Resources' page title
 function tti_resources_do_resources_header_area() {
-  echo '<header class="entry-header wrap">';
-  echo '<h1 class="entry-title">Resources</h1>';
-  echo '<p class="intro">Explore our list of resources</p>';
+  echo '<header class="entry-header wrap">'; ?>
+  <h1 class="entry-title"><?php post_type_archive_title(); ?></h1>
+  <?php
+
+  // echo '<p class="intro">Explore our list of resources</p>';
   echo '</header>';
 }
 add_action( 'genesis_after_header', 'tti_resources_do_resources_header_area', 8 );
@@ -92,6 +94,45 @@ add_action('genesis_after_header', 'tti_resources_do_featured_resources', 10);
  *
  */
 function tti_resources_do_sidebar() {
+  // $taxonomies = get_object_taxonomies( 'resource', 'objects' );
+  // // print_r($taxonomies);
+
+  // if ($taxonomies) :
+  //   foreach ( $taxonomies as $taxonomy ):
+  //     if ('resource_format' == $taxonomy->name || true === $taxonomy->_builtin ) continue;
+  //     // var_dump($taxonomy);
+  //     $terms = get_terms( $taxonomy->name, array(
+  //   'orderby'=>'name',
+  //   'order'=>'ASC'
+  // ));
+
+  //     if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
+  //   echo '<div class="topics">';
+  //       echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>' . $taxonomy->label . '&nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
+  //   echo '<ul>';
+
+  //       foreach( $terms as $term ) {
+  //         $this_slug = $term->slug;
+  //         echo '<li class="' . $this_slug . '">' . $term->name . '</li>';
+  //   }
+
+  //   echo '</ul></div><!-- end .topicsmenu -->';
+  // }
+  //   endforeach;
+  // endif;
+
+    echo '<div class="dates">';
+
+
+    echo '<p>';
+    echo '<label for="year" class="topics-header"><h2 style="display: inline; border-bottom: none;">Publication Years: </h2></label>';
+    echo '<input type="text" id="year" readonly="" style="font-weight: bold;">';
+    echo '</p>';
+    echo '<div id="slider-range"></div>';
+
+    echo '</div><!-- end .dates -->';
+
+
   $topics = get_terms( 'focus-area', array(
     'orderby'=>'name',
     'order'=>'ASC'
@@ -99,7 +140,7 @@ function tti_resources_do_sidebar() {
 
   if ( ! empty( $topics ) && ! is_wp_error( $topics ) ) {
     echo '<div class="topics">';
-    echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>Focus Areas&nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
+    echo '<div class="topics-header"><span class="filterby">Filter by </span><h2>Topics &nbsp; <span class="select-all">Select All</span><span class="deselect-all">Deselect All</span></h2></div>';
     echo '<ul>';
 
     foreach( $topics as $topics ) {
@@ -110,10 +151,6 @@ function tti_resources_do_sidebar() {
     echo '</ul></div><!-- end .topicsmenu -->';
   }
 
-$dates = get_terms( 'resource_date', array(
-  'orderby'=>'name',
-  'order'=>'ASC'
-));
 }
 // Replaces primary sidebar with resources sidebar
 remove_action( 'genesis_after_content', 'genesis_get_sidebar' );
@@ -122,10 +159,10 @@ remove_action( 'genesis_sidebar', 'ss_do_sidebar' );
 add_action( 'genesis_sidebar', 'tti_resources_do_sidebar' );
 
 
-/*
- * Loops through resources within each format
- *
- */
+// /*
+//  * Loops through resources within each format
+//  *
+//  */
 function tti_resources_do_resource_archive_loop() {
   $formats = get_terms( 'resource_format', array(
     'orderby'=>'name',
@@ -154,9 +191,11 @@ function tti_resources_do_resource_archive_loop() {
       if ( $query->have_posts() ) {
         while ( $query->have_posts() ) {
           $query->the_post();
+          global $post;
 
           $link = get_field('link');
-          echo '<div class="item">';
+          $date = get_field('resource_date');
+          echo '<div class="item" data-year="' . $date . '">';
           echo '<a href="' . $link . '">';
 
           $thumbnail = get_the_post_thumbnail();
@@ -179,6 +218,7 @@ function tti_resources_do_resource_archive_loop() {
             echo '<div class="topics">';
             echo '<h4>Topics</h4>';
             foreach( $topics as $topics ) {
+              // var_dump($topics);
               $this_slug = $topics->slug;
               echo '<span class="' . $this_slug . '">' . $topics->name . '</span> &nbsp; ';
             }

@@ -66,6 +66,8 @@ class TTI_Resources_Public {
 		*/
 
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/tti-resources-public.css', array(), $this->version, 'all' );
+		wp_enqueue_style("jquery-ui-css", "https://code.jquery.com/ui/1.14.0/themes/blitzer/jquery-ui.css");
+
 
 	}
 
@@ -89,6 +91,8 @@ class TTI_Resources_Public {
 		*/
 
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/tti-resources-public.min.js', array( 'jquery' ), $this->version, false );
+		wp_enqueue_script( "jquery-ui", 'https://code.jquery.com/ui/1.14.0/jquery-ui.min.js');
+
 
 	}
 
