@@ -79,16 +79,16 @@ jQuery(document).ready(function($) {
       max: currentYear,
       values: [2000, 2000],
       slide: function(event, ui) {
-        const startYear = ui.values[0] === 1999 ? "unknown" : ui.values[0];
-        const endYear = ui.values[1] === 1999 ? "unknown" : ui.values[1];
+        const startYear = ui.values[0] === 1999 ? "unset" : ui.values[0];
+        const endYear = ui.values[1] === 1999 ? "unset" : ui.values[1];
         $("#year").val(startYear + " - " + endYear);
         visibilityState.sliderRange = ui.values;
         updateVisibility();
       }
     });
 
-    const initialStartYear = $("#slider-range").slider("values", 0) === 1999 ? "unknown" : $("#slider-range").slider("values", 0);
-    const initialEndYear = $("#slider-range").slider("values", 1) === 1999 ? "unknown" : $("#slider-range").slider("values", 1);
+    const initialStartYear = $("#slider-range").slider("values", 0) === 1999 ? "unset" : $("#slider-range").slider("values", 0);
+    const initialEndYear = $("#slider-range").slider("values", 1) === 1999 ? "unset" : $("#slider-range").slider("values", 1);
     $("#year").val(initialStartYear + " - " + initialEndYear);
     visibilityState.sliderRange = $("#slider-range").slider("values");
     updateVisibility();
@@ -101,8 +101,8 @@ jQuery(document).ready(function($) {
         // Set the slider values to a specific range, e.g., 1999 to currentYear
         const newValues = [1999, currentYear];
         $("#slider-range").slider("values", newValues);
-        const startYear = newValues[0] === 1999 ? "unknown" : newValues[0];
-        const endYear = newValues[1] === 1999 ? "unknown" : newValues[1];
+        const startYear = newValues[0] === 1999 ? "unset" : newValues[0];
+        const endYear = newValues[1] === 1999 ? "unset" : newValues[1];
         $("#year").val(startYear + " - " + endYear);
         visibilityState.sliderRange = newValues;
         updateVisibility();
