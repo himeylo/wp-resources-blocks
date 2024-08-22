@@ -3,6 +3,11 @@ p.toggle-all {
   visibility: hidden;
 }
 
+.resources .sidebar.sidebar-primary {
+  margin-top: -2rem;
+  background: transparent;
+}
+
 .resources {
   p.toggle-all {
     display: block;
@@ -42,22 +47,8 @@ p.toggle-all {
   }
 
   .entry-header {
-    // margin-bottom: 20px;
-
-    // display: -ms-flexbox;
-    // display: -webkit-flex;
-    // display: flex;
-    // -webkit-flex-direction: row;
-    // -ms-flex-direction: row;
-    // flex-direction: row;
-    // -webkit-flex-wrap: wrap;
-    // -ms-flex-wrap: wrap;
-    // flex-wrap: wrap;
-    // -webkit-justify-content: space-between;
-    // -ms-flex-pack: justify;
-    // justify-content: space-between;
     h1 {
-      margin-bottom: 1em;
+      margin-bottom: 2em;
     }
 
     p {
@@ -348,12 +339,13 @@ input#year {
 
   .sidebar h2 {
     border-bottom: 3px solid $darkgrey;
-    color: $red;
+    color: $tan;
     font-family: 'myriad pro', sans-serif;
-    font-size: 22px;
+    font-size: 20px;
     letter-spacing: 1px;
     line-height: 1;
     margin-bottom: 5px;
+    margin-top: 2rem;
     padding: 0 0 10px 0;
     text-transform: uppercase;
   }
@@ -387,17 +379,25 @@ input#year {
     li {
       border-color: $grey;
       border-width: 5px;
+      border-radius: 3px;
       cursor: pointer;
       font-size: 16px;
       line-height: 1.35;
       margin: 3px 0;
-      padding: 0.25rem 1rem 0.25rem 0.0;
+      padding: 0.25rem 0.5rem 0.25rem 0;
 
       &.selected {
-        background: $red;
-        color: #eee;
-        margin: 3px 0 3px -9999rem;
-        padding: 0.25rem 1rem 0.25rem 9999rem;
+        background: $highlight;
+        // color: #eee;
+        // margin: 3px 0 3px -9999rem;
+        padding-left: 0.5rem;
+        margin-left: -1.5rem;
+
+        &:before {
+          content: '✓';
+          margin-inline: -0.5rem 0.25rem;
+          padding-inline: 0.25rem;
+        }
       }
 
       &.sponsored-project {
@@ -419,5 +419,12 @@ input#year {
     .resources .site-inner {
       padding: 30px 10%;
     }
+  }
+
+  .ui-widget-header {
+    background: $blue;
+    color: $white;
+    font-weight: 700;
+    text-transform: uppercase;
   }
 }
