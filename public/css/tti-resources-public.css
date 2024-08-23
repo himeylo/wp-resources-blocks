@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .post-type-archive-resource ol, .post-type-archive-resource ul {
   word-break: break-word;
 }
@@ -143,6 +144,11 @@ p.toggle-all {
   visibility: hidden;
 }
 
+.resources .sidebar.sidebar-primary {
+  margin-top: -2rem;
+  background: transparent;
+}
+
 .resources p.toggle-all {
   display: block;
   visibility: visible;
@@ -171,7 +177,7 @@ p.toggle-all {
   background-color: #fff;
 }
 .resources .entry-header h1 {
-  margin-bottom: 1em;
+  margin-bottom: 2em;
 }
 .resources .entry-header p {
   margin-top: 0;
@@ -188,7 +194,7 @@ p.toggle-all {
   border-right: 0;
 }
 .resources h3 {
-  background: #2a3b90;
+  background: #003C71;
   background-size: 1.2rem;
   clear: both;
   color: #fff;
@@ -217,7 +223,7 @@ p.toggle-all {
 .resources .toggle-all {
   background: transparent;
   background-size: 1.2rem;
-  color: #2a3b90;
+  color: #003C71;
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
@@ -402,12 +408,13 @@ p.toggle-all {
 }
 .resources .sidebar h2 {
   border-bottom: 3px solid #80828d;
-  color: #be1e2d;
+  color: #998542;
   font-family: "myriad pro", sans-serif;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 1px;
   line-height: 1;
   margin-bottom: 5px;
+  margin-top: 2rem;
   padding: 0 0 10px 0;
   text-transform: uppercase;
 }
@@ -438,17 +445,22 @@ p.toggle-all {
 .resources .sidebar ul li {
   border-color: #d1d3d4;
   border-width: 5px;
+  border-radius: 3px;
   cursor: pointer;
   font-size: 16px;
   line-height: 1.35;
   margin: 3px 0;
-  padding: 0.25rem 1rem 0.25rem 0;
+  padding: 0.25rem 0.5rem 0.25rem 0;
 }
 .resources .sidebar ul li.selected {
-  background: #be1e2d;
-  color: #eee;
-  margin: 3px 0 3px -9999rem;
-  padding: 0.25rem 1rem 0.25rem 9999rem;
+  background: rgba(225, 175, 33, 0.5019607843);
+  padding-left: 0.5rem;
+  margin-left: -1.5rem;
+}
+.resources .sidebar ul li.selected:before {
+  content: "✓";
+  margin-inline: -0.5rem 0.25rem;
+  padding-inline: 0.25rem;
 }
 .resources .sidebar ul li.sponsored-project {
   font-weight: 700;
@@ -465,9 +477,15 @@ p.toggle-all {
     padding: 30px 10%;
   }
 }
+.resources .ui-widget-header {
+  background: #003C71;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+}
 
 .site-footer {
-  background-color: #2a3b90;
+  background-color: #003C71;
 }
 
 html,

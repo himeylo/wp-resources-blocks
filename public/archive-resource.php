@@ -91,8 +91,8 @@ add_action('genesis_after_header', 'tti_resources_do_featured_resources', 10);
  */
 function tti_resources_do_sidebar() {
     echo '<div class="dates">';
-    echo '<p><label for="year" class="topics-header"><h2 style="display: inline; border-bottom: none;">Publication Years </h2></label>';
-    echo '<input type="text" id="year" readonly="" style="font-weight: bold;"></p>';
+    echo '<label for="year" class="topics-header"><h2 style="border-bottom: none;">Publication Years </h2></label>';
+    echo '<input type="text" id="year" readonly="" style="font-weight: bold;">';
     echo '<div id="slider-range"></div>';
     echo '</div><!-- end .dates -->';
 
