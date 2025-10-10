@@ -136,7 +136,7 @@ function tti_resources_do_resource_archive_loop() {
   if ( ! empty( $formats ) && ! is_wp_error( $formats ) ) {
     foreach( $formats as $format ) {
       $this_slug = $format->slug;
-      echo '<h3 class="' . $this_slug . '" id="' . $this_slug . '">' . $format->name . '</h3>';
+      echo '<h3 class="' . $this_slug . ' format-group-header" id="' . $this_slug . '">' . $format->name . '</h3>';
       echo '<div class="format-group ' . $this_slug . '">';
 
       $args = array(

@@ -4,7 +4,8 @@ jQuery(document).ready(function($) {
   var $items = $('.item').addClass('hidden'); // Add hidden class to all items initially
   var visibilityState = {
     topicsSelected: [],
-    sliderRange: [0, 0]
+    sliderRange: [0, 0],
+    collapsedGroups: {}
   };
   console.log(visibilityState);
 
@@ -70,6 +71,82 @@ jQuery(document).ready(function($) {
     });
   }
 
+  function connectFormatGroupAccordion() {
+    // Initialize headers for accessibility
+    $('.format-group-header').each(function(index) {
+      var $header = $(this);
+      // Ensure the header is focusable
+      if (!$header.attr('tabindex')) $header.attr('tabindex', '0');
+      // Link header to the next sibling .format-group (accordion panel)
+      var $panel = $header.next('.format-group');
+      if (!$panel.length) {
+        // fallback: closest .format-group (existing behavior)
+        $panel = $header.closest('.format-group');
+      }
+      var panelId = $panel.attr('id') || '__format_group_index_' + index;
+      $panel.attr('id', panelId);
+      $header.attr('role', 'button');
+      $header.attr('aria-controls', panelId);
+      // aria-expanded should reflect whether any children are visible
+      var anyVisible = $panel.find('.item').filter(function() { return !$(this).hasClass('hidden'); }).length > 0;
+      $header.attr('aria-expanded', anyVisible ? 'true' : 'false');
+      if (anyVisible) {
+        $panel.removeClass('collapsed');
+      } else {
+        $panel.addClass('collapsed');
+      }
+    });
+
+    // Click and keyboard handlers
+    $(document).on('click', '.format-group-header', function(e) {
+      e.preventDefault();
+      toggleFormatGroup($(this));
+    });
+
+    // Support Enter and Space to toggle when header is focused
+    $(document).on('keydown', '.format-group-header', function(e) {
+      var key = e.which || e.keyCode;
+      if (key === 13 || key === 32) { // Enter or Space
+        e.preventDefault();
+        toggleFormatGroup($(this));
+      }
+    });
+
+    function toggleFormatGroup($header) {
+      var $group = $header.next('.format-group');
+      if (!$group.length) {
+        $group = $header.closest('.format-group');
+      }
+      if (!$group.length) return;
+      var key = $group.attr('id') || '__format_group_index_' + $group.index('.format-group');
+      var currentlyCollapsed = !!visibilityState.collapsedGroups[key];
+      var $childrenItems = $group.find('.item');
+      var anyVisible = $childrenItems.filter(function() { return !$(this).hasClass('hidden'); }).length > 0;
+
+      if (currentlyCollapsed) {
+        // Expand
+        delete visibilityState.collapsedGroups[key];
+        updateVisibility();
+        $group.removeClass('collapsed');
+        $header.attr('aria-expanded', 'true');
+      } else {
+        if (anyVisible) {
+          // Collapse
+          visibilityState.collapsedGroups[key] = true;
+          $group.addClass('collapsed');
+          $childrenItems.addClass('hidden');
+          $header.attr('aria-expanded', 'false');
+        } else {
+          // Nothing visible — ensure expanded state
+          delete visibilityState.collapsedGroups[key];
+          $group.removeClass('collapsed');
+          updateVisibility();
+          $header.attr('aria-expanded', 'true');
+        }
+      }
+    }
+  }
+
   function resourceDateSlider() {
     const currentYear = new Date().getFullYear();
 
@@ -114,5 +191,6 @@ jQuery(document).ready(function($) {
   }
 
   connectTaxesWithResources();
+  connectFormatGroupAccordion();
   resourceDateSlider();
 });
