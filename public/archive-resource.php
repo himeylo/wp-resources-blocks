@@ -185,10 +185,9 @@ function tti_resources_do_resource_archive_loop() {
 
           if ( $topics ) {
             echo '<div class="topics">';
-            echo '<h4>Topics</h4>';
             foreach( $topics as $topics ) {
               $this_slug = $topics->slug;
-              echo '<span class="' . $this_slug . '">' . $topics->name . '</span> &nbsp; ';
+              echo '<span class="' . $this_slug . '"></span>';
             }
             echo '</div><!-- end .topic -->';
           }

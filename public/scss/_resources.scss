@@ -148,10 +148,141 @@ input#year {
   }
 
   .topics {
-    margin: initial;
+    margin: 0;
 
     ul li {
       list-style-type: none;
+      position: relative;
+      padding-left: 32px;
+      margin-left: 32px;
+
+      &.sponsored-project::before { 
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/plugins/tti-resources-plugin/public/images/sponsored.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.advanced-analytics::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/advanced-technology.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.bicyclists::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/bicyclists.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.children-and-young-adults::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/children-and-young-adults.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.impaired-driving::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/impaired-driving.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.motorcycles::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/motorcycles.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.occupant-protection::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/occupant-protection.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.pedestrians::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/pedestrian.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.traffic-safety-analysis-tools::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/traffic-safety-analysis-tools.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.trucks::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/trucks.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      &.workers::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/workers.png') no-repeat center center / contain;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      &.selected::before {
+        width: 30px;
+        height: 30px;
+        margin-left: -5px;
+      }
     }
   }
 
@@ -315,17 +446,144 @@ input#year {
 
   .format-group .item span {
     font-size: 12px;
+    margin: 8px 4px 0 0;
+
+    &.sponsored-project::after {
+        background: url('/wp-content/plugins/tti-resources-plugin/public/images/sponsored.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.advanced-analytics::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/advanced-technology.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.bicyclists::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/bicyclists.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.children-and-young-adults::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/children-and-young-adults.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.impaired-driving::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/impaired-driving.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.motorcycles::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/motorcycles.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.occupant-protection::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/occupant-protection.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.pedestrians::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/pedestrian.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.traffic-safety-analysis-tools::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/traffic-safety-analysis-tools.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.trucks::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/trucks.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
+      &.workers::after {
+        background: url('/wp-content/themes/ttibase/assets/icons/cts/workers.png') no-repeat center center / contain;
+        content: '';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        // position: absolute;
+        // left: 0;
+        top: 50%;
+        // transform: translateY(-50%);
+      }
   }
 
-  .format-group .item div {
-    clip: rect(0 0 0 0);
-    border: 0;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-    width: 1px;
+  // .format-group .item div {
+  //   clip: rect(0 0 0 0);
+  //   border: 0;
+  //   height: 1px;
+  //   margin: -1px;
+  //   overflow: hidden;
+  //   padding: 0;
+  //   position: absolute;
+  //   width: 1px;
+  // }
+
+  .format-group .item h4 {
+    display:none;
   }
 
   .sidebar {
@@ -350,12 +608,13 @@ input#year {
     text-transform: uppercase;
   }
 
-  .sidebar h2 span {
+  .sidebar h2 span,
+  button {
     color: $darkgrey;
     cursor: pointer;
     display: inline;
     float: none;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.5px;
@@ -381,23 +640,23 @@ input#year {
       border-width: 5px;
       border-radius: 3px;
       cursor: pointer;
-      font-size: 16px;
+      font-size: 17px;
       line-height: 1.35;
-      margin: 3px 0;
-      padding: 0.25rem 0.5rem 0.25rem 0;
+      margin: 6px 0;
+      // padding: 0.25rem 0.5rem 0.25rem 0;
 
       &.selected {
         background: $highlight;
         // color: #eee;
         // margin: 3px 0 3px -9999rem;
-        padding-left: 0.5rem;
-        margin-left: -1.5rem;
+        // padding-left: 0.5rem;
+        // margin-left: -1.5rem;
 
-        &:before {
-          content: '✓';
-          margin-inline: -0.5rem 0.25rem;
-          padding-inline: 0.25rem;
-        }
+        // &:before {
+        //   content: '✓';
+        //   margin-inline: -0.5rem 0.25rem;
+        //   padding-inline: 0.25rem;
+        // }
       }
 
       &.sponsored-project {

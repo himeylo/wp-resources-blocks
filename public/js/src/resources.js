@@ -23,7 +23,13 @@ jQuery(document).ready(function($) {
       }
 
       // Check date range
-      if (typeof year === undefined || year < visibilityState.sliderRange[0] || year > visibilityState.sliderRange[1]) {
+      var startYear = visibilityState.sliderRange[0];
+      var endYear = visibilityState.sliderRange[1];
+      if (
+        typeof year === "undefined" ||
+        (startYear !== null && year < startYear) ||
+        (endYear !== null && year > endYear)
+      ) {
         isVisible = false;
       }
 
@@ -149,44 +155,105 @@ jQuery(document).ready(function($) {
 
   function resourceDateSlider() {
     const currentYear = new Date().getFullYear();
+    let sliderInitialized = false;
 
-    $("#slider-range").slider({
-      range: true,
-      min: 1999,
-      max: currentYear,
-      values: [2000, 2000],
-      slide: function(event, ui) {
-        const startYear = ui.values[0] === 1999 ? "unset" : ui.values[0];
-        const endYear = ui.values[1] === 1999 ? "unset" : ui.values[1];
-        $("#year").val(startYear + " - " + endYear);
-        visibilityState.sliderRange = ui.values;
-        updateVisibility();
+    // Initial state: no date filtering, label says "All years"
+    $("#year").val("All years");
+    visibilityState.sliderRange = [null, null];
+
+    // Add the "define date range" button if not present
+    if ($("#slider-define-range").length === 0) {
+      $("#slider-range").after('<button id="slider-define-range" type="button" style="margin-left:10px;">Select year(s)</button>');
+    }
+
+    // Add the "Reset dates" button if not present
+    if ($("#slider-reset-dates").length === 0) {
+      $("#slider-range").after('<button id="slider-reset-dates" type="button" style="margin-left:10px; display:none;">Reset dates</button>');
+    }
+
+    // Hide the slider until the user wants to define a range
+    $("#slider-range").hide();
+
+    // Handler for "define date range" button
+    $("#slider-define-range").on('click', function() {
+      // Show the slider
+      $("#slider-range").show();
+      // Show the reset button
+      $("#slider-reset-dates").show();
+      // Change button text to "reset" or hide it
+      $(this).hide();
+
+      // Initialize the slider if not already done
+      if (!sliderInitialized) {
+        $("#slider-range").slider({
+          range: true,
+          min: 1999,
+          max: currentYear,
+          values: [1999, currentYear],
+          slide: function(event, ui) {
+            let startYear = ui.values[0];
+            let endYear = ui.values[1];
+            // If full range, show "Any"
+            if (startYear === 1999 && endYear === currentYear) {
+              $("#year").val("Any");
+              visibilityState.sliderRange = [null, null];
+            } else {
+              // Only show selected values, otherwise "Any"
+              let label = "";
+              label += (startYear === 1999) ? "Any" : startYear;
+              label += " - ";
+              label += (endYear === currentYear) ? "Now" : endYear;
+              $("#year").val(label);
+              visibilityState.sliderRange = [
+                (startYear === 1999) ? null : startYear,
+                (endYear === currentYear) ? null : endYear
+              ];
+            }
+            updateVisibility();
+          }
+        });
+        sliderInitialized = true;
       }
+
+      // Set initial label to "Anytime"
+      $("#year").val("Anytime");
+      visibilityState.sliderRange = [null, null];
+      updateVisibility();
     });
 
-    const initialStartYear = $("#slider-range").slider("values", 0) === 1999 ? "unset" : $("#slider-range").slider("values", 0);
-    const initialEndYear = $("#slider-range").slider("values", 1) === 1999 ? "unset" : $("#slider-range").slider("values", 1);
-    $("#year").val(initialStartYear + " - " + initialEndYear);
-    visibilityState.sliderRange = $("#slider-range").slider("values");
-    updateVisibility();
-
-    // Add event listener for click event on the document
-    let isFirstClick = true;
-
-    $(document).on('click', function() {
-      if (isFirstClick) {
-        // Set the slider values to a specific range, e.g., 1999 to currentYear
-        const newValues = [1999, currentYear];
-        $("#slider-range").slider("values", newValues);
-        const startYear = newValues[0] === 1999 ? "unset" : newValues[0];
-        const endYear = newValues[1] === 1999 ? "unset" : newValues[1];
-        $("#year").val(startYear + " - " + endYear);
-        visibilityState.sliderRange = newValues;
-        updateVisibility();
-
-        // Set the flag to false after the first click
-        isFirstClick = false;
+    // Handler for "Reset dates" button
+    $("#slider-reset-dates").on('click', function() {
+      // Reset slider to initial state
+      if (sliderInitialized) {
+        $("#slider-range").slider("values", [1999, currentYear]);
       }
+      $("#slider-range").hide();
+      $(this).hide();
+      $("#slider-define-range").show();
+      $("#year").val("All years");
+      visibilityState.sliderRange = [null, null];
+      updateVisibility();
+    });
+
+    // If the user interacts with the slider before clicking the button (edge case)
+    $("#slider-range").on("slide", function(event, ui) {
+      let startYear = ui.values[0];
+      let endYear = ui.values[1];
+      if (startYear === 1999 && endYear === currentYear) {
+        $("#year").val("Any");
+        visibilityState.sliderRange = [null, null];
+      } else {
+        let label = "";
+        label += (startYear === 1999) ? "Any" : startYear;
+        label += " - ";
+        label += (endYear === currentYear) ? "Now" : endYear;
+        $("#year").val(label);
+        visibilityState.sliderRange = [
+          (startYear === 1999) ? null : startYear,
+          (endYear === currentYear) ? null : endYear
+        ];
+      }
+      updateVisibility();
     });
   }
 
