@@ -148,6 +148,10 @@ p.toggle-all {
   background: transparent;
 }
 
+.resources {
+  /* Header and chevron icon: use currentColor in SVG and size 24x24 */
+  /* Styling when a group actually contains visible items */
+}
 .resources p.toggle-all {
   display: block;
   visibility: visible;
@@ -192,7 +196,7 @@ p.toggle-all {
 .resources .sidebar.sidebar-primary {
   border-right: 0;
 }
-.resources h3 {
+.resources h3.format-group-header {
   background: #003C71;
   background-size: 1.2rem;
   clear: both;
@@ -205,6 +209,47 @@ p.toggle-all {
   padding: 10px;
   text-shadow: 1px 1px 0 #444;
   text-transform: uppercase;
+}
+.resources .format-group-header {
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+.resources .format-group-header > .header-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.resources .format-group-header .format-group-toggle-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 24px 24px;
+  color: inherit;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='currentColor' d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>");
+  transition: transform 160ms ease-in-out, opacity 160ms ease-in-out;
+}
+.resources .format-group-header.collapsed .format-group-toggle-icon {
+  transform: rotate(-90deg);
+}
+.resources .format-group-header .format-group-count {
+  margin-left: 0;
+  color: #fff;
+  font-weight: 600;
+  opacity: 0.95;
+}
+.resources .format-group-header.has-visible {
+  /* no-op for now; specific overrides below */
+}
+.resources .format-group-header.has-visible .format-group-toggle-icon {
+  /* point down (default) */
+  transform: rotate(0deg);
+}
+.resources .format-group-header:not(.has-visible) .format-group-toggle-icon {
+  /* point to the side when there are no visible items */
+  transform: rotate(-90deg);
 }
 .resources .filterby {
   color: #d1d3d4;
@@ -489,9 +534,9 @@ p.toggle-all {
   font-size: 15px;
 }
 .resources .format-group .item p.with-thumbnail {
-  float: right;
   margin-bottom: 5px;
-  width: 55%;
+  /* In a flex layout the paragraph will grow to fill remaining space */
+  flex: 1 1 55%;
 }
 .resources .format-group .item img {
   float: left;

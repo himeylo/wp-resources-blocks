@@ -1,0 +1,5 @@
+node_modules
+public/js/tti-resources-public.min.js
+public/css/*.css
+vendor
+.build

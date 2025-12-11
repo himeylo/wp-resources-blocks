@@ -70,7 +70,7 @@ p.toggle-all {
     border-right: 0;
   }
 
-  h3 {
+  h3.format-group-header {
     background: $blue;
     background-size: 1.2rem;
     clear: both;
@@ -84,6 +84,52 @@ p.toggle-all {
     padding: 10px;
     text-shadow: 1px 1px 0 #444; // -1px -1px 0 $lightgrey, 1px -1px 0 $lightgrey, -1px 1px 0 $lightgrey,
     text-transform: uppercase;
+  }
+
+  /* Header and chevron icon: use currentColor in SVG and size 24x24 */
+  .format-group-header {
+    display: flex;
+    align-items: center;
+    // justify-content: space-between;
+    color: $white; // header text color
+  }
+  .format-group-header > .header-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .format-group-header .format-group-toggle-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 24px 24px;
+    color: inherit;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='currentColor' d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>");
+    transition: transform 160ms ease-in-out, opacity 160ms ease-in-out;
+  }
+  .format-group-header.collapsed .format-group-toggle-icon {
+    transform: rotate(-90deg);
+  }
+  .format-group-header .format-group-count {
+    margin-left: 0;
+    color: $white;
+    font-weight: 600;
+    opacity: 0.95;
+  }
+
+  /* Styling when a group actually contains visible items */
+  .format-group-header.has-visible {
+    /* no-op for now; specific overrides below */
+  }
+  .format-group-header.has-visible .format-group-toggle-icon {
+    /* point down (default) */
+    transform: rotate(0deg);
+  }
+  .format-group-header:not(.has-visible) .format-group-toggle-icon {
+    /* point to the side when there are no visible items */
+    transform: rotate(-90deg);
   }
 
   .filterby {
@@ -393,6 +439,7 @@ input#year {
     margin-bottom: 10px;
   }
 
+
   .format-group .collapsed {
     display: hidden;
   }
@@ -414,9 +461,9 @@ input#year {
   }
 
   .format-group .item p.with-thumbnail {
-    float: right;
     margin-bottom: 5px;
-    width: 55%;
+    /* In a flex layout the paragraph will grow to fill remaining space */
+    flex: 1 1 55%;
   }
 
   .format-group .item img {
@@ -570,6 +617,8 @@ input#year {
         // transform: translateY(-50%);
       }
   }
+
+  
 
   // .format-group .item div {
   //   clip: rect(0 0 0 0);

@@ -160,6 +160,22 @@ function tti_resources_do_resource_archive_loop() {
           $link = get_field('link');
           $date = get_field('resource_date');
           echo '<div class="item" data-year="' . $date . '">';
+
+          $topics = get_field('focus');
+          $sponsored = get_the_terms($post->ID, 'post_tag');
+          if ($sponsored) {
+            $topics = array_merge($sponsored, $topics);
+          }
+
+          echo '<div class="topics">';
+          if ($topics) {
+            foreach ($topics as $topics) {
+              $this_slug = $topics->slug;
+              echo '<span class="' . $this_slug . '"></span>';
+            }
+          }
+          echo '</div><!-- end .topic -->';
+
           echo '<a href="' . $link . '">';
 
           $thumbnail = get_the_post_thumbnail();
@@ -176,21 +192,6 @@ function tti_resources_do_resource_archive_loop() {
           endif;
 
           echo '</a>';
-
-          $topics = get_field('focus');
-          $sponsored = get_the_terms( $post->ID, 'post_tag' );
-          if($sponsored) {
-            $topics = array_merge( $sponsored, $topics );
-          }
-
-          if ( $topics ) {
-            echo '<div class="topics">';
-            foreach( $topics as $topics ) {
-              $this_slug = $topics->slug;
-              echo '<span class="' . $this_slug . '"></span>';
-            }
-            echo '</div><!-- end .topic -->';
-          }
 
           echo '</div><!-- end .item -->';
         }
