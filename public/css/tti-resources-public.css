@@ -148,10 +148,6 @@ p.toggle-all {
   background: transparent;
 }
 
-.resources {
-  /* Header and chevron icon: use currentColor in SVG and size 24x24 */
-  /* Styling when a group actually contains visible items */
-}
 .resources p.toggle-all {
   display: block;
   visibility: visible;
@@ -209,16 +205,15 @@ p.toggle-all {
   padding: 10px;
   text-shadow: 1px 1px 0 #444;
   text-transform: uppercase;
-}
-.resources .format-group-header {
   display: flex;
   align-items: center;
-  color: #fff;
+  justify-content: space-between;
 }
 .resources .format-group-header > .header-left {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex: 1;
 }
 .resources .format-group-header .format-group-toggle-icon {
   width: 24px;
@@ -227,29 +222,21 @@ p.toggle-all {
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 24px 24px;
-  color: inherit;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='currentColor' d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>");
   transition: transform 160ms ease-in-out, opacity 160ms ease-in-out;
+  margin-left: auto;
 }
 .resources .format-group-header.collapsed .format-group-toggle-icon {
-  transform: rotate(-90deg);
+  transform: rotate(-90deg) !important;
+}
+.resources .format-group-header:not(.collapsed) .format-group-toggle-icon {
+  transform: rotate(0deg) !important;
 }
 .resources .format-group-header .format-group-count {
-  margin-left: 0;
+  margin-left: 0.25rem;
   color: #fff;
-  font-weight: 600;
+  font-weight: 400;
   opacity: 0.95;
-}
-.resources .format-group-header.has-visible {
-  /* no-op for now; specific overrides below */
-}
-.resources .format-group-header.has-visible .format-group-toggle-icon {
-  /* point down (default) */
-  transform: rotate(0deg);
-}
-.resources .format-group-header:not(.has-visible) .format-group-toggle-icon {
-  /* point to the side when there are no visible items */
-  transform: rotate(-90deg);
 }
 .resources .filterby {
   color: #d1d3d4;
@@ -259,12 +246,10 @@ p.toggle-all {
   text-transform: uppercase;
 }
 .resources .toggle-all {
-  position: --webkit-sticky;
+  position: -webkit-sticky;
   position: sticky;
   top: 40px;
   z-index: 999;
-}
-.resources .toggle-all {
   background: transparent;
   background-size: 1.2rem;
   color: #003C71;
@@ -517,8 +502,8 @@ p.toggle-all {
   gap: 20px;
   margin-bottom: 10px;
 }
-.resources .format-group .collapsed {
-  display: hidden;
+.resources .format-group.collapsed {
+  display: none;
 }
 .resources .format-group .item {
   background-color: #eee;
@@ -526,27 +511,28 @@ p.toggle-all {
   padding: 10px;
   overflow: auto;
 }
+.resources .format-group .item.hidden {
+  display: none !important;
+  visibility: hidden;
+}
 .resources .format-group .item a {
   display: block;
-}
-.resources .format-group .item img,
-.resources .format-group .item p {
-  font-size: 15px;
-}
-.resources .format-group .item p.with-thumbnail {
-  margin-bottom: 5px;
-  /* In a flex layout the paragraph will grow to fill remaining space */
-  flex: 1 1 55%;
 }
 .resources .format-group .item img {
   float: left;
   margin: 0 10px 10px 0;
   max-width: 40%;
+  font-size: 15px;
 }
 .resources .format-group .item p {
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
   margin: 0;
+}
+.resources .format-group .item p.with-thumbnail {
+  margin-bottom: 5px;
+  flex: 1 1 55%;
 }
 .resources .format-group .item p.link-text {
   color: #80828d;
@@ -562,6 +548,18 @@ p.toggle-all {
 .resources .format-group .item span {
   font-size: 12px;
   margin: 8px 4px 0 0;
+  position: relative;
+}
+.resources .format-group .item span.selected::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: #e1af21;
+  border-radius: 3px;
+  z-index: -1;
 }
 .resources .format-group .item span.sponsored-project::after {
   background: url("/wp-content/plugins/tti-resources-plugin/public/images/sponsored.png") no-repeat center center/contain;
@@ -673,8 +671,7 @@ p.toggle-all {
   padding: 0 0 10px 0;
   text-transform: uppercase;
 }
-.resources .sidebar h2 span,
-.resources button {
+.resources .sidebar h2 span {
   color: #80828d;
   cursor: pointer;
   display: inline;
@@ -714,6 +711,59 @@ p.toggle-all {
   font-weight: 700;
   margin-block: 1em 0.5em;
 }
+.resources .tti-toggle-all-btn {
+  background: transparent;
+  color: #003C71;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  border: 2px solid #003C71;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.resources .tti-toggle-all-btn:hover:not(:disabled) {
+  background: #003C71;
+  color: #fff;
+}
+.resources .tti-toggle-all-btn:disabled, .resources .tti-toggle-all-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.resources .tti-toggle-all-btn .tti-toggle-icon {
+  width: 20px;
+  height: 20px;
+}
+.resources .tti-toggle-all-btn.collapsed .tti-toggle-icon {
+  transform: rotate(-180deg);
+}
+.resources #format-groups-clear {
+  background: transparent;
+  border: 2px solid #80828d;
+  color: #80828d;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+.resources #format-groups-clear:hover {
+  background: #80828d;
+  color: #fff;
+}
+.resources #format-groups-live {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 .resources .footer-widgets {
   padding: 20px !important;
 }
@@ -721,7 +771,7 @@ p.toggle-all {
   display: block;
 }
 @media only screen and (max-width: 479px) {
-  .resources .resources .site-inner {
+  .resources .site-inner {
     padding: 30px 10%;
   }
 }
