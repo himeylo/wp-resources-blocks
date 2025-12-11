@@ -159,7 +159,8 @@ function tti_resources_do_resource_archive_loop() {
 
           $link = get_field('link');
           $date = get_field('resource_date');
-          echo '<div class="item" data-year="' . $date . '">';
+          $date_if = $date ?  ' data-year="' . $date . '"' : '' ;
+          echo '<div class="item"' . $date_if . '>';
 
           $topics = get_field('focus');
           $sponsored = get_the_terms($post->ID, 'post_tag');
@@ -174,6 +175,10 @@ function tti_resources_do_resource_archive_loop() {
               echo '<span class="' . $this_slug . '"></span>';
             }
           }
+          else {
+            echo '<span class="untagged"></span>';
+          }
+
           echo '</div><!-- end .topic -->';
 
           echo '<a href="' . $link . '">';
@@ -192,6 +197,11 @@ function tti_resources_do_resource_archive_loop() {
           endif;
 
           echo '</a>';
+
+          if ($date) {
+            $year = date("Y", strtotime($date));
+            echo '<span class="date">' . $year . '</span>';
+          }
 
           echo '</div><!-- end .item -->';
         }
