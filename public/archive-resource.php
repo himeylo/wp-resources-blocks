@@ -199,8 +199,8 @@ function tti_resources_do_resource_archive_loop() {
           echo '</a>';
 
           if ($date) {
-            $year = date("Y", strtotime($date));
-            echo '<span class="date">' . $year . '</span>';
+            // $year = date("Y", strtotime($date));
+            echo '<span class="date">' . $date . '</span>';
           }
 
           echo '</div><!-- end .item -->';

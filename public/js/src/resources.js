@@ -45,6 +45,17 @@ jQuery(document).ready(function ($) {
       }
 
       $item.data('passesFilter', passesFilters);
+
+      // Highlight topic spans that are selected in the filter
+      $item.find('.topics span').each(function () {
+        var $span = $(this);
+        var spanClass = $span.attr('class');
+        if (topicsSelected.includes(spanClass)) {
+          $span.addClass('selected');
+        } else {
+          $span.removeClass('selected');
+        }
+      });
     });
 
     // Update counts and visibility for each group
@@ -519,13 +530,13 @@ jQuery(document).ready(function ($) {
     // Add buttons if not present
     if ($('#slider-define-range').length === 0) {
       $('#slider-range').after(
-        '<button id="slider-define-range" type="button" style="margin-left:10px;">Select year(s)</button>'
+        '<button id="slider-define-range" type="button">Select year(s)</button>'
       );
     }
 
     if ($('#slider-reset-dates').length === 0) {
       $('#slider-range').after(
-        '<button id="slider-reset-dates" type="button" style="margin-left:10px; display:none;">Reset dates</button>'
+        '<button id="slider-reset-dates" type="button" style="display:none;">Reset dates</button>'
       );
     }
 
