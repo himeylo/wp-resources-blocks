@@ -1,118 +1,601 @@
-jQuery(document).ready(function($) {
-  // 'use strict';
+jQuery(document).ready(function ($) {
+  'use strict';
 
-  var $items = $('.item').addClass('hidden'); // Add hidden class to all items initially
+  var $items = $('.item').addClass('hidden');
   var visibilityState = {
     topicsSelected: [],
-    sliderRange: [0, 0]
+    sliderRange: [null, null],
+    collapsedGroups: {},
   };
-  console.log(visibilityState);
 
+  // Debounce timer for announcements
+  var _announceTimer = null;
+
+  /**
+   * Updates visibility of all items based on current filters
+   */
   function updateVisibility() {
-    $items.each(function() {
+    var startYear = visibilityState.sliderRange[0];
+    var endYear = visibilityState.sliderRange[1];
+    var topicsSelected = visibilityState.topicsSelected || [];
+
+    // First pass: determine which items match filters
+    $items.each(function () {
       var $item = $(this);
-      var year = $item.data('year') ? $item.data('year') : ( $item.text().match(/\b2\d{3}\b/) ? $item.text().match(/\b2\d{3}\b/)[0] : 1999);
-      var isVisible = true;
+      var year = getItemYear($item);
 
-      // Check topic selection
-      if (visibilityState.topicsSelected.length > 0) {
-        isVisible = $item.find('span').toArray().some(function(span) {
-          return visibilityState.topicsSelected.includes($(span).attr('class'));
-        });
+      var passesFilters = true;
+
+      // Topic filtering
+      if (topicsSelected.length > 0) {
+        passesFilters = $item
+          .find('span')
+          .toArray()
+          .some(function (span) {
+            return topicsSelected.includes($(span).attr('class'));
+          });
       }
 
-      // Check date range
-      if (typeof year === undefined || year < visibilityState.sliderRange[0] || year > visibilityState.sliderRange[1]) {
-        isVisible = false;
+      // Date range filtering
+      if (
+        year &&
+        ((startYear !== null && year < startYear) || (endYear !== null && year > endYear))
+      ) {
+        passesFilters = false;
       }
 
-      if (isVisible) {
-        $item.removeClass('hidden');
-      } else {
-        $item.addClass('hidden');
-      }
+      $item.data('passesFilter', passesFilters);
+
+      // Highlight topic spans that are selected in the filter
+      $item.find('.topics span').each(function () {
+        var $span = $(this);
+        var spanClass = $span.attr('class');
+        if (topicsSelected.includes(spanClass)) {
+          $span.addClass('selected');
+        } else {
+          $span.removeClass('selected');
+        }
+      });
     });
+
+    // Update counts and visibility for each group
+    $('.format-group').each(function () {
+      var $group = $(this);
+      var key = $group.attr('id') || 'group_' + $group.index('.format-group');
+      var isCollapsed = !!visibilityState.collapsedGroups[key];
+
+      // Find header (should be previous sibling)
+      var $header = $group.prev('.format-group-header');
+
+      // Count items that pass filters
+      var visibleCount = $group.find('.item').filter(function () {
+        return $(this).data('passesFilter');
+      }).length;
+
+      // Update count display
+      updateGroupCount($header, visibleCount);
+
+      // Update collapsed state and aria attributes
+      if (visibleCount > 0) {
+        if (isCollapsed) {
+          $group.addClass('collapsed');
+          $header.addClass('collapsed').attr('aria-expanded', 'false');
+        } else {
+          $group.removeClass('collapsed');
+          $header.removeClass('collapsed').attr('aria-expanded', 'true');
+        }
+      } else {
+        // No visible items - collapse and disable interaction
+        $group.addClass('collapsed');
+        $header.addClass('collapsed').attr('aria-expanded', 'false');
+      }
+
+      // Show/hide individual items
+      $group.find('.item').each(function () {
+        var $item = $(this);
+        if ($item.data('passesFilter') && !isCollapsed) {
+          $item.removeClass('hidden');
+        } else {
+          $item.addClass('hidden');
+        }
+      });
+    });
+
+    // Update the global toggle button
+    updateExpandCollapseAllButtonState();
   }
 
+  /**
+   * Updates the count display in a group header
+   */
+  function updateGroupCount($header, count) {
+    if (!$header.length) return;
+
+    var $count = $header.find('.format-group-count');
+
+    if (!$count.length) {
+      $count = $('<span class="format-group-count" aria-live="polite" aria-atomic="true"></span>');
+      var $headerLeft = $header.find('.header-left');
+
+      // Insert count inside header-left wrapper (next to title, not icon)
+      if ($headerLeft.length) {
+        $headerLeft.append($count);
+      } else {
+        var $toggleIcon = $header.find('.format-group-toggle-icon');
+        if ($toggleIcon.length) {
+          $toggleIcon.before($count);
+        } else {
+          $header.append($count);
+        }
+      }
+    }
+
+    setDebouncedText($count, ' (' + count + ')', 150);
+  }
+
+  /**
+   * Connects topic filter clicks
+   */
   function connectTaxesWithResources() {
     var $topics = $('.sidebar .topics li');
     var $topicsSelectall = $('.sidebar .topics h2 span.select-all');
     var $topicsDeselectall = $('.sidebar .topics h2 span.deselect-all');
 
-    $topics.on('click', function() {
-      var $clicked = $(this);
-      $clicked.toggleClass('selected');
-      var $topicsSelected = $('.sidebar .topics li.selected');
+    $topics.on('click', function () {
+      $(this).toggleClass('selected');
 
-      visibilityState.topicsSelected = $topicsSelected.map(function() {
-        return $(this).attr('class').replace(' selected', '');
-      }).get();
+      visibilityState.topicsSelected = $('.sidebar .topics li.selected')
+        .map(function () {
+          return $(this)
+            .attr('class')
+            .replace(/\s*selected\s*/g, '')
+            .trim();
+        })
+        .get();
 
       updateVisibility();
     });
 
-    $topicsSelectall.on('click', function() {
+    $topicsSelectall.on('click', function () {
       $topics.addClass('selected');
-      visibilityState.topicsSelected = $topics.map(function() {
-        return $(this).attr('class').replace(' selected', '');
-      }).get();
+
+      visibilityState.topicsSelected = $topics
+        .map(function () {
+          return $(this)
+            .attr('class')
+            .replace(/\s*selected\s*/g, '')
+            .trim();
+        })
+        .get();
+
       updateVisibility();
       $(this).hide();
-      $(this).parent().find('.deselect-all').show();
+      $(this).siblings('.deselect-all').show();
     });
 
-    $topicsDeselectall.on('click', function() {
+    $topicsDeselectall.on('click', function () {
       $topics.removeClass('selected');
       visibilityState.topicsSelected = [];
       updateVisibility();
       $(this).hide();
-      $(this).parent().find('.select-all').show();
+      $(this).siblings('.select-all').show();
     });
   }
 
+  /**
+   * Sets up accordion functionality for format groups
+   */
+  function connectFormatGroupAccordion() {
+    // Initialize headers with proper attributes
+    $('.format-group-header').each(function (index) {
+      var $header = $(this);
+
+      // Wrap content for proper layout
+      if ($header.find('.header-left').length === 0) {
+        var innerHtml = $header.html();
+        $header.empty().append('<span class="header-left">' + innerHtml + '</span>');
+      }
+
+      // Add toggle icon
+      if ($header.find('.format-group-toggle-icon').length === 0) {
+        $header.append('<span class="format-group-toggle-icon" aria-hidden="true"></span>');
+      }
+
+      // Make focusable
+      if (!$header.attr('tabindex')) {
+        $header.attr('tabindex', '0');
+      }
+
+      // Link to panel
+      var $panel = $header.next('.format-group');
+      var panelId = $panel.attr('id') || 'group_' + index;
+
+      $panel.attr('id', panelId);
+      $header.attr('role', 'button').attr('aria-controls', panelId);
+
+      // Set initial state
+      var anyVisible =
+        $panel.find('.item').filter(function () {
+          return !$(this).hasClass('hidden');
+        }).length > 0;
+
+      $header.attr('aria-expanded', anyVisible ? 'true' : 'false');
+      $panel.toggleClass('collapsed', !anyVisible);
+      $header.toggleClass('collapsed', !anyVisible);
+    });
+
+    // Click handler
+    $(document).on('click', '.format-group-header', function (e) {
+      e.preventDefault();
+      toggleFormatGroup($(this));
+    });
+
+    // Keyboard handler
+    $(document).on('keydown', '.format-group-header', function (e) {
+      var key = e.which || e.keyCode;
+      if (key === 13 || key === 32) {
+        e.preventDefault();
+        toggleFormatGroup($(this));
+      }
+    });
+  }
+
+  /**
+   * Toggles a format group between collapsed and expanded
+   */
+  function toggleFormatGroup($header) {
+    var $group = $header.next('.format-group');
+    if (!$group.length) return;
+
+    var key = $group.attr('id');
+    var currentlyCollapsed = !!visibilityState.collapsedGroups[key];
+
+    // Count items that pass filters
+    var visibleCount = $group.find('.item').filter(function () {
+      return $(this).data('passesFilter');
+    }).length;
+
+    if (visibleCount === 0) {
+      // Can't expand if nothing to show
+      announce('No items to display in this group');
+      return;
+    }
+
+    if (currentlyCollapsed) {
+      // Expand
+      delete visibilityState.collapsedGroups[key];
+      $group.removeClass('collapsed');
+      $header.removeClass('collapsed').attr('aria-expanded', 'true');
+
+      // Show items that pass filters
+      $group.find('.item').each(function () {
+        if ($(this).data('passesFilter')) {
+          $(this).removeClass('hidden');
+        }
+      });
+
+      announce($header.text().trim() + ' expanded');
+    } else {
+      // Collapse
+      visibilityState.collapsedGroups[key] = true;
+      $group.addClass('collapsed');
+      $header.addClass('collapsed').attr('aria-expanded', 'false');
+
+      // Hide all items
+      $group.find('.item').addClass('hidden');
+
+      announce($header.text().trim() + ' collapsed');
+    }
+
+    updateExpandCollapseAllButtonState();
+  }
+
+  /**
+   * Announces message to screen readers
+   */
+  function announce(message) {
+    var $live = $('#format-groups-live');
+    if (!$live.length) return;
+
+    clearTimeout(_announceTimer);
+    _announceTimer = setTimeout(function () {
+      $live.text(message);
+    }, 150);
+  }
+
+  /**
+   * Sets text with debouncing to prevent rapid updates
+   */
+  function setDebouncedText($el, text, wait) {
+    wait = wait || 150;
+
+    if ($el.text() === text) return;
+
+    var timerKey = '__debounce_timer__';
+    var existing = $el.data(timerKey);
+
+    if (existing) clearTimeout(existing);
+
+    var timer = setTimeout(function () {
+      $el.text(text);
+      $el.removeData(timerKey);
+    }, wait);
+
+    $el.data(timerKey, timer);
+  }
+
+  /**
+   * Updates the expand/collapse all button state
+   */
+  function updateExpandCollapseAllButtonState() {
+    var $btn = $('#format-groups-toggle-all');
+    if (!$btn.length) return;
+
+    var totalGroups = 0;
+    var collapsedGroups = 0;
+
+    $('.format-group').each(function () {
+      var $group = $(this);
+      var key = $group.attr('id');
+
+      // Count groups with visible items
+      var hasVisibleItems =
+        $group.find('.item').filter(function () {
+          return $(this).data('passesFilter');
+        }).length > 0;
+
+      if (hasVisibleItems) {
+        totalGroups++;
+        if (visibilityState.collapsedGroups[key]) {
+          collapsedGroups++;
+        }
+      }
+    });
+
+    // Disable if no groups have items
+    if (totalGroups === 0) {
+      $btn.prop('disabled', true).addClass('disabled');
+      return;
+    } else {
+      $btn.prop('disabled', false).removeClass('disabled');
+    }
+
+    // Update button text and state
+    var allCollapsed = collapsedGroups === totalGroups;
+
+    if (allCollapsed) {
+      $btn.find('.tti-toggle-label').text('Expand all');
+      $btn.addClass('collapsed').attr('aria-pressed', 'true');
+    } else {
+      $btn.find('.tti-toggle-label').text('Collapse all');
+      $btn.removeClass('collapsed').attr('aria-pressed', 'false');
+    }
+  }
+
+  /**
+   * Creates the expand/collapse all button
+   */
+  function createExpandCollapseAllButton() {
+    if ($('.format-group-header').length === 0) return;
+    if ($('#format-groups-toggle-all').length) return;
+
+    var $firstHeader = $('.format-group-header').first();
+
+    var $btn = $(
+      '<button id="format-groups-toggle-all" type="button" class="tti-toggle-all-btn" aria-pressed="false">' +
+        '<span class="tti-toggle-label">Collapse all</span>' +
+        '<span class="tti-toggle-icon" aria-hidden="true"></span>' +
+        '</button>'
+    );
+
+    $firstHeader.before($btn);
+
+    // Add live region for announcements
+    if ($('#format-groups-live').length === 0) {
+      $btn.after(
+        '<div id="format-groups-live" class="hide" role="status" aria-live="polite"></div>'
+      );
+    }
+
+    // Add reset button
+    if ($('#format-groups-clear').length === 0) {
+      var $clear = $(
+        '<button id="format-groups-clear" type="button" class="tti-clear-state">Reset filters</button>'
+      );
+      $btn.after($clear);
+
+      $clear.on('click', function () {
+        // Reset topics
+        $('.sidebar .topics li').removeClass('selected');
+        visibilityState.topicsSelected = [];
+        $('.sidebar .topics h2 span.select-all').show();
+        $('.sidebar .topics h2 span.deselect-all').hide();
+
+        // Reset date slider
+        var yearRange = calculateYearRange();
+        var minYear = yearRange.min;
+        var maxYear = yearRange.max;
+
+        if ($('#slider-range').hasClass('ui-slider')) {
+          try {
+            $('#slider-range').slider('values', [minYear, maxYear]);
+          } catch (e) {}
+        }
+        $('#slider-range').hide();
+        $('#slider-reset-dates').hide();
+        $('#slider-define-range').show();
+        $('#year').val('All years');
+        visibilityState.sliderRange = [null, null];
+
+        updateVisibility();
+        announce('Filters reset');
+      });
+    }
+
+    // Button click handler
+    $btn.on('click', function () {
+      var allCollapsed = $(this).hasClass('collapsed');
+
+      if (allCollapsed) {
+        // Expand all groups with visible items
+        $('.format-group').each(function () {
+          var $group = $(this);
+          var key = $group.attr('id');
+          var hasVisibleItems =
+            $group.find('.item').filter(function () {
+              return $(this).data('passesFilter');
+            }).length > 0;
+
+          if (hasVisibleItems) {
+            delete visibilityState.collapsedGroups[key];
+          }
+        });
+
+        updateVisibility();
+        announce('All groups expanded');
+      } else {
+        // Collapse all groups with visible items
+        $('.format-group').each(function () {
+          var $group = $(this);
+          var key = $group.attr('id');
+          var hasVisibleItems =
+            $group.find('.item').filter(function () {
+              return $(this).data('passesFilter');
+            }).length > 0;
+
+          if (hasVisibleItems) {
+            visibilityState.collapsedGroups[key] = true;
+          }
+        });
+
+        updateVisibility();
+        announce('All groups collapsed');
+      }
+    });
+  }
+
+  /**
+   * Extracts year from item (from data attribute or text)
+   */
+  function getItemYear($item) {
+    var year = $item.data('year');
+
+    if (!year) {
+      var match = $item.text().match(/\b(19|20)\d{2}\b/);
+      year = match ? parseInt(match[0]) : null;
+    }
+
+    return year ? parseInt(year) : null;
+  }
+
+  /**
+   * Calculates min and max years from all items
+   */
+  function calculateYearRange() {
+    var years = [];
+
+    $items.each(function () {
+      var year = getItemYear($(this));
+      if (year) {
+        years.push(year);
+      }
+    });
+
+    if (years.length === 0) {
+      // Fallback if no years found
+      return {
+        min: 1999,
+        max: new Date().getFullYear(),
+      };
+    }
+
+    return {
+      min: Math.min.apply(null, years),
+      max: Math.max.apply(null, years),
+    };
+  }
+
+  /**
+   * Sets up the date range slider
+   */
   function resourceDateSlider() {
-    const currentYear = new Date().getFullYear();
+    var yearRange = calculateYearRange();
+    var minYear = yearRange.min;
+    var maxYear = yearRange.max;
+    var sliderInitialized = false;
 
-    $("#slider-range").slider({
-      range: true,
-      min: 1999,
-      max: currentYear,
-      values: [2000, 2000],
-      slide: function(event, ui) {
-        const startYear = ui.values[0] === 1999 ? "unset" : ui.values[0];
-        const endYear = ui.values[1] === 1999 ? "unset" : ui.values[1];
-        $("#year").val(startYear + " - " + endYear);
-        visibilityState.sliderRange = ui.values;
-        updateVisibility();
+    $('#year').val('All years');
+    visibilityState.sliderRange = [null, null];
+
+    // Add buttons if not present
+    if ($('#slider-define-range').length === 0) {
+      $('#slider-range').after(
+        '<button id="slider-define-range" type="button">Select year(s)</button>'
+      );
+    }
+
+    if ($('#slider-reset-dates').length === 0) {
+      $('#slider-range').after(
+        '<button id="slider-reset-dates" type="button" style="display:none;">Reset dates</button>'
+      );
+    }
+
+    $('#slider-range').hide();
+
+    // Show slider
+    $('#slider-define-range').on('click', function () {
+      $('#slider-range').show();
+      $('#slider-reset-dates').show();
+      $(this).hide();
+
+      if (!sliderInitialized) {
+        $('#slider-range').slider({
+          range: true,
+          min: minYear,
+          max: maxYear,
+          values: [minYear, maxYear],
+          slide: function (event, ui) {
+            var startYear = ui.values[0];
+            var endYear = ui.values[1];
+
+            if (startYear === minYear && endYear === maxYear) {
+              $('#year').val('All years');
+              visibilityState.sliderRange = [null, null];
+            } else {
+              var label = startYear + ' - ' + endYear;
+              $('#year').val(label);
+              visibilityState.sliderRange = [startYear, endYear];
+            }
+
+            updateVisibility();
+          },
+        });
+        sliderInitialized = true;
       }
+
+      $('#year').val('All years');
+      visibilityState.sliderRange = [null, null];
+      updateVisibility();
     });
 
-    const initialStartYear = $("#slider-range").slider("values", 0) === 1999 ? "unset" : $("#slider-range").slider("values", 0);
-    const initialEndYear = $("#slider-range").slider("values", 1) === 1999 ? "unset" : $("#slider-range").slider("values", 1);
-    $("#year").val(initialStartYear + " - " + initialEndYear);
-    visibilityState.sliderRange = $("#slider-range").slider("values");
-    updateVisibility();
-
-    // Add event listener for click event on the document
-    let isFirstClick = true;
-
-    $(document).on('click', function() {
-      if (isFirstClick) {
-        // Set the slider values to a specific range, e.g., 1999 to currentYear
-        const newValues = [1999, currentYear];
-        $("#slider-range").slider("values", newValues);
-        const startYear = newValues[0] === 1999 ? "unset" : newValues[0];
-        const endYear = newValues[1] === 1999 ? "unset" : newValues[1];
-        $("#year").val(startYear + " - " + endYear);
-        visibilityState.sliderRange = newValues;
-        updateVisibility();
-
-        // Set the flag to false after the first click
-        isFirstClick = false;
+    // Reset slider
+    $('#slider-reset-dates').on('click', function () {
+      if (sliderInitialized) {
+        $('#slider-range').slider('values', [minYear, maxYear]);
       }
+      $('#slider-range').hide();
+      $(this).hide();
+      $('#slider-define-range').show();
+      $('#year').val('All years');
+      visibilityState.sliderRange = [null, null];
+      updateVisibility();
     });
   }
 
+  // Initialize everything
   connectTaxesWithResources();
+  connectFormatGroupAccordion();
+  updateVisibility();
+  createExpandCollapseAllButton();
   resourceDateSlider();
 });

@@ -136,7 +136,7 @@ function tti_resources_do_resource_archive_loop() {
   if ( ! empty( $formats ) && ! is_wp_error( $formats ) ) {
     foreach( $formats as $format ) {
       $this_slug = $format->slug;
-      echo '<h3 class="' . $this_slug . '" id="' . $this_slug . '">' . $format->name . '</h3>';
+      echo '<h3 class="' . $this_slug . ' format-group-header" id="' . $this_slug . '">' . $format->name . '</h3>';
       echo '<div class="format-group ' . $this_slug . '">';
 
       $args = array(
@@ -159,7 +159,28 @@ function tti_resources_do_resource_archive_loop() {
 
           $link = get_field('link');
           $date = get_field('resource_date');
-          echo '<div class="item" data-year="' . $date . '">';
+          $date_if = $date ?  ' data-year="' . $date . '"' : '' ;
+          echo '<div class="item"' . $date_if . '>';
+
+          $topics = get_field('focus');
+          $sponsored = get_the_terms($post->ID, 'post_tag');
+          if ($sponsored) {
+            $topics = array_merge($sponsored, $topics);
+          }
+
+          echo '<div class="topics">';
+          if ($topics) {
+            foreach ($topics as $topics) {
+              $this_slug = $topics->slug;
+              echo '<span class="' . $this_slug . '"></span>';
+            }
+          }
+          else {
+            echo '<span class="untagged"></span>';
+          }
+
+          echo '</div><!-- end .topic -->';
+
           echo '<a href="' . $link . '">';
 
           $thumbnail = get_the_post_thumbnail();
@@ -177,20 +198,9 @@ function tti_resources_do_resource_archive_loop() {
 
           echo '</a>';
 
-          $topics = get_field('focus');
-          $sponsored = get_the_terms( $post->ID, 'post_tag' );
-          if($sponsored) {
-            $topics = array_merge( $sponsored, $topics );
-          }
-
-          if ( $topics ) {
-            echo '<div class="topics">';
-            echo '<h4>Topics</h4>';
-            foreach( $topics as $topics ) {
-              $this_slug = $topics->slug;
-              echo '<span class="' . $this_slug . '">' . $topics->name . '</span> &nbsp; ';
-            }
-            echo '</div><!-- end .topic -->';
+          if ($date) {
+            // $year = date("Y", strtotime($date));
+            echo '<span class="date">' . $date . '</span>';
           }
 
           echo '</div><!-- end .item -->';
