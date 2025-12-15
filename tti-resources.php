@@ -8,17 +8,16 @@
  * registers the activation and deactivation functions, and defines a function
  * that starts the plugin.
  *
- * @link              https://tti.tamu.edu/communications
- * @since             1.0.0
+ * @link              https://github.com/ttitamu
+ * @since             1.1.0
  * @package           TTI_Resources
  *
  * @wordpress-plugin
  * Plugin Name:       TTI Resources
  * Plugin URI:        https://github.com/ttitamu/tti-resources
  * Description:       Creates the custom post types, taxonomies, and templates for Resources
- * Version:           1.0.0
- * Author:            TTI Communications
- * Author URI:        https://tti.tamu.edu/communications
+ * Version:           1.1.0
+ * Author:            Texas A&M Transportation Institute, Communications Division
  * License:           GPL-2.0+
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       tti-resources
@@ -31,7 +30,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 /*define( 'TTI_RESOURCES_NAME', 'tti-resources' );
-// define( 'PLUGIN_NAME_VERSION', '1.0.0' );
+// define( 'PLUGIN_NAME_VERSION', '1.1.0' );
 // define( 'PLUGIN_NAME_URL', plugin_dir_url( __FILE__ ) );
 define( 'TTI_RESOURCES_PATH', plugin_dir_path( __FILE__ ) );*/
 
@@ -41,7 +40,7 @@ define( 'TTI_RESOURCES_PATH', plugin_dir_path( __FILE__ ) );*/
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'TTI_RESOURCES_VERSION', '1.0.1' );
+define( 'TTI_RESOURCES_VERSION', '1.1.0' );
 
 /**
  * The code that runs during plugin activation.
