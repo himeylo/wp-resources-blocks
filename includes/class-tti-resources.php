@@ -117,6 +117,11 @@ class TTI_Resources {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-tti-resources-admin.php';
 
 		/**
+		 * The class responsible for Kadence Customizer integration.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-tti-resources-customizer.php';
+
+		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
@@ -126,6 +131,11 @@ class TTI_Resources {
      * The class responsible for registering custom post types
      */
     require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-tti-resources-post_types.php';
+
+		/**
+		 * Template functions used by both Kadence hook and fallback template.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/template-functions.php';
 
 		$this->loader = new TTI_Resources_Loader();
 
@@ -176,10 +186,24 @@ class TTI_Resources {
      */
     $this->loader->add_action( 'init', $plugin_post_types, 'create_custom_post_type', 999 );
 
+		// Ensure default taxonomy terms exist (runs after CPT/taxonomy registration)
+		$this->loader->add_action( 'init', $this, 'ensure_default_terms', 1000 );
+
 		// Save acf field groups
     $this->loader->add_filter('acf/settings/save_json/key=group_5be47231c4ef2', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources
     $this->loader->add_filter('acf/settings/load_json', $plugin_admin, 'ttiresources_acf_json_load_point');
 		$this->loader->add_filter('acf/fields/taxonomy/result/key=field_66b01f1aa0cba',  $plugin_admin, 'ttiresources_acf_fields_taxonomy_result', 10, 4);
+
+		// Settings - Kadence Customizer or fallback to Resources submenu
+		$plugin_customizer = new TTI_Resources_Customizer();
+		$this->loader->add_action( 'customize_register', $plugin_customizer, 'register' );
+
+		// Fallback settings page (under Resources menu when Kadence not active)
+		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_settings_page' );
+		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
+
+		// ACF dependency notice
+		$this->loader->add_action( 'admin_notices', $plugin_admin, 'acf_dependency_notice' );
 	}
 
 	/**
@@ -196,7 +220,14 @@ class TTI_Resources {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
 
-		// Override archive template location for custom post type
+		// Kadence theme: Hook into kadence_archive to provide custom content
+		// Priority 5 runs before Kadence's default handler at priority 10
+		$this->loader->add_action( 'kadence_archive', $plugin_public, 'render_kadence_archive', 5 );
+
+		// Add body class for resources archive (must be registered early, before body tag is output)
+		$this->loader->add_filter( 'body_class', $plugin_public, 'add_resources_body_class' );
+
+		// Non-Kadence themes: Override archive template location for custom post type
 		$this->loader->add_filter( 'archive_template', $plugin_public, 'get_custom_post_type_template' );
 
 	}
@@ -239,6 +270,35 @@ class TTI_Resources {
 	 */
 	public function get_version() {
 		return $this->version;
+	}
+
+	/**
+	 * Ensure default taxonomy terms exist.
+	 *
+	 * Creates required terms if they don't exist. This runs on init
+	 * to handle existing installations that weren't activated fresh.
+	 *
+	 * @since 2.0.0
+	 */
+	public function ensure_default_terms() {
+		// Only run once per request, and only in admin
+		static $done = false;
+		if ( $done || ! is_admin() ) {
+			return;
+		}
+		$done = true;
+
+		// Create "Featured" term in resource_type taxonomy if it doesn't exist
+		if ( taxonomy_exists( 'resource_type' ) && ! term_exists( 'featured', 'resource_type' ) ) {
+			wp_insert_term(
+				'Featured',
+				'resource_type',
+				array(
+					'slug'        => 'featured',
+					'description' => 'Resources assigned to this type will appear in the Featured section at the top of the Resources archive. Add a featured image and excerpt to each featured resource for best display.',
+				)
+			);
+		}
 	}
 
 }
