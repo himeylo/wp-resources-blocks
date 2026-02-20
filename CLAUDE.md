@@ -13,6 +13,10 @@ npm run watch:scss   # Watch SCSS files only
 npm run watch:js     # Watch JS files only
 ```
 
+## Important Guidelines
+
+- **SCSS only**: Only edit SCSS files (`public/scss/`), never edit the compiled CSS files directly. The build process compiles SCSS to CSS.
+
 ## Architecture
 
 This is a WordPress plugin following the WordPress Plugin Boilerplate pattern. It creates a "Resource" custom post type with filtering capabilities for TTI (Texas A&M Transportation Institute) websites.
