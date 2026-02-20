@@ -1,30 +1,64 @@
 # TTI Resources Plugin
-Organizes resource custom post type items into expandable groupings on a page
 
-TODO:
-[] ACF load/save functions need fixing. See [resources-fields.php](resources-fields.php)
+Creates the custom post types, taxonomies, and templates for a Resources archive page.
+
+## Version
+2.0.0
+
+## Features
+- Custom "Resource" post type with archive page
+- Resource format groupings (collapsible sections)
+- Topic filtering sidebar
+- Year range filtering with jQuery UI slider
+- Featured resources section
+- Kadence theme integration with Customizer settings
+- Fallback template for non-Kadence themes
 
 ## Dependencies
-### Running locally (recommended)
-- Local ([Install](https://localwp.com/), [*Developing locally with Local*](https://comweb.tti.tamu.edu/developing-locally-with-local/))
+- WordPress 5.0+
+- [ACF (Advanced Custom Fields)](https://www.advancedcustomfields.com/) - Required for resource fields
+- Kadence theme (recommended) or any WordPress theme
 
-### Theme modifications
-- node
+## Installation
+1. Upload to `/wp-content/plugins/tti-resources/`
+2. Activate through WordPress Plugins menu
+3. Install and activate ACF plugin
+4. Go to ACF → Tools → Sync to import field groups
+
+## Development
+
+### Requirements
+- Node.js
 - npm
 
-## Plugin
-TTI Resources plugin works with TTI Base theme for TTI groups sites depends on [Genesis](https://my.studiopress.com/documentation/genesis-framework/) theme functions.
+### Setup
+```bash
+cd /wp-content/plugins/tti-resources
+npm install
+```
 
-### Install Plugin
-- ```cd /wp-content/plugins/tti-resources```
-- ```npm install```
+### Build Commands
+- `npm run build` - Development build (SCSS + JS)
+- `npm run prod` - Production build (minified)
+- `npm run watch` - Watch for changes
 
-### Build Plugin
-- ```npm run build``` OR
-- ```npm run watch``` then modify and save a watched file (files in [js/src/](js/src/) or [/scss/](/scss/)) 
+### File Structure
+- `public/scss/` - SCSS source files
+- `public/js/src/` - JavaScript source files
+- `public/css/` - Compiled CSS (do not edit directly)
+- `public/js/` - Compiled JS
+
+## Theme Configuration
+
+### Kadence Theme
+Settings available in Customizer → Posts/Pages Layout → Resources Archive:
+- Show Featured Section
+- Show Sidebar
+- Show Year Filter
+
+### Other Themes
+Uses `public/archive-resource.php` fallback template.
 
 ## Deploy
-- Uses Github Actions to automatically deploy on push or completed pull request to main branch
-  - see [.github/workflows/main.yml](.github/workflows/main.yml)
-  - skip build: [Skipping and requesting checks for individual commits](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-status-checks#skipping-and-requesting-checks-for-individual-commits)
-- How to setup Github Actions: [Github Actions for WP Engine Build Deploy (comweb)](https://comweb.tti.tamu.edu/github-actions-for-wp-engine-build-deploy/) and, more recently, [Deploying to WPEngine via a Github Action](https://cognition.happycog.com/article/deploying-to-wpe-through-a-git-action)
+Uses GitHub Actions for automatic deployment on push to main branch.
+See `.github/workflows/main.yml`
