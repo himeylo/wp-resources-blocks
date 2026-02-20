@@ -29,14 +29,8 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-/*define( 'TTI_RESOURCES_NAME', 'tti-resources' );
-// define( 'PLUGIN_NAME_VERSION', '1.1.0' );
-// define( 'PLUGIN_NAME_URL', plugin_dir_url( __FILE__ ) );
-define( 'TTI_RESOURCES_PATH', plugin_dir_path( __FILE__ ) );*/
-
-
 /**
- * Currently plugin version.
+ * Current plugin version.
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
