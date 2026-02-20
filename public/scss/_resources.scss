@@ -1,9 +1,57 @@
+// Container fallback for non-Kadence themes
+.tti-resources-container {
+  max-width: 1290px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+// Archive layout
+.tti-resources-archive {
+  margin-bottom: 40px;
+}
+
+.tti-resources-content-wrap {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tti-resources-sidebar {
+  background: transparent;
+}
+
+.tti-resources-main {
+  border: none;
+}
+
+// Breadcrumbs
+.tti-resources-breadcrumbs {
+  max-width: 1256px;
+  padding-inline: 32px;
+  margin-inline: auto;
+  margin-bottom: 1rem;
+
+  a {
+    text-decoration: none;
+  }
+
+  .separator {
+    margin: 0 0.5em;
+  }
+}
+
 p.toggle-all {
   display: none;
   visibility: hidden;
 }
 
-.resources .sidebar.sidebar-primary {
+// Legacy Genesis selector - keeping for backwards compatibility
+.resources .sidebar.sidebar-primary,
+.resources .tti-resources-sidebar {
   margin-top: -2rem;
   background: transparent;
 }
@@ -20,7 +68,9 @@ p.toggle-all {
     visibility: hidden;
   }
 
-  .site-inner {
+  // Legacy Genesis selector + new selector
+  .site-inner,
+  .tti-resources-archive {
     margin-bottom: 40px;
   }
 
@@ -39,7 +89,9 @@ p.toggle-all {
     }
   }
 
-  .sidebar-content .content {
+  // Legacy Genesis selector + new selector
+  .sidebar-content .content,
+  .tti-resources-main {
     border: none;
   }
 
@@ -48,10 +100,6 @@ p.toggle-all {
   }
 
   .entry-header {
-    h1 {
-      margin-bottom: 2em;
-    }
-
     p {
       margin-top: 0;
     }
@@ -73,18 +121,10 @@ p.toggle-all {
 
   // Format group headers
   h3.format-group-header {
-    background: $blue;
-    background-size: 1.2rem;
     clear: both;
-    color: $white;
     cursor: pointer;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.6px;
     margin: 0 0 10px 0;
     padding: 10px;
-    text-shadow: 1px 1px 0 #444;
-    text-transform: uppercase;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -120,16 +160,10 @@ p.toggle-all {
   }
 
   .format-group-header .format-group-count {
-    color: $white;
-    font-weight: 400;
+    font-size: 0.65em;
   }
 
   .filterby {
-    color: $grey;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
   }
 
   .toggle-all {
@@ -137,16 +171,9 @@ p.toggle-all {
     position: sticky;
     top: 40px;
     z-index: 999;
-    background: transparent;
-    background-size: 1.2rem;
-    color: $blue;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.25px;
     padding-right: 30px;
     text-align: right;
-    text-transform: uppercase;
   }
 
   input#year {
@@ -178,145 +205,14 @@ p.toggle-all {
     ul li {
       list-style-type: none;
       position: relative;
-      padding-left: 32px;
-      margin-left: 32px;
+      padding-left: 8px;
+      margin-left: 0;
 
-      &.sponsored-project::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/plugins/tti-resources-plugin/public/images/sponsored.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
+      // Topic icons removed - to be replaced with icon picker in future update
+      // Icons can be added via custom CSS or taxonomy term meta
 
-      &.advanced-analytics::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/advanced-technology.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.bicyclists::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/bicyclists.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.children-and-young-adults::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/children-and-young-adults.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.impaired-driving::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/impaired-driving.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.motorcycles::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/motorcycles.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.occupant-protection::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/occupant-protection.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.pedestrians::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/pedestrian.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.traffic-safety-analysis-tools::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/traffic-safety-analysis-tools.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.trucks::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/trucks.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.workers::before {
-        content: '';
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/workers.png') no-repeat center center / contain;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      &.selected::before {
-        width: 30px;
-        height: 30px;
-        margin-left: -5px;
+      &.selected {
+        font-weight: 700;
       }
     }
   }
@@ -385,8 +281,6 @@ p.toggle-all {
       display: -webkit-flex;
       display: flex;
       height: 30%;
-      font-size: 16px;
-      font-weight: 400;
       text-align: center;
       margin: 0 0 10px;
       padding: 0 12%;
@@ -405,10 +299,6 @@ p.toggle-all {
       -webkit-align-items: center;
       -ms-flex-align: center;
       align-items: center;
-      background-color: $darkgrey;
-      color: $white;
-      font-size: 17px;
-      font-weight: 400;
       margin: -1px;
       min-height: 65px;
       padding: 10px 15px;
@@ -448,13 +338,9 @@ p.toggle-all {
       float: left;
       margin: 0 10px 10px 0;
       max-width: 40%;
-      font-size: 15px;
     }
 
     p {
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.2;
       margin: 0;
 
       &.with-thumbnail {
@@ -463,11 +349,7 @@ p.toggle-all {
       }
 
       &.link-text {
-        color: $darkgrey;
-        font-size: 12px;
-        font-weight: 400;
         line-break: anywhere;
-        line-height: 1;
         margin-top: 5px;
 
         span {
@@ -477,7 +359,6 @@ p.toggle-all {
     }
 
     span {
-      font-size: 12px;
       margin: 8px 4px 0 0;
       position: relative;
 
@@ -494,104 +375,7 @@ p.toggle-all {
         z-index: -1;
       }
 
-      &.sponsored-project::after {
-        background: url('/wp-content/plugins/tti-resources-plugin/public/images/sponsored.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.advanced-analytics::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/advanced-technology.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.bicyclists::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/bicyclists.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.children-and-young-adults::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/children-and-young-adults.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.impaired-driving::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/impaired-driving.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.motorcycles::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/motorcycles.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.occupant-protection::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/occupant-protection.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.pedestrians::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/pedestrian.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.traffic-safety-analysis-tools::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/traffic-safety-analysis-tools.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.trucks::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/trucks.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
-
-      &.workers::after {
-        background: url('/wp-content/themes/ttibase/assets/icons/cts/workers.png') no-repeat center center / contain;
-        content: '';
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        top: 50%;
-      }
+      // Topic icons removed - to be replaced with icon picker in future update
     }
 
     h4 {
@@ -611,25 +395,13 @@ p.toggle-all {
     // Date slider buttons
     #slider-define-range,
     #slider-reset-dates {
-      background: transparent;
-      color: $blue;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.25px;
       padding: 8px 16px;
-      text-transform: uppercase;
-      border: 2px solid $blue;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       margin-left: 0;
       margin-top: 10px;
-
-      &:hover {
-        background: $blue;
-        color: $white;
-      }
     }
 
     #slider-reset-dates {
@@ -638,26 +410,15 @@ p.toggle-all {
 
     h2 {
       border-bottom: 3px solid $darkgrey;
-      color: $tan;
-      font-family: 'myriad pro', sans-serif;
-      font-size: 20px;
-      letter-spacing: 1px;
-      line-height: 1;
       margin-bottom: 5px;
       margin-top: 2rem;
       padding: 0 0 10px 0;
-      text-transform: uppercase;
 
       span {
-        color: $darkgrey;
+        font-size: 0.65em;
         cursor: pointer;
         display: inline;
         float: none;
-        font-size: 13px;
-        font-weight: 700;
-        line-height: 1;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
       }
 
       span.deselect-all {
@@ -680,8 +441,6 @@ p.toggle-all {
         border-width: 5px;
         border-radius: 3px;
         cursor: pointer;
-        font-size: 17px;
-        line-height: 1.35;
         margin: 6px 0;
 
         &.selected {
@@ -689,7 +448,6 @@ p.toggle-all {
         }
 
         &.sponsored-project {
-          font-weight: 700;
           margin-block: 1em 0.5em;
         }
       }
@@ -698,24 +456,12 @@ p.toggle-all {
 
   // New toggle buttons
   .tti-toggle-all-btn {
-    background: transparent;
-    color: $blue;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.25px;
     padding: 8px 16px;
-    text-transform: uppercase;
-    border: 2px solid $blue;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 10px;
-
-    &:hover:not(:disabled) {
-      background: $blue;
-      color: $white;
-    }
 
     &:disabled,
     &.disabled {
@@ -734,21 +480,10 @@ p.toggle-all {
   }
 
   #format-groups-clear {
-    background: transparent;
-    border: 2px solid $darkgrey;
-    color: $darkgrey;
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
     padding: 8px 16px;
-    text-transform: uppercase;
     margin-left: 10px;
     margin-bottom: 10px;
-
-    &:hover {
-      background: $darkgrey;
-      color: $white;
-    }
   }
 
   #format-groups-live {
@@ -768,9 +503,5 @@ p.toggle-all {
   }
 
   .ui-widget-header {
-    background: $blue;
-    color: $white;
-    font-weight: 700;
-    text-transform: uppercase;
   }
 }
