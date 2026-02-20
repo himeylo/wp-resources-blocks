@@ -105,3 +105,32 @@ Three boolean options (stored as `tti_resources_*` options):
 - Empty `enqueue_scripts()` in admin class - add admin JS here if needed
 - Three places check for Kadence theme - consider consolidating to single utility
 - ACF sync required after plugin update: ACF → Tools → Sync
+
+## Pending: v2.0.0 Deployment Plan
+
+**Branch**: `kadence-theme-migration` (9 commits, pushed to origin)
+
+**PR**: Create at https://github.com/ttitamu/tti-resources-plugin/compare/main...kadence-theme-migration
+
+**Rollback tag**: `v1.5.0` points to last Genesis version on main
+
+**Testing checklist before merge**:
+- [ ] Test on Kadence theme (Customizer settings work)
+- [ ] Test on non-Kadence theme (fallback template)
+- [ ] Test featured resources section
+- [ ] Test topic filtering
+- [ ] Test year range slider
+- [ ] Test format group collapse/expand
+
+**After merge**:
+1. `git checkout main && git pull`
+2. `git tag -a v2.0.0 -m "Kadence theme support, Genesis removed"`
+3. `git push origin v2.0.0`
+4. ACF sync on each production site (ACF → Tools → Sync)
+
+**If rollback needed**:
+```bash
+git checkout main
+git reset --hard v1.5.0
+git push origin main --force
+```
