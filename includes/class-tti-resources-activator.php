@@ -67,6 +67,30 @@ class TTI_Resources_Activator {
          */
         flush_rewrite_rules();
 
+        /**
+         * Create default taxonomy terms
+         */
+        self::create_default_terms();
+
+	}
+
+	/**
+	 * Create default taxonomy terms needed by the plugin.
+	 *
+	 * @since 2.0.0
+	 */
+	private static function create_default_terms() {
+		// Create "Featured" term in resource_type taxonomy if it doesn't exist
+		if ( ! term_exists( 'featured', 'resource_type' ) ) {
+			wp_insert_term(
+				'Featured',
+				'resource_type',
+				array(
+					'slug'        => 'featured',
+					'description' => 'Resources assigned to this type will appear in the Featured section at the top of the Resources archive. Add a featured image and excerpt to each featured resource for best display.',
+				)
+			);
+		}
 	}
 
 }
