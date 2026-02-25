@@ -468,7 +468,6 @@ p.toggle-all {
     }
 
     .topic-filters {
-      background-color: $white;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -482,6 +481,7 @@ p.toggle-all {
         border-radius: 3px;
         cursor: pointer;
         margin: 6px 0;
+        box-shadow: none;
 
         &.selected {
           background: $highlight;
@@ -490,6 +490,7 @@ p.toggle-all {
         &:focus-visible {
           outline: 2px solid currentColor;
           outline-offset: 2px;
+          box-shadow: none;
         }
 
         &.sponsored-project {
@@ -508,11 +509,11 @@ p.toggle-all {
   }
 
   .ui-slider .ui-slider-range {
-    background: $yellow;
+    background: var(--global-palette1, #{$yellow});
   }
 
   .ui-slider .ui-slider-handle {
-    background: $yellow;
+    background: var(--global-palette1, #{$yellow});
     border: 2px solid #977119;
     border-radius: 50%;
     width: 18px;
