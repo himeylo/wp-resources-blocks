@@ -130,34 +130,51 @@ jQuery(document).ready(function ($) {
       }
     }
 
-    setDebouncedText($count, ' (' + count + ')', 150);
+    setDebouncedText($count, ' (' + count + (count === 1 ? ' item)' : ' items)'), 150);
   }
 
   /**
-   * Connects topic filter clicks
+   * Toggles a topic item's selected state and updates aria-pressed
+   */
+  function toggleTopic($topic) {
+    $topic.toggleClass('selected');
+    $topic.attr('aria-pressed', $topic.hasClass('selected') ? 'true' : 'false');
+
+    visibilityState.topicsSelected = $('.sidebar .topics li.selected')
+      .map(function () {
+        return $(this)
+          .attr('class')
+          .replace(/\s*selected\s*/g, '')
+          .trim();
+      })
+      .get();
+
+    updateVisibility();
+  }
+
+  /**
+   * Connects topic filter clicks and keyboard events
    */
   function connectTaxesWithResources() {
     var $topics = $('.sidebar .topics li');
-    var $topicsSelectall = $('.sidebar .topics h2 span.select-all');
-    var $topicsDeselectall = $('.sidebar .topics h2 span.deselect-all');
+    var $topicsSelectall = $('.sidebar .topics h2 button.select-all');
+    var $topicsDeselectall = $('.sidebar .topics h2 button.deselect-all');
 
     $topics.on('click', function () {
-      $(this).toggleClass('selected');
+      toggleTopic($(this));
+    });
 
-      visibilityState.topicsSelected = $('.sidebar .topics li.selected')
-        .map(function () {
-          return $(this)
-            .attr('class')
-            .replace(/\s*selected\s*/g, '')
-            .trim();
-        })
-        .get();
-
-      updateVisibility();
+    // Keyboard support for topic items
+    $topics.on('keydown', function (e) {
+      var key = e.which || e.keyCode;
+      if (key === 13 || key === 32) {
+        e.preventDefault();
+        toggleTopic($(this));
+      }
     });
 
     $topicsSelectall.on('click', function () {
-      $topics.addClass('selected');
+      $topics.addClass('selected').attr('aria-pressed', 'true');
 
       visibilityState.topicsSelected = $topics
         .map(function () {
@@ -174,7 +191,7 @@ jQuery(document).ready(function ($) {
     });
 
     $topicsDeselectall.on('click', function () {
-      $topics.removeClass('selected');
+      $topics.removeClass('selected').attr('aria-pressed', 'false');
       visibilityState.topicsSelected = [];
       updateVisibility();
       $(this).hide();
@@ -236,6 +253,14 @@ jQuery(document).ready(function ($) {
       if (key === 13 || key === 32) {
         e.preventDefault();
         toggleFormatGroup($(this));
+      } else if (key === 36) {
+        // Home - jump to first header
+        e.preventDefault();
+        $('.format-group-header').first().trigger('focus');
+      } else if (key === 35) {
+        // End - jump to last header
+        e.preventDefault();
+        $('.format-group-header').last().trigger('focus');
       }
     });
   }
@@ -406,10 +431,10 @@ jQuery(document).ready(function ($) {
 
       $clear.on('click', function () {
         // Reset topics
-        $('.sidebar .topics li').removeClass('selected');
+        $('.sidebar .topics li').removeClass('selected').attr('aria-pressed', 'false');
         visibilityState.topicsSelected = [];
-        $('.sidebar .topics h2 span.select-all').show();
-        $('.sidebar .topics h2 span.deselect-all').hide();
+        $('.sidebar .topics h2 button.select-all').show();
+        $('.sidebar .topics h2 button.deselect-all').hide();
 
         // Reset date slider
         var yearRange = calculateYearRange();
@@ -554,6 +579,13 @@ jQuery(document).ready(function ($) {
           min: minYear,
           max: maxYear,
           values: [minYear, maxYear],
+          create: function () {
+            // Add ARIA labels to slider handles
+            $(this).find('.ui-slider-handle').each(function (i) {
+              var label = i === 0 ? 'Minimum year' : 'Maximum year';
+              $(this).attr('aria-label', label);
+            });
+          },
           slide: function (event, ui) {
             var startYear = ui.values[0];
             var endYear = ui.values[1];

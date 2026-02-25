@@ -48,12 +48,12 @@ get_header();
 	<div class="tti-resources-content-wrap">
 
 		<?php if ( $show_sidebar ) : ?>
-			<aside class="tti-resources-sidebar sidebar">
+			<nav class="tti-resources-sidebar sidebar" aria-label="<?php esc_attr_e( 'Resource filters', 'tti-resources' ); ?>">
 				<?php tti_resources_render_sidebar(); ?>
-			</aside>
+			</nav>
 		<?php endif; ?>
 
-		<main class="tti-resources-main site-main">
+		<main class="tti-resources-main">
 			<?php tti_resources_render_resource_loop(); ?>
 		</main>
 

@@ -123,7 +123,7 @@ function tti_resources_render_featured_resources() {
 
 	if ( $query->have_posts() ) :
 		?>
-		<div class="tti-resources-featured featured-box">
+		<section class="tti-resources-featured featured-box" aria-label="<?php esc_attr_e( 'Featured Resources', 'tti-resources' ); ?>">
 			<?php
 			while ( $query->have_posts() ) :
 				$query->the_post();
@@ -139,11 +139,12 @@ function tti_resources_render_featured_resources() {
 					<?php else : ?>
 						<h4><?php the_title(); ?></h4>
 					<?php endif; ?>
+					<span class="sr-only"><?php esc_html_e( '(opens in new tab)', 'tti-resources' ); ?></span>
 				</a>
 				<?php
 			endwhile;
 			?>
-		</div>
+		</section>
 		<?php
 		wp_reset_postdata();
 	endif;
@@ -162,10 +163,10 @@ function tti_resources_render_sidebar() {
 	?>
 	<?php if ( $has_year_range ) : ?>
 		<div class="dates">
-			<label for="year" class="topics-header">
+			<div class="topics-header">
 				<h2 style="border-bottom: none;"><?php esc_html_e( 'Publication Years', 'tti-resources' ); ?></h2>
-			</label>
-			<input type="text" id="year" readonly style="font-weight: bold;">
+			</div>
+			<input type="text" id="year" readonly style="font-weight: bold;" aria-label="<?php esc_attr_e( 'Publication year range', 'tti-resources' ); ?>">
 			<div id="slider-range"></div>
 		</div>
 	<?php endif; ?>
@@ -191,13 +192,13 @@ function tti_resources_render_sidebar() {
 				<span class="filterby"><?php esc_html_e( 'Filter by', 'tti-resources' ); ?></span>
 				<h2>
 					<?php esc_html_e( 'Topics', 'tti-resources' ); ?>
-					<span class="select-all"><?php esc_html_e( 'Select All', 'tti-resources' ); ?></span>
-					<span class="deselect-all"><?php esc_html_e( 'Deselect All', 'tti-resources' ); ?></span>
+					<button type="button" class="select-all"><?php esc_html_e( 'Select All', 'tti-resources' ); ?></button>
+					<button type="button" class="deselect-all"><?php esc_html_e( 'Deselect All', 'tti-resources' ); ?></button>
 				</h2>
 			</div>
-			<ul>
+			<ul role="group" aria-label="<?php esc_attr_e( 'Topic filters', 'tti-resources' ); ?>">
 				<?php foreach ( $topics as $topic ) : ?>
-					<li class="<?php echo esc_attr( $topic->slug ); ?>"><?php echo esc_html( $topic->name ); ?></li>
+					<li class="<?php echo esc_attr( $topic->slug ); ?>" role="button" tabindex="0" aria-pressed="false"><?php echo esc_html( $topic->name ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -231,7 +232,7 @@ function tti_resources_render_item( $format_slug = null ) {
 			$topics = $sponsored;
 		}
 		?>
-		<div class="topics">
+		<div class="topics" aria-hidden="true">
 			<?php if ( $topics && ! is_wp_error( $topics ) ) : ?>
 				<?php foreach ( $topics as $topic ) : ?>
 					<span class="<?php echo esc_attr( $topic->slug ); ?>"></span>
@@ -257,6 +258,7 @@ function tti_resources_render_item( $format_slug = null ) {
 				<p class="link-text">
 					<span><?php echo esc_html( $shorter_domain ); ?></span>
 					<i class="fas fa-external-link-alt" aria-hidden="true"></i>
+					<span class="sr-only"><?php esc_html_e( '(opens in new tab)', 'tti-resources' ); ?></span>
 				</p>
 			<?php endif; ?>
 		</a>
@@ -347,7 +349,7 @@ function tti_resources_render_resource_loop() {
 					<?php
 				endif;
 				?>
-				<div class="format-group <?php echo esc_attr( $format_slug ); ?>">
+				<div class="format-group <?php echo esc_attr( $format_slug ); ?>" role="region" aria-label="<?php echo esc_attr( $format->name ); ?>">
 					<?php
 					while ( $query->have_posts() ) :
 						$query->the_post();
@@ -413,9 +415,9 @@ function tti_resources_render_archive_content() {
 
 				<div class="tti-resources-content-wrap">
 					<?php if ( $show_sidebar ) : ?>
-						<aside class="tti-resources-sidebar sidebar">
+						<nav class="tti-resources-sidebar sidebar" aria-label="<?php esc_attr_e( 'Resource filters', 'tti-resources' ); ?>">
 							<?php tti_resources_render_sidebar(); ?>
-						</aside>
+						</nav>
 					<?php endif; ?>
 
 					<div class="tti-resources-main">
