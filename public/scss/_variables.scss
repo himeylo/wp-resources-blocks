@@ -1,0 +1,70 @@
+$blue: #003C71;
+$red: #be1e2d;
+$yellow: #e1af21;
+$highlight: #e1af2180;
+$orange: #f78d2a;
+$blue-light: #1997d1;
+$grey-accent: #969696;
+$green: #5B6236;
+$white: #fff;
+$black: #000;
+$purple: #723464;
+$grey: #d1d3d4;
+$grey-light: #e3dfde;
+$grey-med: #79797a;
+$grey-dark: #545351;
+$grey-button-dark: #47453d;
+$grey-breadcrumb: #cfcecc;
+$grey-box: #e6e7e8;
+$grey-tooltip: #cdcfd0;
+$darkgrey: #80828d;
+$lightgrey: #e3dfde;
+$maroon: #500000;
+$teal: #4c8992;
+$brown: #744F28;
+$tan: #998542;
+$ttidarkgrey: #332C2C;
+$ttigrey: #707373;
+$ttilightgrey: #ededed;
+
+$hilitebarheight: 33px;
+$hilitebarwidth: 65%;
+
+$menuitempadding: 16;
+$menuhilite: #9ab5d8;
+
+@mixin clearfix {
+  &::after {
+    clear: both;
+    content: ' ';
+    display: table;
+  }
+}
+
+@mixin hidetext {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px; width: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+}
+
+@mixin breakpoint($class) {
+  @if $class == sm {
+    @media (min-width: 600px) { @content; }
+  }
+
+  @else if $class == md {
+    @media (min-width: 960px) { @content; }
+  }
+
+  @else if $class == lg {
+    @media (min-width: 1200px) { @content; }
+  }
+
+  @else {
+    @media (min-width: $class) { @content; }
+  }
+}

@@ -1,3 +1,17 @@
+@use 'variables' as *;
+
+// Screen reader only utility class
+.sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+}
+
 // Container fallback for non-Kadence themes
 .tti-resources-container {
   max-width: 1290px;
@@ -95,7 +109,7 @@ p.toggle-all {
     border: none;
   }
 
-  aside {
+  .tti-resources-sidebar {
     background-color: $white;
   }
 
@@ -128,6 +142,11 @@ p.toggle-all {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
   }
 
   .format-group-header > .header-left {
@@ -198,6 +217,11 @@ p.toggle-all {
     display: inline-flex;
   }
 
+  .item .topics {
+    display: none;
+    visibility: hidden;
+  }
+
   // Topics sidebar
   .topics {
     margin: 0;
@@ -224,6 +248,10 @@ p.toggle-all {
   }
 
   // Featured boxes
+  .tti-resources-featured {
+    margin-bottom: 2.5em;
+  }
+
   .featured-box {
     display: -ms-grid;
     display: grid;
@@ -246,6 +274,11 @@ p.toggle-all {
     border-style: solid;
     border-width: 1px;
     text-align: center;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
     display: -ms-flexbox;
     display: -webkit-flex;
     display: flex;
@@ -402,6 +435,11 @@ p.toggle-all {
       gap: 8px;
       margin-left: 0;
       margin-top: 10px;
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
     }
 
     #slider-reset-dates {
@@ -414,14 +452,26 @@ p.toggle-all {
       margin-top: 2rem;
       padding: 0 0 10px 0;
 
-      span {
+      button {
         font-size: 0.65em;
         cursor: pointer;
         display: inline;
         float: none;
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: inherit;
+        font-style: inherit;
+        color: inherit;
+        text-decoration: underline;
+
+        &:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+        }
       }
 
-      span.deselect-all {
+      button.deselect-all {
         display: none;
       }
     }
@@ -447,6 +497,11 @@ p.toggle-all {
           background: $highlight;
         }
 
+        &:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+        }
+
         &.sponsored-project {
           margin-block: 1em 0.5em;
         }
@@ -465,8 +520,13 @@ p.toggle-all {
 
     &:disabled,
     &.disabled {
-      opacity: 0.5;
+      color: $grey-med;
       cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
     }
 
     .tti-toggle-icon {
@@ -484,14 +544,22 @@ p.toggle-all {
     padding: 8px 16px;
     margin-left: 10px;
     margin-bottom: 10px;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
   }
 
   #format-groups-live {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
+    border: 0;
+    clip: rect(0 0 0 0);
     height: 1px;
+    width: 1px;
+    margin: -1px;
     overflow: hidden;
+    padding: 0;
+    position: absolute;
   }
 
   .footer-widgets {
