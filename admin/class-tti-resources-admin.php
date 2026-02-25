@@ -107,16 +107,117 @@ class TTI_Resources_Admin {
 		return $paths;
 	}
 
-	public function ttiresources_acf_fields_taxonomy_result( $text, $term, $field, $post_id ) {
+	/**
+	 * Register term meta for topic icons.
+	 *
+	 * @since 2.1.0
+	 */
+	public function register_term_meta() {
+		$taxonomies = array( 'focus-area', 'post_tag' );
+		foreach ( $taxonomies as $taxonomy ) {
+			register_meta( 'term', '_tti_topic_icon', array(
+				'type'              => 'integer',
+				'description'       => 'Attachment ID for topic icon',
+				'single'            => true,
+				'sanitize_callback' => 'absint',
+				'show_in_rest'      => true,
+				'object_subtype'    => $taxonomy,
+			) );
+		}
+	}
 
-		if ( $term->slug == 'sponsored-project' ) {
-			$text = $term->slug;
-		} else {
-			$text = null;
+	/**
+	 * Enqueue media uploader on term edit screens.
+	 *
+	 * @since 2.1.0
+	 * @param string $hook_suffix Admin page hook suffix.
+	 */
+	public function enqueue_term_icon_scripts( $hook_suffix ) {
+		if ( ! in_array( $hook_suffix, array( 'edit-tags.php', 'term.php' ), true ) ) {
+			return;
 		}
 
-		return $text;
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->taxonomy, array( 'focus-area', 'post_tag' ), true ) ) {
+			return;
+		}
 
+		wp_enqueue_media();
+		wp_enqueue_script(
+			'tti-term-icon-uploader',
+			plugin_dir_url( __FILE__ ) . 'js/term-icon-uploader.js',
+			array( 'jquery' ),
+			$this->version,
+			true
+		);
+	}
+
+	/**
+	 * Add icon field to "Add New Term" form.
+	 *
+	 * @since 2.1.0
+	 */
+	public function term_icon_add_form_field() {
+		?>
+		<div class="form-field">
+			<label><?php esc_html_e( 'Topic Icon', 'tti-resources' ); ?></label>
+			<div class="tti-term-icon-wrap">
+				<div class="tti-term-icon-preview"></div>
+				<input type="hidden" name="tti_topic_icon" class="tti-term-icon-id" value="" />
+				<button type="button" class="button tti-term-icon-upload"><?php esc_html_e( 'Upload Icon', 'tti-resources' ); ?></button>
+				<button type="button" class="button tti-term-icon-remove" style="display:none;"><?php esc_html_e( 'Remove Icon', 'tti-resources' ); ?></button>
+			</div>
+			<p class="description"><?php esc_html_e( 'Small icon displayed next to this topic in the resources archive.', 'tti-resources' ); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Add icon field to "Edit Term" form.
+	 *
+	 * @since 2.1.0
+	 * @param WP_Term $term Current term object.
+	 */
+	public function term_icon_edit_form_field( $term ) {
+		$icon_id  = get_term_meta( $term->term_id, '_tti_topic_icon', true );
+		$icon_url = $icon_id ? wp_get_attachment_image_url( $icon_id, 'thumbnail' ) : '';
+		?>
+		<tr class="form-field">
+			<th scope="row"><label><?php esc_html_e( 'Topic Icon', 'tti-resources' ); ?></label></th>
+			<td>
+				<div class="tti-term-icon-wrap">
+					<div class="tti-term-icon-preview">
+						<?php if ( $icon_url ) : ?>
+							<img src="<?php echo esc_url( $icon_url ); ?>" style="max-width:60px;height:auto;" />
+						<?php endif; ?>
+					</div>
+					<input type="hidden" name="tti_topic_icon" class="tti-term-icon-id" value="<?php echo esc_attr( $icon_id ); ?>" />
+					<button type="button" class="button tti-term-icon-upload"><?php echo $icon_id ? esc_html__( 'Change Icon', 'tti-resources' ) : esc_html__( 'Upload Icon', 'tti-resources' ); ?></button>
+					<button type="button" class="button tti-term-icon-remove" <?php echo $icon_id ? '' : 'style="display:none;"'; ?>><?php esc_html_e( 'Remove Icon', 'tti-resources' ); ?></button>
+				</div>
+				<p class="description"><?php esc_html_e( 'Small icon displayed next to this topic in the resources archive.', 'tti-resources' ); ?></p>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Save term icon meta on term create/edit.
+	 *
+	 * @since 2.1.0
+	 * @param int $term_id Term ID.
+	 */
+	public function save_term_icon( $term_id ) {
+		if ( ! isset( $_POST['tti_topic_icon'] ) ) {
+			return;
+		}
+
+		$icon_id = absint( $_POST['tti_topic_icon'] );
+		if ( $icon_id ) {
+			update_term_meta( $term_id, '_tti_topic_icon', $icon_id );
+		} else {
+			delete_term_meta( $term_id, '_tti_topic_icon' );
+		}
 	}
 
 	/**
@@ -223,7 +324,7 @@ class TTI_Resources_Admin {
 			'tti_resources_display_section',
 			array(
 				'id'          => 'show_featured',
-				'description' => __( 'Display featured resources at the top of the archive. To feature a resource, assign it to the "Featured" resource type (Resources → Resource Types).', 'tti-resources' ),
+				'description' => __( 'Display featured resources at the top of the archive. To feature a resource, assign it the "Featured" tag.', 'tti-resources' ),
 			)
 		);
 
@@ -337,6 +438,46 @@ class TTI_Resources_Admin {
 			</form>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Reorder Resources submenu items.
+	 *
+	 * Places Resource Formats and Focus Areas before Tags,
+	 * with Categories last.
+	 *
+	 * @since 2.0.0
+	 */
+	public function reorder_resources_submenu() {
+		global $submenu;
+		$parent = 'edit.php?post_type=resource';
+		if ( empty( $submenu[ $parent ] ) ) {
+			return;
+		}
+
+		$items      = $submenu[ $parent ];
+		$top        = array();
+		$custom     = array();
+		$tags       = array();
+		$categories = array();
+		$other      = array();
+
+		foreach ( $items as $key => $item ) {
+			$url = $item[2];
+			if ( strpos( $url, 'taxonomy=resource_format' ) !== false || strpos( $url, 'taxonomy=focus-area' ) !== false ) {
+				$custom[ $key ] = $item;
+			} elseif ( strpos( $url, 'taxonomy=post_tag' ) !== false ) {
+				$tags[ $key ] = $item;
+			} elseif ( strpos( $url, 'taxonomy=category' ) !== false ) {
+				$categories[ $key ] = $item;
+			} elseif ( $url === 'edit.php?post_type=resource' || $url === 'post-new.php?post_type=resource' ) {
+				$top[ $key ] = $item;
+			} else {
+				$other[ $key ] = $item;
+			}
+		}
+
+		$submenu[ $parent ] = array_values( array_merge( $top, $custom, $tags, $other, $categories ) );
 	}
 
 }

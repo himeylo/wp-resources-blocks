@@ -217,7 +217,7 @@ class TTI_Resources_Customizer {
 				'tti_resources_show_featured',
 				array(
 					'label'       => __( 'Show Featured Section', 'tti-resources' ),
-					'description' => __( 'Display featured resources at the top of the archive. To feature a resource, assign it to the "Featured" resource type.', 'tti-resources' ),
+					'description' => __( 'Display featured resources at the top of the archive. To feature a resource, assign it the "Featured" tag (Resources → Tags).', 'tti-resources' ),
 					'section'     => $this->kadence_section,
 					'settings'    => 'tti_resources_settings[show_featured]',
 					'priority'    => 91,

@@ -192,7 +192,18 @@ class TTI_Resources {
 		// Save acf field groups
     $this->loader->add_filter('acf/settings/save_json/key=group_5be47231c4ef2', $plugin_admin, 'ttiresources_acf_json_save_point'); // Resources
     $this->loader->add_filter('acf/settings/load_json', $plugin_admin, 'ttiresources_acf_json_load_point');
-		$this->loader->add_filter('acf/fields/taxonomy/result/key=field_66b01f1aa0cba',  $plugin_admin, 'ttiresources_acf_fields_taxonomy_result', 10, 4);
+
+		// Term icon meta and admin UI
+		$this->loader->add_action( 'init', $plugin_admin, 'register_term_meta' );
+		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_term_icon_scripts' );
+
+		$icon_taxonomies = array( 'focus-area', 'post_tag' );
+		foreach ( $icon_taxonomies as $taxonomy ) {
+			$this->loader->add_action( $taxonomy . '_add_form_fields', $plugin_admin, 'term_icon_add_form_field' );
+			$this->loader->add_action( $taxonomy . '_edit_form_fields', $plugin_admin, 'term_icon_edit_form_field' );
+			$this->loader->add_action( 'created_' . $taxonomy, $plugin_admin, 'save_term_icon' );
+			$this->loader->add_action( 'edited_' . $taxonomy, $plugin_admin, 'save_term_icon' );
+		}
 
 		// Settings - Kadence Customizer or fallback to Resources submenu
 		$plugin_customizer = new TTI_Resources_Customizer();
@@ -201,6 +212,9 @@ class TTI_Resources {
 		// Fallback settings page (under Resources menu when Kadence not active)
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_settings_page' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
+
+		// Reorder Resources submenu (runs late so all items are registered)
+		$this->loader->add_action( 'admin_menu', $plugin_admin, 'reorder_resources_submenu', 999 );
 
 		// ACF dependency notice
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'acf_dependency_notice' );
@@ -238,7 +252,68 @@ class TTI_Resources {
 	 * @since    1.0.0
 	 */
 	public function run() {
+		$this->maybe_migrate_resource_type();
 		$this->loader->run();
+	}
+
+	/**
+	 * Migrate resource_type taxonomy terms to post_tag (runs once).
+	 *
+	 * Moves all resource_type term assignments to equivalent post_tag terms
+	 * so the resource_type taxonomy can be retired.
+	 *
+	 * @since 2.1.0
+	 */
+	private function maybe_migrate_resource_type() {
+		if ( get_option( 'tti_resources_db_version' ) === '2.1.0' ) {
+			return;
+		}
+
+		// Ensure taxonomies are registered before migration
+		if ( ! taxonomy_exists( 'resource_type' ) ) {
+			return;
+		}
+
+		$terms = get_terms( array(
+			'taxonomy'   => 'resource_type',
+			'hide_empty' => false,
+		) );
+
+		if ( is_wp_error( $terms ) || empty( $terms ) ) {
+			update_option( 'tti_resources_db_version', '2.1.0' );
+			return;
+		}
+
+		foreach ( $terms as $term ) {
+			// Create matching post_tag if it doesn't exist
+			if ( ! term_exists( $term->slug, 'post_tag' ) ) {
+				wp_insert_term( $term->name, 'post_tag', array(
+					'slug'        => $term->slug,
+					'description' => $term->description,
+				) );
+			}
+
+			// Find all resources with this resource_type term
+			$posts = get_posts( array(
+				'post_type'      => 'resource',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'tax_query'      => array(
+					array(
+						'taxonomy' => 'resource_type',
+						'field'    => 'slug',
+						'terms'    => $term->slug,
+					),
+				),
+			) );
+
+			// Assign the equivalent post_tag to each resource (append mode)
+			foreach ( $posts as $post_id ) {
+				wp_set_object_terms( $post_id, $term->slug, 'post_tag', true );
+			}
+		}
+
+		update_option( 'tti_resources_db_version', '2.1.0' );
 	}
 
 	/**
@@ -288,14 +363,14 @@ class TTI_Resources {
 		}
 		$done = true;
 
-		// Create "Featured" term in resource_type taxonomy if it doesn't exist
-		if ( taxonomy_exists( 'resource_type' ) && ! term_exists( 'featured', 'resource_type' ) ) {
+		// Create "Featured" term in post_tag taxonomy if it doesn't exist
+		if ( ! term_exists( 'featured', 'post_tag' ) ) {
 			wp_insert_term(
 				'Featured',
-				'resource_type',
+				'post_tag',
 				array(
 					'slug'        => 'featured',
-					'description' => 'Resources assigned to this type will appear in the Featured section at the top of the Resources archive. Add a featured image and excerpt to each featured resource for best display.',
+					'description' => 'Resources assigned this tag will appear in the Featured section at the top of the Resources archive. Add a featured image and excerpt to each featured resource for best display.',
 				)
 			);
 		}

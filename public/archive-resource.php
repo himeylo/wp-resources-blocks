@@ -25,6 +25,9 @@ add_filter( 'body_class', function( $classes ) {
 	return $classes;
 } );
 
+// Strip "Archives:" prefix from archive title
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+
 // Get container class
 $container_class = tti_resources_container_class();
 

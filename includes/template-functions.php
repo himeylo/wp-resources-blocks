@@ -110,7 +110,7 @@ function tti_resources_render_featured_resources() {
 		'post_type'      => 'resource',
 		'tax_query'      => array(
 			array(
-				'taxonomy' => 'resource_type',
+				'taxonomy' => 'post_tag',
 				'field'    => 'slug',
 				'terms'    => 'featured',
 			),
@@ -135,10 +135,11 @@ function tti_resources_render_featured_resources() {
 						the_post_thumbnail( 'full' );
 						the_excerpt();
 						?>
-						<h4 class="with-thumbnail"><?php the_title(); ?></h4>
+						<p class="with-thumbnail"><?php the_title(); ?></p>
 					<?php else : ?>
-						<h4><?php the_title(); ?></h4>
+						<p><?php the_title(); ?></p>
 					<?php endif; ?>
+					<svg class="external-link-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
 					<span class="sr-only"><?php esc_html_e( '(opens in new tab)', 'tti-resources' ); ?></span>
 				</a>
 				<?php
@@ -182,6 +183,8 @@ function tti_resources_render_sidebar() {
 		$topics_list = array();
 	}
 
+	// Include "sponsored-project" tag at top of topics list for sites that use it (e.g. CTS).
+	// Harmless on sites without this tag — get_term_by() returns false and the merge is skipped.
 	$cts_sponsored = get_term_by( 'slug', 'sponsored-project', 'post_tag' );
 	$topics        = $cts_sponsored ? array_merge( array( $cts_sponsored ), $topics_list ) : $topics_list;
 
@@ -196,11 +199,26 @@ function tti_resources_render_sidebar() {
 					<button type="button" class="deselect-all"><?php esc_html_e( 'Deselect All', 'tti-resources' ); ?></button>
 				</h2>
 			</div>
-			<ul role="group" aria-label="<?php esc_attr_e( 'Topic filters', 'tti-resources' ); ?>">
+			<div class="topic-filters" role="group" aria-label="<?php esc_attr_e( 'Topic filters', 'tti-resources' ); ?>">
+				<?php
+				// Prime term meta cache for all topics in one query
+				update_termmeta_cache( wp_list_pluck( $topics, 'term_id' ) );
+				?>
 				<?php foreach ( $topics as $topic ) : ?>
-					<li class="<?php echo esc_attr( $topic->slug ); ?>" role="button" tabindex="0" aria-pressed="false"><?php echo esc_html( $topic->name ); ?></li>
+					<button type="button" class="<?php echo esc_attr( $topic->slug ); ?>" aria-pressed="false">
+						<?php
+						$icon_id = get_term_meta( $topic->term_id, '_tti_topic_icon', true );
+						if ( $icon_id ) {
+							echo wp_get_attachment_image( $icon_id, array( 20, 20 ), false, array(
+								'class'   => 'topic-icon',
+								'loading' => 'lazy',
+							) );
+						}
+						?>
+						<?php echo esc_html( $topic->name ); ?>
+					</button>
 				<?php endforeach; ?>
-			</ul>
+			</div>
 		</div>
 		<?php
 	endif;
@@ -225,6 +243,8 @@ function tti_resources_render_item( $format_slug = null ) {
 	<div class="item"<?php echo $date_attr; ?>>
 		<?php
 		$topics    = get_field( 'focus' );
+		// Merge post_tag terms (e.g. "sponsored-project") with focus-area topics for icon display.
+		// Supports sites using tags with uploaded icons alongside focus-area terms.
 		$sponsored = get_the_terms( $post->ID, 'post_tag' );
 		if ( $sponsored && ! is_wp_error( $sponsored ) && $topics ) {
 			$topics = array_merge( $sponsored, $topics );
@@ -235,7 +255,17 @@ function tti_resources_render_item( $format_slug = null ) {
 		<div class="topics" aria-hidden="true">
 			<?php if ( $topics && ! is_wp_error( $topics ) ) : ?>
 				<?php foreach ( $topics as $topic ) : ?>
-					<span class="<?php echo esc_attr( $topic->slug ); ?>"></span>
+					<span class="<?php echo esc_attr( $topic->slug ); ?>">
+						<?php
+						$icon_id = get_term_meta( $topic->term_id, '_tti_topic_icon', true );
+						if ( $icon_id ) {
+							echo wp_get_attachment_image( $icon_id, array( 16, 16 ), false, array(
+								'class'   => 'topic-icon',
+								'loading' => 'lazy',
+							) );
+						}
+						?>
+					</span>
 				<?php endforeach; ?>
 			<?php else : ?>
 				<span class="untagged"></span>
@@ -257,7 +287,7 @@ function tti_resources_render_item( $format_slug = null ) {
 				?>
 				<p class="link-text">
 					<span><?php echo esc_html( $shorter_domain ); ?></span>
-					<i class="fas fa-external-link-alt" aria-hidden="true"></i>
+					<svg class="external-link-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
 					<span class="sr-only"><?php esc_html_e( '(opens in new tab)', 'tti-resources' ); ?></span>
 				</p>
 			<?php endif; ?>

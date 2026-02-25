@@ -140,7 +140,7 @@ jQuery(document).ready(function ($) {
     $topic.toggleClass('selected');
     $topic.attr('aria-pressed', $topic.hasClass('selected') ? 'true' : 'false');
 
-    visibilityState.topicsSelected = $('.sidebar .topics li.selected')
+    visibilityState.topicsSelected = $('.sidebar .topics button.selected')
       .map(function () {
         return $(this)
           .attr('class')
@@ -156,21 +156,12 @@ jQuery(document).ready(function ($) {
    * Connects topic filter clicks and keyboard events
    */
   function connectTaxesWithResources() {
-    var $topics = $('.sidebar .topics li');
+    var $topics = $('.sidebar .topics button');
     var $topicsSelectall = $('.sidebar .topics h2 button.select-all');
     var $topicsDeselectall = $('.sidebar .topics h2 button.deselect-all');
 
     $topics.on('click', function () {
       toggleTopic($(this));
-    });
-
-    // Keyboard support for topic items
-    $topics.on('keydown', function (e) {
-      var key = e.which || e.keyCode;
-      if (key === 13 || key === 32) {
-        e.preventDefault();
-        toggleTopic($(this));
-      }
     });
 
     $topicsSelectall.on('click', function () {
@@ -431,7 +422,7 @@ jQuery(document).ready(function ($) {
 
       $clear.on('click', function () {
         // Reset topics
-        $('.sidebar .topics li').removeClass('selected').attr('aria-pressed', 'false');
+        $('.sidebar .topics button').removeClass('selected').attr('aria-pressed', 'false');
         visibilityState.topicsSelected = [];
         $('.sidebar .topics h2 button.select-all').show();
         $('.sidebar .topics h2 button.deselect-all').hide();
