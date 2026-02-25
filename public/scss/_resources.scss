@@ -1,17 +1,5 @@
 @use 'variables' as *;
 
-// Screen reader only utility class
-.sr-only {
-  border: 0;
-  clip: rect(0 0 0 0);
-  height: 1px;
-  width: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-}
-
 // Container fallback for non-Kadence themes
 .tti-resources-container {
   max-width: 1290px;
@@ -32,10 +20,15 @@
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
   }
+
+  // When sidebar is absent, switch to single column full-width
+  &:not(:has(.tti-resources-sidebar)) {
+    grid-template-columns: 1fr;
+  }
 }
 
-.tti-resources-sidebar {
-  background: transparent;
+nav.tti-resources-sidebar.sidebar {
+  margin-top: 2.25em;
 }
 
 .tti-resources-main {
@@ -61,13 +54,6 @@
 p.toggle-all {
   display: none;
   visibility: hidden;
-}
-
-// Legacy Genesis selector - keeping for backwards compatibility
-.resources .sidebar.sidebar-primary,
-.resources .tti-resources-sidebar {
-  margin-top: -2rem;
-  background: transparent;
 }
 
 .resources {
@@ -107,10 +93,6 @@ p.toggle-all {
   .sidebar-content .content,
   .tti-resources-main {
     border: none;
-  }
-
-  .tti-resources-sidebar {
-    background-color: $white;
   }
 
   .entry-header {
@@ -226,24 +208,36 @@ p.toggle-all {
   .topics {
     margin: 0;
 
-    ul li {
-      list-style-type: none;
+    .topic-filters button {
       position: relative;
       padding-left: 8px;
       margin-left: 0;
+      display: flex;
+      align-items: center;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
 
-      // Topic icons removed - to be replaced with icon picker in future update
-      // Icons can be added via custom CSS or taxonomy term meta
+      .topic-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+        vertical-align: middle;
+        flex-shrink: 0;
+      }
 
       &.selected {
         font-weight: 700;
-      }
-    }
-  }
 
-  &.archive .sidebar .topics {
-    ul {
-      padding-left: 0;
+        .topic-icon {
+          width: 26px;
+          height: 26px;
+        }
+      }
     }
   }
 
@@ -303,10 +297,11 @@ p.toggle-all {
     }
 
     img {
-      height: 30%;
-      margin: 20px auto 0;
-      padding: 0 0 10px;
+      margin: 20px auto 10px;
       max-width: 56%;
+      max-height: 160px;
+      width: auto;
+      height: auto;
     }
 
     p {
@@ -342,7 +337,7 @@ p.toggle-all {
   .format-group {
     background-color: #fff;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     grid-template-rows: auto;
     gap: 20px;
     margin-bottom: 10px;
@@ -384,16 +379,17 @@ p.toggle-all {
       &.link-text {
         line-break: anywhere;
         margin-top: 5px;
-
-        span {
-          margin-right: 5px;
-        }
       }
     }
 
     span {
-      margin: 8px 4px 0 0;
       position: relative;
+
+      .topic-icon {
+        width: 16px;
+        height: 16px;
+        display: inline-block;
+      }
 
       // Highlight when topic is selected
       &.selected::before {
@@ -407,8 +403,6 @@ p.toggle-all {
         border-radius: 3px;
         z-index: -1;
       }
-
-      // Topic icons removed - to be replaced with icon picker in future update
     }
 
     h4 {
@@ -418,9 +412,6 @@ p.toggle-all {
 
   // Sidebar
   .sidebar {
-    position: sticky;
-    top: 50px;
-
     .filterby {
       display: none;
     }
@@ -449,7 +440,7 @@ p.toggle-all {
     h2 {
       border-bottom: 3px solid $darkgrey;
       margin-bottom: 5px;
-      margin-top: 2rem;
+      margin-top: 2.5rem;
       padding: 0 0 10px 0;
 
       button {
@@ -476,17 +467,16 @@ p.toggle-all {
       }
     }
 
-    ul {
+    .topic-filters {
       background-color: $white;
       display: flex;
       flex-direction: column;
-      align-items: baseline;
       align-items: flex-start;
       -webkit-justify-content: space-around;
       -ms-flex-pack: justify;
       justify-content: space-around;
 
-      li {
+      button {
         border-color: $grey;
         border-width: 5px;
         border-radius: 3px;
@@ -506,6 +496,33 @@ p.toggle-all {
           margin-block: 1em 0.5em;
         }
       }
+    }
+  }
+
+  // jQuery UI slider overrides
+  .ui-slider {
+    background: var(--global-palette7, #{$grey});
+    border: 1px solid var(--global-palette7, #{$grey});
+    border-radius: 4px;
+    height: 8px;
+  }
+
+  .ui-slider .ui-slider-range {
+    background: $yellow;
+  }
+
+  .ui-slider .ui-slider-handle {
+    background: $yellow;
+    border: 2px solid #977119;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    top: -6px;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
     }
   }
 
@@ -572,4 +589,17 @@ p.toggle-all {
 
   .ui-widget-header {
   }
+}
+
+// Screen reader only utility class
+.sr-only,
+.resources .format-group .item p.link-text span.sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
 }
