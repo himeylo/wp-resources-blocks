@@ -1,15 +1,15 @@
 name: CI
-# Controls when the action will run. Triggers the workflow on push or pull request
-# events but only for the main branch
+
 on:
   push:
     branches: 
-    - main
+      - main
+  pull_request:
+    branches:
+      - main
 
-# Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +18,6 @@ jobs:
       matrix:
         wpe_env: [ttigroups, airtap]
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       - uses: actions/checkout@v3
 
