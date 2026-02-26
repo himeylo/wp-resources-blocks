@@ -11,20 +11,20 @@ on:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
   build:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        wpe_env: [ttigroups, airtap]
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v3
 
       - name: Setup Node.js environment
         uses: actions/setup-node@v2.2.0
         with:
-          # Version Spec of the version to use.  Examples: 12.x, 10.15.1, >=10.15.0
           node-version: '14.6'
       - run: npm install
 
@@ -40,14 +40,12 @@ jobs:
       - name: GitHub Action for WP Engine Git Deployment
         uses: wpengine/github-action-wpe-site-deploy@v3
         with:
-
           WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
           PHP_LINT: FALSE
-          #FLAGS: -azvr --inplace --exclude=".*"
           CACHE_CLEAR: TRUE
           REMOTE_PATH: "wp-content/plugins/tti-resources/"
 
           # Branches & Environments 
-          WPE_ENV: ttigroups
+          WPE_ENV: ${{ matrix.wpe_env }}
 
           
