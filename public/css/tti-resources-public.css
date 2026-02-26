@@ -138,14 +138,54 @@
   }
 }
 
+.tti-resources-container {
+  max-width: 1290px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.tti-resources-archive {
+  margin-bottom: 40px;
+}
+
+.tti-resources-content-wrap {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+}
+@media (max-width: 768px) {
+  .tti-resources-content-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+.tti-resources-content-wrap:not(:has(.tti-resources-sidebar)) {
+  grid-template-columns: 1fr;
+}
+
+nav.tti-resources-sidebar.sidebar {
+  margin-top: 2.25em;
+}
+
+.tti-resources-main {
+  border: none;
+}
+
+.tti-resources-breadcrumbs {
+  max-width: 1256px;
+  padding-inline: 32px;
+  margin-inline: auto;
+  margin-bottom: 1rem;
+}
+.tti-resources-breadcrumbs a {
+  text-decoration: none;
+}
+.tti-resources-breadcrumbs .separator {
+  margin: 0 0.5em;
+}
+
 p.toggle-all {
   display: none;
   visibility: hidden;
-}
-
-.resources .sidebar.sidebar-primary {
-  margin-top: -2rem;
-  background: transparent;
 }
 
 .resources p.toggle-all {
@@ -156,7 +196,8 @@ p.toggle-all {
   display: none;
   visibility: hidden;
 }
-.resources .site-inner {
+.resources .site-inner,
+.resources .tti-resources-archive {
   margin-bottom: 40px;
 }
 .resources .hidden {
@@ -169,14 +210,9 @@ p.toggle-all {
 .resources .item:a {
   border-bottom: none;
 }
-.resources .sidebar-content .content {
+.resources .sidebar-content .content,
+.resources .tti-resources-main {
   border: none;
-}
-.resources aside {
-  background-color: #fff;
-}
-.resources .entry-header h1 {
-  margin-bottom: 2em;
 }
 .resources .entry-header p {
   margin-top: 0;
@@ -193,21 +229,17 @@ p.toggle-all {
   border-right: 0;
 }
 .resources h3.format-group-header {
-  background: #003C71;
-  background-size: 1.2rem;
   clear: both;
-  color: #fff;
   cursor: pointer;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.6px;
   margin: 0 0 10px 0;
   padding: 10px;
-  text-shadow: 1px 1px 0 #444;
-  text-transform: uppercase;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+.resources h3.format-group-header:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .resources .format-group-header > .header-left {
   display: inline-flex;
@@ -233,31 +265,16 @@ p.toggle-all {
   transform: rotate(0deg) !important;
 }
 .resources .format-group-header .format-group-count {
-  color: #fff;
-  font-weight: 400;
-}
-.resources .filterby {
-  color: #d1d3d4;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  font-size: 0.65em;
 }
 .resources .toggle-all {
   position: -webkit-sticky;
   position: sticky;
   top: 40px;
   z-index: 999;
-  background: transparent;
-  background-size: 1.2rem;
-  color: #003C71;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.25px;
   padding-right: 30px;
   text-align: right;
-  text-transform: uppercase;
 }
 .resources input#year {
   background-color: #fff;
@@ -276,143 +293,43 @@ p.toggle-all {
 .resources .toggle-all.collapsed .showall {
   display: inline-flex;
 }
+.resources .item .topics {
+  display: none;
+  visibility: hidden;
+}
 .resources .topics {
   margin: 0;
 }
-.resources .topics ul li {
-  list-style-type: none;
+.resources .topics .topic-filters button {
   position: relative;
-  padding-left: 32px;
-  margin-left: 32px;
+  padding-left: 8px;
+  margin-left: 0;
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
 }
-.resources .topics ul li.sponsored-project::before {
-  content: "";
-  display: inline-block;
+.resources .topics .topic-filters button .topic-icon {
   width: 20px;
   height: 20px;
-  background: url("/wp-content/plugins/tti-resources-plugin/public/images/sponsored.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  margin-right: 8px;
+  vertical-align: middle;
+  flex-shrink: 0;
 }
-.resources .topics ul li.advanced-analytics::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/advanced-technology.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.resources .topics .topic-filters button.selected {
+  font-weight: 700;
 }
-.resources .topics ul li.bicyclists::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/bicyclists.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.resources .topics .topic-filters button.selected .topic-icon {
+  width: 26px;
+  height: 26px;
 }
-.resources .topics ul li.children-and-young-adults::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/children-and-young-adults.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.resources .topics ul li.impaired-driving::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/impaired-driving.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.resources .topics ul li.motorcycles::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/motorcycles.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.resources .topics ul li.occupant-protection::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/occupant-protection.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.resources .topics ul li.pedestrians::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/pedestrian.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.resources .topics ul li.traffic-safety-analysis-tools::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/traffic-safety-analysis-tools.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.resources .topics ul li.trucks::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/trucks.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.resources .topics ul li.workers::before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/workers.png") no-repeat center center/contain;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.resources .topics ul li.selected::before {
-  width: 30px;
-  height: 30px;
-  margin-left: -5px;
-}
-.resources.archive .sidebar .topics ul {
-  padding-left: 0;
+.resources .tti-resources-featured {
+  margin-bottom: 2.5em;
 }
 .resources .featured-box {
   display: -ms-grid;
@@ -432,6 +349,12 @@ p.toggle-all {
   border-style: solid;
   border-width: 1px;
   text-align: center;
+}
+.resources .featured-item:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.resources .featured-item {
   display: -ms-flexbox;
   display: -webkit-flex;
   display: flex;
@@ -455,18 +378,17 @@ p.toggle-all {
   border: 0;
 }
 .resources .featured-item img {
-  height: 30%;
-  margin: 20px auto 0;
-  padding: 0 0 10px;
+  margin: 20px auto 10px;
   max-width: 56%;
+  max-height: 160px;
+  width: auto;
+  height: auto;
 }
 .resources .featured-item p {
   display: -ms-flexbox;
   display: -webkit-flex;
   display: flex;
   height: 30%;
-  font-size: 16px;
-  font-weight: 400;
   text-align: center;
   margin: 0 0 10px;
   padding: 0 12%;
@@ -484,10 +406,6 @@ p.toggle-all {
   -webkit-align-items: center;
   -ms-flex-align: center;
   align-items: center;
-  background-color: #80828d;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 400;
   margin: -1px;
   min-height: 65px;
   padding: 10px 15px;
@@ -495,7 +413,7 @@ p.toggle-all {
 .resources .format-group {
   background-color: #fff;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   grid-template-rows: auto;
   gap: 20px;
   margin-bottom: 10px;
@@ -520,12 +438,8 @@ p.toggle-all {
   float: left;
   margin: 0 10px 10px 0;
   max-width: 40%;
-  font-size: 15px;
 }
 .resources .format-group .item p {
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.2;
   margin: 0;
 }
 .resources .format-group .item p.with-thumbnail {
@@ -533,20 +447,16 @@ p.toggle-all {
   flex: 1 1 55%;
 }
 .resources .format-group .item p.link-text {
-  color: #80828d;
-  font-size: 12px;
-  font-weight: 400;
   line-break: anywhere;
-  line-height: 1;
   margin-top: 5px;
 }
-.resources .format-group .item p.link-text span {
-  margin-right: 5px;
-}
 .resources .format-group .item span {
-  font-size: 12px;
-  margin: 8px 4px 0 0;
   position: relative;
+}
+.resources .format-group .item span .topic-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
 }
 .resources .format-group .item span.selected::before {
   content: "";
@@ -555,207 +465,124 @@ p.toggle-all {
   left: -2px;
   right: -2px;
   bottom: -2px;
-  background: #e1af21;
+  background: #deac38;
   border-radius: 3px;
   z-index: -1;
 }
-.resources .format-group .item span.sponsored-project::after {
-  background: url("/wp-content/plugins/tti-resources-plugin/public/images/sponsored.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.advanced-analytics::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/advanced-technology.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.bicyclists::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/bicyclists.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.children-and-young-adults::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/children-and-young-adults.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.impaired-driving::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/impaired-driving.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.motorcycles::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/motorcycles.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.occupant-protection::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/occupant-protection.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.pedestrians::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/pedestrian.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.traffic-safety-analysis-tools::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/traffic-safety-analysis-tools.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.trucks::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/trucks.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
-.resources .format-group .item span.workers::after {
-  background: url("/wp-content/themes/ttibase/assets/icons/cts/workers.png") no-repeat center center/contain;
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  top: 50%;
-}
 .resources .format-group .item h4 {
   display: none;
-}
-.resources .sidebar {
-  position: sticky;
-  top: 50px;
 }
 .resources .sidebar .filterby {
   display: none;
 }
 .resources .sidebar #slider-define-range,
 .resources .sidebar #slider-reset-dates {
-  background: transparent;
-  color: #003C71;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.25px;
   padding: 8px 16px;
-  text-transform: uppercase;
-  border: 2px solid #003C71;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-left: 0;
   margin-top: 10px;
 }
-.resources .sidebar #slider-define-range:hover,
-.resources .sidebar #slider-reset-dates:hover {
-  background: #003C71;
-  color: #fff;
+.resources .sidebar #slider-define-range:focus-visible,
+.resources .sidebar #slider-reset-dates:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .resources .sidebar #slider-reset-dates {
   margin-left: 10px;
 }
 .resources .sidebar h2 {
   border-bottom: 3px solid #80828d;
-  color: #998542;
-  font-family: "myriad pro", sans-serif;
-  font-size: 20px;
-  letter-spacing: 1px;
-  line-height: 1;
   margin-bottom: 5px;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   padding: 0 0 10px 0;
-  text-transform: uppercase;
 }
-.resources .sidebar h2 span {
-  color: #80828d;
+.resources .sidebar h2 button {
+  font-size: 0.65em;
   cursor: pointer;
   display: inline;
   float: none;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-style: inherit;
+  color: inherit;
+  text-decoration: underline;
 }
-.resources .sidebar h2 span.deselect-all {
+.resources .sidebar h2 button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.resources .sidebar h2 button.deselect-all {
   display: none;
 }
-.resources .sidebar ul {
-  background-color: #fff;
+.resources .sidebar .topic-filters {
   display: flex;
   flex-direction: column;
-  align-items: baseline;
   align-items: flex-start;
   -webkit-justify-content: space-around;
   -ms-flex-pack: justify;
   justify-content: space-around;
 }
-.resources .sidebar ul li {
+.resources .sidebar .topic-filters button {
   border-color: #d1d3d4;
   border-width: 5px;
   border-radius: 3px;
   cursor: pointer;
-  font-size: 17px;
-  line-height: 1.35;
   margin: 6px 0;
+  box-shadow: none;
 }
-.resources .sidebar ul li.selected {
-  background: rgba(225, 175, 33, 0.5019607843);
+.resources .sidebar .topic-filters button.selected {
+  background: #deac38;
 }
-.resources .sidebar ul li.sponsored-project {
-  font-weight: 700;
+.resources .sidebar .topic-filters button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.resources .sidebar .topic-filters button.sponsored-project {
   margin-block: 1em 0.5em;
 }
-.resources .tti-toggle-all-btn {
-  background: transparent;
-  color: #003C71;
+.resources .ui-slider {
+  background: var(--global-palette7, #d1d3d4);
+  border: 1px solid var(--global-palette7, #d1d3d4);
+  border-radius: 4px;
+  height: 8px;
+}
+.resources .ui-slider .ui-slider-range {
+  background: var(--global-palette1, #deac38);
+}
+.resources .ui-slider .ui-slider-handle {
+  background: var(--global-palette1, #deac38);
+  border: 2px solid #977119;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  top: -6px;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.25px;
+}
+.resources .ui-slider .ui-slider-handle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.resources .tti-toggle-all-btn {
+  cursor: pointer;
   padding: 8px 16px;
-  text-transform: uppercase;
-  border: 2px solid #003C71;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
 }
-.resources .tti-toggle-all-btn:hover:not(:disabled) {
-  background: #003C71;
-  color: #fff;
-}
 .resources .tti-toggle-all-btn:disabled, .resources .tti-toggle-all-btn.disabled {
-  opacity: 0.5;
+  color: #79797a;
   cursor: not-allowed;
+}
+.resources .tti-toggle-all-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .resources .tti-toggle-all-btn .tti-toggle-icon {
   width: 20px;
@@ -765,27 +592,24 @@ p.toggle-all {
   transform: rotate(-180deg);
 }
 .resources #format-groups-clear {
-  background: transparent;
-  border: 2px solid #80828d;
-  color: #80828d;
   cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
   padding: 8px 16px;
-  text-transform: uppercase;
   margin-left: 10px;
   margin-bottom: 10px;
 }
-.resources #format-groups-clear:hover {
-  background: #80828d;
-  color: #fff;
+.resources #format-groups-clear:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .resources #format-groups-live {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
+  border: 0;
+  clip: rect(0 0 0 0);
   height: 1px;
+  width: 1px;
+  margin: -1px;
   overflow: hidden;
+  padding: 0;
+  position: absolute;
 }
 .resources .footer-widgets {
   padding: 20px !important;
@@ -793,11 +617,16 @@ p.toggle-all {
 .resources.archive main.site-main {
   display: block;
 }
-.resources .ui-widget-header {
-  background: #003C71;
-  color: #fff;
-  font-weight: 700;
-  text-transform: uppercase;
+.sr-only,
+.resources .format-group .item p.link-text span.sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
 }
 
 .site-footer {

@@ -16,7 +16,7 @@
  * Plugin Name:       TTI Resources
  * Plugin URI:        https://github.com/ttitamu/tti-resources
  * Description:       Creates the custom post types, taxonomies, and templates for Resources
- * Version:           1.1.0
+ * Version:           2.0.0
  * Author:            Texas A&M Transportation Institute, Communications Division
  * License:           GPL-2.0+
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -29,18 +29,12 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-/*define( 'TTI_RESOURCES_NAME', 'tti-resources' );
-// define( 'PLUGIN_NAME_VERSION', '1.1.0' );
-// define( 'PLUGIN_NAME_URL', plugin_dir_url( __FILE__ ) );
-define( 'TTI_RESOURCES_PATH', plugin_dir_path( __FILE__ ) );*/
-
-
 /**
- * Currently plugin version.
+ * Current plugin version.
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'TTI_RESOURCES_VERSION', '1.1.0' );
+define( 'TTI_RESOURCES_VERSION', '2.0.0' );
 
 /**
  * The code that runs during plugin activation.

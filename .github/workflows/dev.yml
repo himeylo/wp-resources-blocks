@@ -2,10 +2,10 @@ name: Dev CI
 
 on:
   push:
-    branches: rebuild-files-css-js
+    branches: kadence-theme-migration
 
   pull_request:
-    branches: rebuild-files-css-js
+    branches: kadence-theme-migration
 
 # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -18,13 +18,7 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
-
-
-      - name: Use Node.js 12.x
-        uses: actions/setup-node@v1
-        with:
-          node-version: 12.x
+      - uses: actions/checkout@v3
 
       - name: Setup Node.js environment
         uses: actions/setup-node@v2.2.0
@@ -34,7 +28,7 @@ jobs:
       - run: npm install
 
       - name: Compile production assets
-        run: npm run build
+        run: npm run prod
 
       - name: Remove node_modules
         run: rm -Rf node_modules
@@ -42,10 +36,15 @@ jobs:
       - name: Remove .git
         run: rm -Rf .git
 
-
-      - name: GitHub Action for WP Engine Git Deployment - sumatti
+      - name: GitHub Action for WP Engine Git Deployment
         uses: wpengine/github-action-wpe-site-deploy@v3
         with:
-          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
-          WPE_ENV: ttigrouspsst
+
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
+          PHP_LINT: FALSE
+          #FLAGS: -azvr --inplace --exclude=".*"
+          CACHE_CLEAR: TRUE
           REMOTE_PATH: "wp-content/plugins/tti-resources/"
+
+          # Branches & Environments 
+          WPE_ENV: airtap

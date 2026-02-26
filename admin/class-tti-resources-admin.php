@@ -60,21 +60,7 @@ class TTI_Resources_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles() {
-
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in TTI_Resources_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The TTI_Resources_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/tti-resources-admin.css', array(), $this->version, 'all' );
-
 	}
 
 	/**
@@ -83,21 +69,7 @@ class TTI_Resources_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_scripts() {
-
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in TTI_Resources_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The TTI_Resources_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/tti-resources-admin.js', array( 'jquery' ), $this->version, false );
-
+		// No admin JavaScript currently needed
 	}
 
 
@@ -135,16 +107,377 @@ class TTI_Resources_Admin {
 		return $paths;
 	}
 
-	public function ttiresources_acf_fields_taxonomy_result( $text, $term, $field, $post_id ) {
+	/**
+	 * Register term meta for topic icons.
+	 *
+	 * @since 2.1.0
+	 */
+	public function register_term_meta() {
+		$taxonomies = array( 'focus-area', 'post_tag' );
+		foreach ( $taxonomies as $taxonomy ) {
+			register_meta( 'term', '_tti_topic_icon', array(
+				'type'              => 'integer',
+				'description'       => 'Attachment ID for topic icon',
+				'single'            => true,
+				'sanitize_callback' => 'absint',
+				'show_in_rest'      => true,
+				'object_subtype'    => $taxonomy,
+			) );
+		}
+	}
 
-		if ( $term->slug == 'sponsored-project' ) {
-			$text = $term->slug;
-		} else {
-			$text = null;
+	/**
+	 * Enqueue media uploader on term edit screens.
+	 *
+	 * @since 2.1.0
+	 * @param string $hook_suffix Admin page hook suffix.
+	 */
+	public function enqueue_term_icon_scripts( $hook_suffix ) {
+		if ( ! in_array( $hook_suffix, array( 'edit-tags.php', 'term.php' ), true ) ) {
+			return;
 		}
 
-		return $text;
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->taxonomy, array( 'focus-area', 'post_tag' ), true ) ) {
+			return;
+		}
 
+		wp_enqueue_media();
+		wp_enqueue_script(
+			'tti-term-icon-uploader',
+			plugin_dir_url( __FILE__ ) . 'js/term-icon-uploader.js',
+			array( 'jquery' ),
+			$this->version,
+			true
+		);
+	}
+
+	/**
+	 * Add icon field to "Add New Term" form.
+	 *
+	 * @since 2.1.0
+	 */
+	public function term_icon_add_form_field() {
+		?>
+		<div class="form-field">
+			<label><?php esc_html_e( 'Topic Icon', 'tti-resources' ); ?></label>
+			<div class="tti-term-icon-wrap">
+				<div class="tti-term-icon-preview"></div>
+				<input type="hidden" name="tti_topic_icon" class="tti-term-icon-id" value="" />
+				<button type="button" class="button tti-term-icon-upload"><?php esc_html_e( 'Upload Icon', 'tti-resources' ); ?></button>
+				<button type="button" class="button tti-term-icon-remove" style="display:none;"><?php esc_html_e( 'Remove Icon', 'tti-resources' ); ?></button>
+			</div>
+			<p class="description"><?php esc_html_e( 'Small icon displayed next to this topic in the resources archive.', 'tti-resources' ); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Add icon field to "Edit Term" form.
+	 *
+	 * @since 2.1.0
+	 * @param WP_Term $term Current term object.
+	 */
+	public function term_icon_edit_form_field( $term ) {
+		$icon_id  = get_term_meta( $term->term_id, '_tti_topic_icon', true );
+		$icon_url = $icon_id ? wp_get_attachment_image_url( $icon_id, 'thumbnail' ) : '';
+		?>
+		<tr class="form-field">
+			<th scope="row"><label><?php esc_html_e( 'Topic Icon', 'tti-resources' ); ?></label></th>
+			<td>
+				<div class="tti-term-icon-wrap">
+					<div class="tti-term-icon-preview">
+						<?php if ( $icon_url ) : ?>
+							<img src="<?php echo esc_url( $icon_url ); ?>" style="max-width:60px;height:auto;" />
+						<?php endif; ?>
+					</div>
+					<input type="hidden" name="tti_topic_icon" class="tti-term-icon-id" value="<?php echo esc_attr( $icon_id ); ?>" />
+					<button type="button" class="button tti-term-icon-upload"><?php echo $icon_id ? esc_html__( 'Change Icon', 'tti-resources' ) : esc_html__( 'Upload Icon', 'tti-resources' ); ?></button>
+					<button type="button" class="button tti-term-icon-remove" <?php echo $icon_id ? '' : 'style="display:none;"'; ?>><?php esc_html_e( 'Remove Icon', 'tti-resources' ); ?></button>
+				</div>
+				<p class="description"><?php esc_html_e( 'Small icon displayed next to this topic in the resources archive.', 'tti-resources' ); ?></p>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Save term icon meta on term create/edit.
+	 *
+	 * @since 2.1.0
+	 * @param int $term_id Term ID.
+	 */
+	public function save_term_icon( $term_id ) {
+		if ( ! isset( $_POST['tti_topic_icon'] ) ) {
+			return;
+		}
+
+		$icon_id = absint( $_POST['tti_topic_icon'] );
+		if ( $icon_id ) {
+			update_term_meta( $term_id, '_tti_topic_icon', $icon_id );
+		} else {
+			delete_term_meta( $term_id, '_tti_topic_icon' );
+		}
+	}
+
+	/**
+	 * Display admin notice if ACF is not active
+	 *
+	 * @since 2.0.0
+	 */
+	public function acf_dependency_notice() {
+		// Only show to users who can install plugins
+		if ( ! current_user_can( 'install_plugins' ) ) {
+			return;
+		}
+
+		// Don't show if ACF is active
+		if ( class_exists( 'ACF' ) ) {
+			return;
+		}
+
+		// Check if notice was dismissed
+		if ( get_option( 'tti_resources_acf_notice_dismissed' ) ) {
+			return;
+		}
+
+		$install_url = wp_nonce_url(
+			admin_url( 'plugin-install.php?s=advanced+custom+fields&tab=search&type=term' ),
+			'install-plugin_advanced-custom-fields'
+		);
+		?>
+		<div class="notice notice-warning is-dismissible" data-notice="tti-resources-acf">
+			<p>
+				<strong><?php esc_html_e( 'TTI Resources requires Advanced Custom Fields.', 'tti-resources' ); ?></strong>
+				<?php
+				printf(
+					/* translators: %s: Link to install ACF */
+					esc_html__( 'Please %s for full functionality.', 'tti-resources' ),
+					'<a href="' . esc_url( $install_url ) . '">' . esc_html__( 'install and activate the ACF plugin', 'tti-resources' ) . '</a>'
+				);
+				?>
+			</p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Check if Kadence theme is active
+	 *
+	 * @since 2.0.0
+	 * @return bool
+	 */
+	private function is_kadence_active() {
+		$theme = wp_get_theme();
+		return ( 'kadence' === $theme->get_template() );
+	}
+
+	/**
+	 * Add settings page to admin menu
+	 *
+	 * When Kadence is active, settings are in the Customizer.
+	 * Otherwise, add settings under Resources menu.
+	 *
+	 * @since 2.0.0
+	 */
+	public function add_settings_page() {
+		// Skip if Kadence is active (settings are in Customizer)
+		if ( $this->is_kadence_active() ) {
+			return;
+		}
+
+		// Add settings under Resources menu
+		add_submenu_page(
+			'edit.php?post_type=resource',
+			__( 'Resources Settings', 'tti-resources' ),
+			__( 'Settings', 'tti-resources' ),
+			'manage_options',
+			'tti-resources-settings',
+			array( $this, 'render_settings_page' )
+		);
+	}
+
+	/**
+	 * Register plugin settings
+	 *
+	 * @since 2.0.0
+	 */
+	public function register_settings() {
+		register_setting(
+			'tti_resources_options',
+			'tti_resources_settings',
+			array( $this, 'sanitize_settings' )
+		);
+
+		add_settings_section(
+			'tti_resources_display_section',
+			__( 'Display Options', 'tti-resources' ),
+			array( $this, 'render_display_section' ),
+			'tti-resources-settings'
+		);
+
+		add_settings_field(
+			'show_featured',
+			__( 'Show Featured Section', 'tti-resources' ),
+			array( $this, 'render_checkbox_field' ),
+			'tti-resources-settings',
+			'tti_resources_display_section',
+			array(
+				'id'          => 'show_featured',
+				'description' => __( 'Display featured resources at the top of the archive. To feature a resource, assign it the "Featured" tag.', 'tti-resources' ),
+			)
+		);
+
+		add_settings_field(
+			'show_sidebar',
+			__( 'Show Sidebar', 'tti-resources' ),
+			array( $this, 'render_checkbox_field' ),
+			'tti-resources-settings',
+			'tti_resources_display_section',
+			array(
+				'id'          => 'show_sidebar',
+				'description' => __( 'Display the filtering sidebar', 'tti-resources' ),
+			)
+		);
+
+		add_settings_field(
+			'show_year_filter',
+			__( 'Show Year Filter', 'tti-resources' ),
+			array( $this, 'render_checkbox_field' ),
+			'tti-resources-settings',
+			'tti_resources_display_section',
+			array(
+				'id'          => 'show_year_filter',
+				'description' => __( 'Display the publication year range slider in the sidebar', 'tti-resources' ),
+			)
+		);
+	}
+
+	/**
+	 * Sanitize settings before saving
+	 *
+	 * @since 2.0.0
+	 * @param array $input Raw input values
+	 * @return array Sanitized values
+	 */
+	public function sanitize_settings( $input ) {
+		$sanitized = array();
+
+		$checkboxes = array( 'show_featured', 'show_sidebar', 'show_year_filter' );
+
+		foreach ( $checkboxes as $key ) {
+			$sanitized[ $key ] = isset( $input[ $key ] ) && $input[ $key ] ? true : false;
+		}
+
+		return $sanitized;
+	}
+
+	/**
+	 * Render the display section description
+	 *
+	 * @since 2.0.0
+	 */
+	public function render_display_section() {
+		echo '<p>' . esc_html__( 'Configure which elements are displayed on the Resources archive page.', 'tti-resources' ) . '</p>';
+	}
+
+	/**
+	 * Render a checkbox field
+	 *
+	 * @since 2.0.0
+	 * @param array $args Field arguments
+	 */
+	public function render_checkbox_field( $args ) {
+		$options = get_option( 'tti_resources_settings', array() );
+		$id      = $args['id'];
+		$checked = isset( $options[ $id ] ) ? $options[ $id ] : true; // Default to true
+		?>
+		<label for="tti_resources_<?php echo esc_attr( $id ); ?>">
+			<input
+				type="checkbox"
+				id="tti_resources_<?php echo esc_attr( $id ); ?>"
+				name="tti_resources_settings[<?php echo esc_attr( $id ); ?>]"
+				value="1"
+				<?php checked( $checked, true ); ?>
+			/>
+			<?php echo esc_html( $args['description'] ); ?>
+		</label>
+		<?php
+	}
+
+	/**
+	 * Render the settings page
+	 *
+	 * @since 2.0.0
+	 */
+	public function render_settings_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		// Show success message if settings were saved
+		if ( isset( $_GET['settings-updated'] ) ) {
+			add_settings_error(
+				'tti_resources_messages',
+				'tti_resources_message',
+				__( 'Settings saved.', 'tti-resources' ),
+				'updated'
+			);
+		}
+
+		settings_errors( 'tti_resources_messages' );
+		?>
+		<div class="wrap">
+			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+			<form action="options.php" method="post">
+				<?php
+				settings_fields( 'tti_resources_options' );
+				do_settings_sections( 'tti-resources-settings' );
+				submit_button( __( 'Save Settings', 'tti-resources' ) );
+				?>
+			</form>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Reorder Resources submenu items.
+	 *
+	 * Places Resource Formats and Focus Areas before Tags,
+	 * with Categories last.
+	 *
+	 * @since 2.0.0
+	 */
+	public function reorder_resources_submenu() {
+		global $submenu;
+		$parent = 'edit.php?post_type=resource';
+		if ( empty( $submenu[ $parent ] ) ) {
+			return;
+		}
+
+		$items      = $submenu[ $parent ];
+		$top        = array();
+		$custom     = array();
+		$tags       = array();
+		$categories = array();
+		$other      = array();
+
+		foreach ( $items as $key => $item ) {
+			$url = $item[2];
+			if ( strpos( $url, 'taxonomy=resource_format' ) !== false || strpos( $url, 'taxonomy=focus-area' ) !== false ) {
+				$custom[ $key ] = $item;
+			} elseif ( strpos( $url, 'taxonomy=post_tag' ) !== false ) {
+				$tags[ $key ] = $item;
+			} elseif ( strpos( $url, 'taxonomy=category' ) !== false ) {
+				$categories[ $key ] = $item;
+			} elseif ( $url === 'edit.php?post_type=resource' || $url === 'post-new.php?post_type=resource' ) {
+				$top[ $key ] = $item;
+			} else {
+				$other[ $key ] = $item;
+			}
+		}
+
+		$submenu[ $parent ] = array_values( array_merge( $top, $custom, $tags, $other, $categories ) );
 	}
 
 }

@@ -71,9 +71,6 @@ class TTI_Resources_Post_Types {
                     'comments',
                     'trackbacks',
                     'custom-fields',
-                    // 'revisions',
-                    // 'genesis-layouts',
-                    // 'genesis-cpt-archives-settings',
                     'page-attributes',
                     'post-formats',
             ),
@@ -282,9 +279,6 @@ class TTI_Resources_Post_Types {
                     // 'comments',
                     // 'trackbacks',
                     'custom-fields',
-                    // 'revisions',
-                    // 'genesis-layouts',
-                    // 'genesis-cpt-archives-settings',
                     'page-attributes',
                     'post-formats',
                 ),
@@ -294,7 +288,6 @@ class TTI_Resources_Post_Types {
                     'administrator',
                 ),
                 'taxonomies'            => array(
-                    'category',
                     'post_tag',
                     array(
                         'taxonomy'          => 'resource_format',
@@ -304,12 +297,13 @@ class TTI_Resources_Post_Types {
                         'hierarchical'      => false
                     ),
                     array(
-                        'taxonomy'          => 'resource_type',
-                        'plural'            => 'Resource Types',
-                        'single'            => 'Resource Type',
+                        'taxonomy'          => 'focus-area',
+                        'plural'            => 'Focus Areas',
+                        'single'            => 'Focus Area',
                         'post_types'        => array( 'resource' ),
-                        'hierarchical'      => false
-                    )
+                        'hierarchical'      => true
+                    ),
+                    'category'
                 )
             )
         );
@@ -320,10 +314,9 @@ class TTI_Resources_Post_Types {
 
         }
 
-        register_taxonomy_for_object_type('focus-area', 'resource');
         register_taxonomy_for_object_type('organizational-area', 'resource');
-        register_taxonomy_for_object_type('category', 'resource');
         register_taxonomy_for_object_type('post_tag', 'resource');
+        register_taxonomy_for_object_type('category', 'resource');
 
     }
 
