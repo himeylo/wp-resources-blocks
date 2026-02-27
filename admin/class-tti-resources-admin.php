@@ -262,30 +262,11 @@ class TTI_Resources_Admin {
 	}
 
 	/**
-	 * Check if Kadence theme is active
-	 *
-	 * @since 2.0.0
-	 * @return bool
-	 */
-	private function is_kadence_active() {
-		$theme = wp_get_theme();
-		return ( 'kadence' === $theme->get_template() );
-	}
-
-	/**
-	 * Add settings page to admin menu
-	 *
-	 * When Kadence is active, settings are in the Customizer.
-	 * Otherwise, add settings under Resources menu.
+	 * Add settings page to admin menu.
 	 *
 	 * @since 2.0.0
 	 */
 	public function add_settings_page() {
-		// Skip if Kadence is active (settings are in Customizer)
-		if ( $this->is_kadence_active() ) {
-			return;
-		}
-
 		// Add settings under Resources menu
 		add_submenu_page(
 			'edit.php?post_type=resource',
@@ -314,6 +295,19 @@ class TTI_Resources_Admin {
 			__( 'Display Options', 'tti-resources' ),
 			array( $this, 'render_display_section' ),
 			'tti-resources-settings'
+		);
+
+		add_settings_field(
+			'disable_archive',
+			__( 'Disable Archive Page', 'tti-resources' ),
+			array( $this, 'render_checkbox_field' ),
+			'tti-resources-settings',
+			'tti_resources_display_section',
+			array(
+				'id'          => 'disable_archive',
+				'description' => __( 'Disable the default archive at /resources/ so a block page can be used instead. Individual resources remain at /resources/slug/.', 'tti-resources' ),
+				'default'     => false,
+			)
 		);
 
 		add_settings_field(
@@ -363,7 +357,7 @@ class TTI_Resources_Admin {
 	public function sanitize_settings( $input ) {
 		$sanitized = array();
 
-		$checkboxes = array( 'show_featured', 'show_sidebar', 'show_year_filter' );
+		$checkboxes = array( 'disable_archive', 'show_featured', 'show_sidebar', 'show_year_filter' );
 
 		foreach ( $checkboxes as $key ) {
 			$sanitized[ $key ] = isset( $input[ $key ] ) && $input[ $key ] ? true : false;
@@ -390,7 +384,8 @@ class TTI_Resources_Admin {
 	public function render_checkbox_field( $args ) {
 		$options = get_option( 'tti_resources_settings', array() );
 		$id      = $args['id'];
-		$checked = isset( $options[ $id ] ) ? $options[ $id ] : true; // Default to true
+		$default = isset( $args['default'] ) ? $args['default'] : true;
+		$checked = isset( $options[ $id ] ) ? $options[ $id ] : $default;
 		?>
 		<label for="tti_resources_<?php echo esc_attr( $id ); ?>">
 			<input

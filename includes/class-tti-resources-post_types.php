@@ -243,6 +243,9 @@ class TTI_Resources_Post_Types {
          *
          * @link https://codex.wordpress.org/Function_Reference/register_post_type
          */
+        $settings    = get_option( 'tti_resources_settings', array() );
+        $has_archive = empty( $settings['disable_archive'] );
+
         $post_types_fields = array(
 
             array(
@@ -251,7 +254,7 @@ class TTI_Resources_Post_Types {
                 'plural'                => 'Resources',
                 'menu_name'             => 'Resources',
                 'description'           => 'Resources',
-                'has_archive'           => true,
+                'has_archive'           => $has_archive,
                 'hierarchical'          => false,
                 'menu_icon'             => 'dashicons-vault',
                 'rewrite' => array(

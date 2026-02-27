@@ -215,6 +215,9 @@ class TTI_Resources {
 
 		// ACF dependency notice
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'acf_dependency_notice' );
+
+		// Flush rewrite rules when archive setting changes
+		$this->loader->add_action( 'update_option_tti_resources_settings', $this, 'flush_rewrite_on_setting_change', 10, 0 );
 	}
 
 	/**
@@ -268,6 +271,11 @@ class TTI_Resources {
 	 */
 	private function maybe_migrate_resource_type() {
 		if ( get_option( 'tti_resources_db_version' ) === '2.1.0' ) {
+			return;
+		}
+
+		// Only run in admin or WP-CLI to avoid frontend performance impact.
+		if ( ! is_admin() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 			return;
 		}
 
@@ -347,6 +355,16 @@ class TTI_Resources {
 	 */
 	public function get_version() {
 		return $this->version;
+	}
+
+	/**
+	 * Flush rewrite rules when the archive setting changes.
+	 *
+	 * @since 2.2.0
+	 */
+	public function flush_rewrite_on_setting_change() {
+		// Schedule flush for next page load (after CPT is re-registered with new args).
+		delete_option( 'rewrite_rules' );
 	}
 
 	/**
