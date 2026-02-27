@@ -75,9 +75,9 @@ $wrapper_attributes = get_block_wrapper_attributes();
 					<?php if ( has_post_thumbnail() ) : ?>
 						<?php the_post_thumbnail( 'full' ); ?>
 						<span class="tti-featured-excerpt"><?php echo wp_kses_post( get_the_excerpt() ); ?></span>
-						<p class="tti-featured-title"><?php the_title(); ?></p>
+						<p class="tti-featured-title"><?php echo esc_html( get_the_title() ); ?></p>
 					<?php else : ?>
-						<p class="tti-featured-title"><?php the_title(); ?></p>
+						<p class="tti-featured-title"><?php echo esc_html( get_the_title() ); ?></p>
 					<?php endif; ?>
 					<svg class="external-link-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
 					<span class="sr-only"><?php esc_html_e( '(opens in new tab)', 'tti-resources' ); ?></span>

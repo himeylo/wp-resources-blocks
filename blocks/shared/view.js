@@ -81,12 +81,9 @@
 
 				// Topic filter
 				if ( topicsSelected.length > 0 ) {
-					const spans = item.querySelectorAll( '.topics span' );
+					const spans = item.querySelectorAll( '.topics span[data-slug]' );
 					passes = Array.from( spans ).some( ( span ) => {
-						const cls = span.className
-							.replace( /\s*selected\s*/g, '' )
-							.trim();
-						return topicsSelected.includes( cls );
+						return topicsSelected.includes( span.dataset.slug );
 					} );
 				}
 
@@ -431,11 +428,7 @@
 
 				state.topicsSelected = Array.from( buttons )
 					.filter( ( b ) => b.classList.contains( 'selected' ) )
-					.map( ( b ) =>
-						b.className
-							.replace( /\s*(selected|tti-topic-btn)\s*/g, '' )
-							.trim()
-					);
+					.map( ( b ) => b.dataset.slug );
 
 				bus.emit( 'filtersChanged' );
 			} );
@@ -447,11 +440,7 @@
 					btn.classList.add( 'selected' );
 					btn.setAttribute( 'aria-pressed', 'true' );
 				} );
-				state.topicsSelected = Array.from( buttons ).map( ( b ) =>
-					b.className
-						.replace( /\s*(selected|tti-topic-btn)\s*/g, '' )
-						.trim()
-				);
+				state.topicsSelected = Array.from( buttons ).map( ( b ) => b.dataset.slug );
 				selectAllBtn.style.display = 'none';
 				if ( deselectAllBtn )
 					deselectAllBtn.style.display = '';

@@ -221,6 +221,9 @@ class TTI_Resources_Post_Types {
         foreach ( $users as $user ) {
 
             $user_role = get_role( $user );
+            if ( ! $user_role ) {
+                continue;
+            }
 
             foreach ( $caps_map as $cap_map_key => $capability ) {
 

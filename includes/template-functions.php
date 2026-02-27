@@ -45,15 +45,22 @@ function tti_resources_get_option( $key, $default = true ) {
 endif;
 
 /**
- * Check if year filter should be displayed
+ * Get the year range for published resources.
  *
- * Returns true only if there are multiple unique publication years.
+ * Returns an array with 'min' and 'max' keys when 2+ unique years exist,
+ * or false when there is no valid range. Result is cached per request
+ * via a static variable so multiple callers share one query.
  *
- * @since 2.0.0
- * @return bool
+ * @since 2.3.0
+ * @return array|false Array with 'min' and 'max' year, or false.
  */
-if ( ! function_exists( 'tti_resources_has_year_range' ) ) :
-function tti_resources_has_year_range() {
+if ( ! function_exists( 'tti_resources_get_year_range' ) ) :
+function tti_resources_get_year_range() {
+	static $result = null;
+	if ( null !== $result ) {
+		return $result;
+	}
+
 	$resources = get_posts( array(
 		'post_type'      => 'resource',
 		'posts_per_page' => -1,
@@ -61,7 +68,8 @@ function tti_resources_has_year_range() {
 	) );
 
 	if ( empty( $resources ) ) {
-		return false;
+		$result = false;
+		return $result;
 	}
 
 	$years = array();
@@ -70,16 +78,34 @@ function tti_resources_has_year_range() {
 			? get_field( 'resource_date', $resource_id )
 			: get_post_meta( $resource_id, 'resource_date', true );
 
-		if ( $date ) {
-			// Extract year (handle various date formats)
-			if ( preg_match( '/\b(19|20)\d{2}\b/', $date, $matches ) ) {
-				$years[ $matches[0] ] = true;
-			}
+		if ( $date && preg_match( '/\b(19|20)\d{2}\b/', $date, $matches ) ) {
+			$years[ $matches[0] ] = true;
 		}
 	}
 
-	// Only show filter if there are 2+ unique years
-	return count( $years ) > 1;
+	$year_keys = array_keys( $years );
+	if ( count( $year_keys ) < 2 ) {
+		$result = false;
+		return $result;
+	}
+
+	$result = array(
+		'min' => min( $year_keys ),
+		'max' => max( $year_keys ),
+	);
+	return $result;
+}
+endif;
+
+/**
+ * Check if year filter should be displayed.
+ *
+ * @since 2.0.0
+ * @return bool
+ */
+if ( ! function_exists( 'tti_resources_has_year_range' ) ) :
+function tti_resources_has_year_range() {
+	return (bool) tti_resources_get_year_range();
 }
 endif;
 
@@ -112,7 +138,7 @@ function tti_resources_render_block_item( $format_slug = null ) {
 		<div class="topics" aria-hidden="true">
 			<?php if ( $topics && ! is_wp_error( $topics ) ) : ?>
 				<?php foreach ( $topics as $topic ) : ?>
-					<span class="<?php echo esc_attr( $topic->slug ); ?>">
+					<span class="<?php echo esc_attr( $topic->slug ); ?>" data-slug="<?php echo esc_attr( $topic->slug ); ?>">
 						<?php
 						$icon_id = get_term_meta( $topic->term_id, '_tti_topic_icon', true );
 						if ( $icon_id ) {
@@ -132,9 +158,9 @@ function tti_resources_render_block_item( $format_slug = null ) {
 		<a href="<?php echo esc_url( $link ); ?>"<?php if ( 'websites' === $format_slug ) echo ' target="_blank" rel="noopener noreferrer"'; ?>>
 			<?php if ( has_post_thumbnail() ) : ?>
 				<?php the_post_thumbnail( 'full' ); ?>
-				<p class="with-thumbnail"><?php the_title(); ?></p>
+				<p class="with-thumbnail"><?php echo esc_html( get_the_title() ); ?></p>
 			<?php else : ?>
-				<p><?php the_title(); ?></p>
+				<p><?php echo esc_html( get_the_title() ); ?></p>
 			<?php endif; ?>
 
 			<?php if ( 'websites' === $format_slug ) : ?>

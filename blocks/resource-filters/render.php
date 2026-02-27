@@ -64,26 +64,10 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 <div <?php echo $wrapper_attributes; ?>>
 	<?php
 	// ── Year filter ────────────────────────────────────────────────
-	if ( $show_year && function_exists( 'tti_resources_has_year_range' ) && tti_resources_has_year_range() ) :
-		// Calculate min/max years.
-		$resources = get_posts( array(
-			'post_type'      => 'resource',
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-		) );
-		$years = array();
-		foreach ( $resources as $rid ) {
-			$date = function_exists( 'get_field' )
-				? get_field( 'resource_date', $rid )
-				: get_post_meta( $rid, 'resource_date', true );
-			if ( $date && preg_match( '/\b(19|20)\d{2}\b/', $date, $m ) ) {
-				$years[ $m[0] ] = true;
-			}
-		}
-		$year_keys = array_keys( $years );
-		if ( ! empty( $year_keys ) ) :
-		$min_year  = min( $year_keys );
-		$max_year  = max( $year_keys );
+	$year_range = $show_year && function_exists( 'tti_resources_get_year_range' ) ? tti_resources_get_year_range() : false;
+	if ( $year_range ) :
+		$min_year = $year_range['min'];
+		$max_year = $year_range['max'];
 		?>
 		<div class="tti-year-slider">
 			<h2><?php echo esc_html( $year_heading ); ?></h2>
@@ -117,7 +101,6 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 				<?php esc_html_e( 'Show resources without a date', 'tti-resources' ); ?>
 			</label>
 		</div>
-	<?php endif; // ! empty( $year_keys ) ?>
 	<?php endif; ?>
 
 	<?php
@@ -151,7 +134,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 				</div>
 				<div class="tti-topic-filters" role="group" aria-label="<?php esc_attr_e( 'Topic filters', 'tti-resources' ); ?>">
 					<?php foreach ( $topics as $topic ) : ?>
-						<button type="button" class="<?php echo esc_attr( $topic->slug ); ?> tti-topic-btn" aria-pressed="false">
+						<button type="button" class="<?php echo esc_attr( $topic->slug ); ?> tti-topic-btn" data-slug="<?php echo esc_attr( $topic->slug ); ?>" aria-pressed="false">
 							<?php
 							$icon_id = get_term_meta( $topic->term_id, '_tti_topic_icon', true );
 							if ( $icon_id ) {

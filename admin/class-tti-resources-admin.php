@@ -340,6 +340,13 @@ class TTI_Resources_Admin {
 			$sanitized[ $key ] = isset( $input[ $key ] ) && $input[ $key ] ? true : false;
 		}
 
+		// Archive toggle changes the CPT has_archive arg — flush rewrite rules on next load.
+		$old = get_option( 'tti_resources_settings', array() );
+		$old_archive = isset( $old['disable_archive'] ) ? $old['disable_archive'] : null;
+		if ( $old_archive !== $sanitized['disable_archive'] ) {
+			delete_option( 'rewrite_rules' );
+		}
+
 		return $sanitized;
 	}
 
