@@ -142,25 +142,26 @@
 				}
 
 				// Collapsed / expanded
+				const btn = isHeader ? header.querySelector( 'button' ) : null;
 				if ( visibleCount > 0 ) {
 					if ( isCollapsed ) {
 						group.classList.add( 'collapsed' );
 						if ( isHeader ) {
 							header.classList.add( 'collapsed' );
-							header.setAttribute( 'aria-expanded', 'false' );
+							if ( btn ) btn.setAttribute( 'aria-expanded', 'false' );
 						}
 					} else {
 						group.classList.remove( 'collapsed' );
 						if ( isHeader ) {
 							header.classList.remove( 'collapsed' );
-							header.setAttribute( 'aria-expanded', 'true' );
+							if ( btn ) btn.setAttribute( 'aria-expanded', 'true' );
 						}
 					}
 				} else {
 					group.classList.add( 'collapsed' );
 					if ( isHeader ) {
 						header.classList.add( 'collapsed' );
-						header.setAttribute( 'aria-expanded', 'false' );
+						if ( btn ) btn.setAttribute( 'aria-expanded', 'false' );
 					}
 				}
 
@@ -186,9 +187,12 @@
 			countEl.className = 'format-group-count';
 			countEl.setAttribute( 'aria-live', 'polite' );
 			countEl.setAttribute( 'aria-atomic', 'true' );
+			const btn = header.querySelector( 'button' );
 			const left = header.querySelector( '.header-left' );
 			if ( left ) {
 				left.appendChild( countEl );
+			} else if ( btn ) {
+				btn.appendChild( countEl );
 			} else {
 				header.appendChild( countEl );
 			}
@@ -252,24 +256,21 @@
 		// Initialize headers
 		const headers = list.querySelectorAll( '.format-group-header' );
 		headers.forEach( ( header, index ) => {
-			// Wrap content
-			if ( ! header.querySelector( '.header-left' ) ) {
-				const inner = header.innerHTML;
-				header.innerHTML =
+			const btn = header.querySelector( 'button' );
+
+			// Wrap button content in .header-left span if not present
+			if ( btn && ! btn.querySelector( '.header-left' ) ) {
+				const inner = btn.innerHTML;
+				btn.innerHTML =
 					'<span class="header-left">' + inner + '</span>';
 			}
 
-			// Add toggle icon
-			if ( ! header.querySelector( '.format-group-toggle-icon' ) ) {
+			// Add toggle icon inside button
+			if ( btn && ! btn.querySelector( '.format-group-toggle-icon' ) ) {
 				const icon = document.createElement( 'span' );
 				icon.className = 'format-group-toggle-icon';
 				icon.setAttribute( 'aria-hidden', 'true' );
-				header.appendChild( icon );
-			}
-
-			// Make focusable
-			if ( ! header.getAttribute( 'tabindex' ) ) {
-				header.setAttribute( 'tabindex', '0' );
+				btn.appendChild( icon );
 			}
 
 			// Link to panel
@@ -277,38 +278,43 @@
 			if ( panel && panel.classList.contains( 'format-group' ) ) {
 				const panelId = panel.id || 'group_' + index;
 				panel.id = panelId;
-				header.setAttribute( 'role', 'button' );
-				header.setAttribute( 'aria-controls', panelId );
+
+				if ( btn ) {
+					btn.setAttribute( 'aria-controls', panelId );
+				}
 
 				if ( startCollapsed ) {
 					state.collapsedGroups[ panelId ] = true;
-					header.setAttribute( 'aria-expanded', 'false' );
+					if ( btn ) btn.setAttribute( 'aria-expanded', 'false' );
 					header.classList.add( 'collapsed' );
 					panel.classList.add( 'collapsed' );
 				} else {
-					header.setAttribute( 'aria-expanded', 'true' );
+					if ( btn ) btn.setAttribute( 'aria-expanded', 'true' );
 				}
 			}
 
-			// Click handler
-			header.addEventListener( 'click', ( e ) => {
-				e.preventDefault();
-				toggleFormatGroup( header, list );
-			} );
-
-			// Keyboard handler
-			header.addEventListener( 'keydown', ( e ) => {
-				if ( e.key === 'Enter' || e.key === ' ' ) {
+			// Click handler on button
+			if ( btn ) {
+				btn.addEventListener( 'click', ( e ) => {
 					e.preventDefault();
 					toggleFormatGroup( header, list );
-				} else if ( e.key === 'Home' ) {
-					e.preventDefault();
-					headers[ 0 ].focus();
-				} else if ( e.key === 'End' ) {
-					e.preventDefault();
-					headers[ headers.length - 1 ].focus();
-				}
-			} );
+				} );
+			}
+
+			// Keyboard handler on button — Home/End navigate between header buttons
+			if ( btn ) {
+				btn.addEventListener( 'keydown', ( e ) => {
+					if ( e.key === 'Home' ) {
+						e.preventDefault();
+						const firstBtn = headers[ 0 ].querySelector( 'button' );
+						if ( firstBtn ) firstBtn.focus();
+					} else if ( e.key === 'End' ) {
+						e.preventDefault();
+						const lastBtn = headers[ headers.length - 1 ].querySelector( 'button' );
+						if ( lastBtn ) lastBtn.focus();
+					}
+				} );
+			}
 		} );
 
 		// Attach event listeners to server-rendered control buttons
@@ -318,16 +324,11 @@
 		if ( ! document.getElementById( 'tti-resources-live' ) ) {
 			const live = document.createElement( 'div' );
 			live.id = 'tti-resources-live';
-			live.className = 'tti-sr-only';
+			live.className = 'sr-only';
 			live.setAttribute( 'role', 'status' );
 			live.setAttribute( 'aria-live', 'polite' );
 			document.body.appendChild( live );
 		}
-
-		// Listen for filter changes
-		bus.on( 'filtersChanged', () => {
-			updateVisibility();
-		} );
 
 		// Initial visibility
 		updateVisibility();
@@ -349,12 +350,14 @@
 			return;
 		}
 
+		const label = header.dataset.label || header.textContent.trim();
+
 		if ( currentlyCollapsed ) {
 			delete state.collapsedGroups[ key ];
-			announce( header.textContent.trim() + ' expanded' );
+			announce( label + ' expanded' );
 		} else {
 			state.collapsedGroups[ key ] = true;
-			announce( header.textContent.trim() + ' collapsed' );
+			announce( label + ' collapsed' );
 		}
 
 		updateVisibility();
@@ -406,15 +409,6 @@
 	function initResourceFilters( filterBlock ) {
 		initTopicFilters( filterBlock );
 		initYearSlider( filterBlock );
-
-		// Listen for reset
-		bus.on( 'resetFilters', () => {
-			resetTopicFilters( filterBlock );
-			resetYearSlider( filterBlock );
-			state.topicsSelected = [];
-			state.yearRange = [ null, null ];
-			bus.emit( 'filtersChanged' );
-		} );
 	}
 
 	/* ─────────────────── topic filter buttons ─────────────────────── */
@@ -684,6 +678,21 @@
 		document
 			.querySelectorAll( '[data-tti-resource-filters]' )
 			.forEach( initResourceFilters );
+
+		// Register cross-block listeners once, outside per-block inits
+		bus.on( 'filtersChanged', () => {
+			updateVisibility();
+		} );
+
+		bus.on( 'resetFilters', () => {
+			document.querySelectorAll( '[data-tti-resource-filters]' ).forEach( ( fb ) => {
+				resetTopicFilters( fb );
+				resetYearSlider( fb );
+			} );
+			state.topicsSelected = [];
+			state.yearRange = [ null, null ];
+			bus.emit( 'filtersChanged' );
+		} );
 	}
 
 	// Run on DOMContentLoaded or immediately if already loaded

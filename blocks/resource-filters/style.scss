@@ -91,7 +91,15 @@
 	.tti-topics-section {
 		// Contains heading + buttons so parent gap doesn't split them.
 		.tti-topics-header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: $gap-sm;
 			margin-bottom: 5px;
+
+			h2 {
+				margin-bottom: 0;
+			}
 		}
 	}
 

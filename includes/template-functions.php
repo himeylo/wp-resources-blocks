@@ -129,7 +129,7 @@ function tti_resources_render_block_item( $format_slug = null ) {
 			<?php endif; ?>
 		</div>
 
-		<a href="<?php echo esc_url( $link ); ?>">
+		<a href="<?php echo esc_url( $link ); ?>"<?php if ( 'websites' === $format_slug ) echo ' target="_blank" rel="noopener noreferrer"'; ?>>
 			<?php if ( has_post_thumbnail() ) : ?>
 				<?php the_post_thumbnail( 'full' ); ?>
 				<p class="with-thumbnail"><?php the_title(); ?></p>

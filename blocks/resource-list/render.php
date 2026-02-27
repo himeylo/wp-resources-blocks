@@ -61,6 +61,8 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 	'style'                  => $style,
 ) );
 
+$display_headers = false;
+
 if ( $group_by_format ) :
 	// Query format terms.
 	$formats = get_terms( array(
@@ -146,11 +148,13 @@ endif;
 
 				if ( $query->have_posts() ) :
 					if ( $display_headers ) : ?>
-						<h3 class="<?php echo esc_attr( $format_slug ); ?> format-group-header" id="<?php echo esc_attr( $format_slug ); ?>">
-							<?php echo esc_html( $format->name ); ?>
+						<h3 class="<?php echo esc_attr( $format_slug ); ?> format-group-header" data-label="<?php echo esc_attr( $format->name ); ?>">
+							<button type="button" aria-expanded="<?php echo $start_collapsed ? 'false' : 'true'; ?>" aria-controls="group-<?php echo esc_attr( $format_slug ); ?>">
+								<?php echo esc_html( $format->name ); ?>
+							</button>
 						</h3>
 					<?php endif; ?>
-					<div class="format-group <?php echo esc_attr( $format_slug ); ?>" role="region" aria-label="<?php echo esc_attr( $format->name ); ?>">
+					<div class="format-group <?php echo esc_attr( $format_slug ); ?>" id="group-<?php echo esc_attr( $format_slug ); ?>" role="region" aria-label="<?php echo esc_attr( $format->name ); ?>">
 						<?php
 						while ( $query->have_posts() ) :
 							$query->the_post();
@@ -165,9 +169,13 @@ endif;
 
 		<?php if ( $has_unassigned && $show_other ) : ?>
 			<?php if ( $display_headers ) : ?>
-				<h3 class="other format-group-header" id="other"><?php esc_html_e( 'Other', 'tti-resources' ); ?></h3>
+				<h3 class="other format-group-header" data-label="<?php esc_attr_e( 'Other', 'tti-resources' ); ?>">
+					<button type="button" aria-expanded="<?php echo $start_collapsed ? 'false' : 'true'; ?>" aria-controls="group-other">
+						<?php esc_html_e( 'Other', 'tti-resources' ); ?>
+					</button>
+				</h3>
 			<?php endif; ?>
-			<div class="format-group other" role="region" aria-label="<?php esc_attr_e( 'Other', 'tti-resources' ); ?>">
+			<div class="format-group other" id="group-other" role="region" aria-label="<?php esc_attr_e( 'Other', 'tti-resources' ); ?>">
 				<?php
 				while ( $unassigned_query->have_posts() ) :
 					$unassigned_query->the_post();

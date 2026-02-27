@@ -71,6 +71,7 @@ $bp-xl: 1200px;
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
+	min-height: 44px;
 	transition: background $transition-fast, color $transition-fast;
 
 	@include focus-ring;

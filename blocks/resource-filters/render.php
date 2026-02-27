@@ -86,7 +86,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 		?>
 		<div class="tti-year-slider">
 			<h2><?php echo $year_heading; ?></h2>
-			<span class="tti-year-display"><?php esc_html_e( 'All years', 'tti-resources' ); ?></span>
+			<span class="tti-year-display" aria-live="polite" aria-atomic="true"><?php esc_html_e( 'All years', 'tti-resources' ); ?></span>
 
 			<div class="tti-year-slider-inputs">
 				<div class="tti-year-track-bg"></div>
@@ -141,13 +141,11 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 			?>
 			<div class="tti-topics-section">
 				<div class="tti-topics-header">
-					<h2>
-						<?php echo $topic_heading; ?>
-						<?php if ( $show_select_all ) : ?>
-							<button type="button" class="tti-select-all"><?php esc_html_e( 'Select All', 'tti-resources' ); ?></button>
-							<button type="button" class="tti-deselect-all" style="display:none;"><?php esc_html_e( 'Deselect All', 'tti-resources' ); ?></button>
-						<?php endif; ?>
-					</h2>
+					<h2><?php echo $topic_heading; ?></h2>
+					<?php if ( $show_select_all ) : ?>
+						<button type="button" class="tti-select-all"><?php esc_html_e( 'Select All', 'tti-resources' ); ?></button>
+						<button type="button" class="tti-deselect-all" style="display:none;"><?php esc_html_e( 'Deselect All', 'tti-resources' ); ?></button>
+					<?php endif; ?>
 				</div>
 				<div class="tti-topic-filters" role="group" aria-label="<?php esc_attr_e( 'Topic filters', 'tti-resources' ); ?>">
 					<?php foreach ( $topics as $topic ) : ?>

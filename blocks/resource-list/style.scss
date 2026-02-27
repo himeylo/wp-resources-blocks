@@ -36,12 +36,7 @@
 	// Format group headers — left-border accent
 	.format-group-header {
 		clear: both;
-		cursor: pointer;
 		margin: 0 0 $gap-sm 0;
-		padding: $gap-sm $gap-sm $gap-sm ( $gap-sm + $accent-border + 8px );
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
 		border-left: $accent-border solid $color-primary;
 		background: var( --tti-header-bg, transparent );
 		color: var( --tti-header-color, inherit );
@@ -50,9 +45,25 @@
 		font-size: var( --tti-header-font-size, 0.9em );
 		transition: border-color $transition-fast;
 
-		@include focus-ring;
+		// Inner button inherits header look — no button chrome
+		> button {
+			all: unset;
+			box-sizing: border-box;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			width: 100%;
+			cursor: pointer;
+			padding: $gap-sm $gap-sm $gap-sm ( $gap-sm + $accent-border + 8px );
+			font: inherit;
+			color: inherit;
+			text-transform: inherit;
+			letter-spacing: inherit;
 
-		> .header-left {
+			@include focus-ring;
+		}
+
+		.header-left {
 			display: inline-flex;
 			align-items: center;
 			gap: 8px;
@@ -195,8 +206,4 @@
 		}
 	}
 
-	// Live region
-	.tti-sr-only {
-		@include sr-only;
-	}
 }
