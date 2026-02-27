@@ -318,45 +318,10 @@ class TTI_Resources_Admin {
 			array(
 				'id'          => 'disable_archive',
 				'description' => __( 'Disable the default archive at /resources/ so a block page can be used instead. Individual resources remain at /resources/slug/.', 'tti-resources' ),
-				'default'     => false,
+				'default'     => true,
 			)
 		);
 
-		add_settings_field(
-			'show_featured',
-			__( 'Show Featured Section', 'tti-resources' ),
-			array( $this, 'render_checkbox_field' ),
-			'tti-resources-settings',
-			'tti_resources_display_section',
-			array(
-				'id'          => 'show_featured',
-				'description' => __( 'Display featured resources at the top of the archive. To feature a resource, assign it the "Featured" tag.', 'tti-resources' ),
-			)
-		);
-
-		add_settings_field(
-			'show_sidebar',
-			__( 'Show Sidebar', 'tti-resources' ),
-			array( $this, 'render_checkbox_field' ),
-			'tti-resources-settings',
-			'tti_resources_display_section',
-			array(
-				'id'          => 'show_sidebar',
-				'description' => __( 'Display the filtering sidebar', 'tti-resources' ),
-			)
-		);
-
-		add_settings_field(
-			'show_year_filter',
-			__( 'Show Year Filter', 'tti-resources' ),
-			array( $this, 'render_checkbox_field' ),
-			'tti-resources-settings',
-			'tti_resources_display_section',
-			array(
-				'id'          => 'show_year_filter',
-				'description' => __( 'Display the publication year range slider in the sidebar', 'tti-resources' ),
-			)
-		);
 	}
 
 	/**
@@ -369,7 +334,7 @@ class TTI_Resources_Admin {
 	public function sanitize_settings( $input ) {
 		$sanitized = array();
 
-		$checkboxes = array( 'disable_archive', 'show_featured', 'show_sidebar', 'show_year_filter' );
+		$checkboxes = array( 'disable_archive' );
 
 		foreach ( $checkboxes as $key ) {
 			$sanitized[ $key ] = isset( $input[ $key ] ) && $input[ $key ] ? true : false;
@@ -384,7 +349,7 @@ class TTI_Resources_Admin {
 	 * @since 2.0.0
 	 */
 	public function render_display_section() {
-		echo '<p>' . esc_html__( 'Configure which elements are displayed on the Resources archive page.', 'tti-resources' ) . '</p>';
+		echo '<p>' . esc_html__( 'Configure the Resources post type behavior.', 'tti-resources' ) . '</p>';
 	}
 
 	/**

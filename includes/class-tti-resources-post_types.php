@@ -244,7 +244,7 @@ class TTI_Resources_Post_Types {
          * @link https://codex.wordpress.org/Function_Reference/register_post_type
          */
         $settings    = get_option( 'tti_resources_settings', array() );
-        $has_archive = empty( $settings['disable_archive'] );
+        $has_archive = isset( $settings['disable_archive'] ) && ! $settings['disable_archive'];
 
         $post_types_fields = array(
 
