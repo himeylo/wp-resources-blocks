@@ -1,0 +1,117 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tti-resources/resource-list",
+	"version": "1.0.0",
+	"title": "Resource List",
+	"category": "tti-resources",
+	"icon": "list-view",
+	"description": "Format-grouped resource cards with collapsible accordion headers.",
+	"textdomain": "tti-resources",
+	"attributes": {
+		"columns": {
+			"type": "number",
+			"default": 0
+		},
+		"itemMinWidth": {
+			"type": "string",
+			"default": "200px"
+		},
+		"itemGap": {
+			"type": "string",
+			"default": "20px"
+		},
+		"groupByFormat": {
+			"type": "boolean",
+			"default": true
+		},
+		"showToggleAll": {
+			"type": "boolean",
+			"default": true
+		},
+		"showResetFilters": {
+			"type": "boolean",
+			"default": true
+		},
+		"showOtherGroup": {
+			"type": "boolean",
+			"default": true
+		},
+		"startCollapsed": {
+			"type": "boolean",
+			"default": false
+		},
+		"itemBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"itemTextColor": {
+			"type": "string",
+			"default": ""
+		},
+		"itemBorderColor": {
+			"type": "string",
+			"default": ""
+		},
+		"itemBorderWidth": {
+			"type": "string",
+			"default": "0px"
+		},
+		"itemBorderRadius": {
+			"type": "string",
+			"default": "4px"
+		},
+		"itemPadding": {
+			"type": "string",
+			"default": "16px"
+		},
+		"itemFontSize": {
+			"type": "string",
+			"default": ""
+		},
+		"headerBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"headerTextColor": {
+			"type": "string",
+			"default": ""
+		},
+		"headerFontSize": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"blockGap": true,
+			"__experimentalDefaultControls": {
+				"padding": true
+			}
+		},
+		"color": {
+			"background": true,
+			"text": true,
+			"link": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"fontFamily": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"width": true
+		},
+		"anchor": true
+	},
+	"viewScript": [ "tti-resources-shared-view" ],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

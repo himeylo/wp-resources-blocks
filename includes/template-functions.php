@@ -84,25 +84,24 @@ function tti_resources_has_year_range() {
 endif;
 
 /**
- * Render a single resource item
+ * Render a single resource item for blocks.
  *
- * @since 2.0.0
- * @param string|null $format_slug Optional format slug for website link display
+ * Self-contained block-scoped rendering function.
+ *
+ * @since 2.1.0
+ * @param string|null $format_slug Optional format slug for website link display.
  */
-if ( ! function_exists( 'tti_resources_render_item' ) ) :
-function tti_resources_render_item( $format_slug = null ) {
+if ( ! function_exists( 'tti_resources_render_block_item' ) ) :
+function tti_resources_render_block_item( $format_slug = null ) {
 	global $post;
 
-	// ACF fields - with fallback if ACF not active
 	$link      = function_exists( 'get_field' ) ? get_field( 'link' ) : get_post_meta( get_the_ID(), 'link', true );
 	$date      = function_exists( 'get_field' ) ? get_field( 'resource_date' ) : get_post_meta( get_the_ID(), 'resource_date', true );
 	$date_attr = $date ? ' data-year="' . esc_attr( $date ) . '"' : '';
 	?>
 	<div class="item"<?php echo $date_attr; ?>>
 		<?php
-		$topics    = get_field( 'focus' );
-		// Merge post_tag terms (e.g. "sponsored-project") with focus-area topics for icon display.
-		// Supports sites using tags with uploaded icons alongside focus-area terms.
+		$topics    = function_exists( 'get_field' ) ? get_field( 'focus' ) : null;
 		$sponsored = get_the_terms( $post->ID, 'post_tag' );
 		if ( $sponsored && ! is_wp_error( $sponsored ) && $topics ) {
 			$topics = array_merge( $sponsored, $topics );

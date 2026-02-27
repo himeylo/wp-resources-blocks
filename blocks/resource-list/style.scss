@@ -1,0 +1,202 @@
+@use '../shared/shared' as *;
+
+.wp-block-tti-resources-resource-list {
+	// Controls row
+	.tti-resource-list-controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $gap-sm;
+		margin-bottom: $gap-md;
+	}
+
+	.tti-toggle-all-btn {
+		@include pill-button;
+
+		&:disabled,
+		&.disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		.tti-toggle-icon {
+			width: 20px;
+			height: 20px;
+			transition: transform $transition-fast;
+		}
+
+		&.collapsed .tti-toggle-icon {
+			transform: rotate( -180deg );
+		}
+	}
+
+	.tti-clear-state {
+		@include pill-button;
+	}
+
+	// Format group headers — left-border accent
+	.format-group-header {
+		clear: both;
+		cursor: pointer;
+		margin: 0 0 $gap-sm 0;
+		padding: $gap-sm $gap-sm $gap-sm ( $gap-sm + $accent-border + 8px );
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-left: $accent-border solid $color-primary;
+		background: var( --tti-header-bg, transparent );
+		color: var( --tti-header-color, inherit );
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		font-size: var( --tti-header-font-size, 0.9em );
+		transition: border-color $transition-fast;
+
+		@include focus-ring;
+
+		> .header-left {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			flex: 1;
+		}
+
+		.format-group-count {
+			font-size: 0.7em;
+			text-transform: none;
+			letter-spacing: normal;
+		}
+
+		.format-group-toggle-icon {
+			width: 24px;
+			height: 24px;
+			flex: 0 0 24px;
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 24px;
+			background-image: url( "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='currentColor' d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>" );
+			transition: transform $transition-fast;
+			margin-left: auto;
+		}
+
+		&.collapsed .format-group-toggle-icon {
+			transform: rotate( -90deg );
+		}
+	}
+
+	// Format groups — grid
+	.format-group {
+		display: grid;
+		grid-template-columns: repeat(
+			var( --tti-list-columns, auto-fill ),
+			minmax( var( --tti-list-item-min, 200px ), 1fr )
+		);
+		gap: var( --tti-list-gap, #{$gap-md} );
+		margin-bottom: $gap-md;
+
+		&.collapsed {
+			display: none;
+		}
+
+		@media ( max-width: #{$bp-md} ) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	// Resource items — clean cards
+	.format-group .item {
+		min-height: 88px;
+		padding: var( --tti-item-padding, 16px );
+		font-size: var( --tti-item-font-size, inherit );
+		overflow: auto;
+		background: var( --tti-item-bg, #{$color-bg} );
+		color: var( --tti-item-color, inherit );
+		border: var( --tti-item-border-width, 0px ) solid var( --tti-item-border-color, #{$color-border} );
+		border-radius: var( --tti-item-border-radius, 4px );
+		transition: border-color $transition-fast;
+
+		&:hover {
+			border-color: $color-text-light;
+		}
+
+		&.hidden {
+			display: none !important;
+		}
+
+		a {
+			display: block;
+			text-decoration: none;
+			color: inherit;
+
+			&:hover p:not(.link-text) {
+				color: $color-primary;
+			}
+		}
+
+		img {
+			float: left;
+			margin: 0 $gap-sm $gap-sm 0;
+			max-width: 40%;
+		}
+
+		p {
+			margin: 0;
+			transition: color $transition-fast;
+
+			&.with-thumbnail {
+				margin-bottom: 5px;
+				flex: 1 1 55%;
+			}
+
+			&.link-text {
+				line-break: anywhere;
+				margin-top: 5px;
+				font-size: 0.85em;
+				color: $color-text-light;
+			}
+		}
+
+		.topics {
+			display: none;
+		}
+
+		span {
+			position: relative;
+
+			.topic-icon {
+				width: 16px;
+				height: 16px;
+				display: inline-block;
+			}
+
+			&.selected::before {
+				content: "";
+				position: absolute;
+				top: -2px;
+				left: -2px;
+				right: -2px;
+				bottom: -2px;
+				background: $color-highlight;
+				border-radius: 3px;
+				z-index: -1;
+			}
+		}
+
+		.date {
+			display: block;
+			margin-top: 5px;
+			font-size: 0.85em;
+			color: $color-text-light;
+		}
+	}
+
+	// Responsive — reduced padding on mobile
+	@media ( max-width: #{$bp-md} ) {
+		.format-group .item {
+			padding: var( --tti-item-padding, $gap-sm );
+		}
+	}
+
+	// Live region
+	.tti-sr-only {
+		@include sr-only;
+	}
+}

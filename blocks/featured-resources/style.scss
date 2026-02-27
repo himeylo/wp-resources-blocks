@@ -1,0 +1,73 @@
+@use '../shared/shared' as *;
+
+.wp-block-tti-resources-featured-resources {
+	.tti-featured-heading {
+		border-left: $accent-border solid $color-primary;
+		padding-left: 12px;
+		margin: 0 0 $gap-md 0;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		font-size: 0.9em;
+	}
+
+	.tti-featured-grid {
+		display: grid;
+		grid-template-columns: repeat( var( --tti-featured-columns, 3 ), 1fr );
+		gap: var( --tti-featured-gap, #{$gap-lg} );
+
+		@media ( max-width: #{$bp-md} ) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.tti-featured-item {
+		border: var( --tti-fi-border-width, 0 ) solid var( --tti-fi-border-color, transparent );
+		border-radius: var( --tti-fi-border-radius, 4px );
+		padding: var( --tti-fi-padding, 0px );
+		background: var( --tti-fi-bg, transparent );
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		text-decoration: none;
+		color: inherit;
+		transition: border-color $transition-fast;
+
+		@include focus-ring;
+
+		&:hover {
+			border-color: $color-text-light;
+		}
+
+		img {
+			margin: 20px auto 10px;
+			max-width: 56%;
+			max-height: 140px;
+			width: auto;
+			height: auto;
+			object-fit: contain;
+		}
+
+		.tti-featured-excerpt {
+			padding: 0 12%;
+			margin: 0 0 10px;
+			color: $color-text-light;
+			font-size: 0.9em;
+		}
+
+		.tti-featured-title {
+			margin: auto 0 10px;
+			padding: 0 12%;
+		}
+
+		.external-link-icon {
+			flex-shrink: 0;
+			margin-left: 4px;
+		}
+	}
+
+	.tti-featured-empty {
+		color: $color-text-light;
+		font-style: italic;
+	}
+}

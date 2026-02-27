@@ -1,0 +1,11 @@
+// Editor-only styles for Resource List block.
+.wp-block-tti-resources-resource-list {
+	.components-placeholder {
+		min-height: 100px;
+	}
+
+	// Disabled wrapper: slightly dimmed to signal non-interactive, but still readable
+	.components-disabled {
+		opacity: 0.85;
+	}
+}
