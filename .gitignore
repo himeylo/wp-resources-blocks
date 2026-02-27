@@ -53,6 +53,9 @@ Thumbs.db
 *.sublime-workspace
 # PhpStorm
 .idea/
+# Claude Code
+.claude/
+CLAUDE.md
 
 # Always include the build script #
 ###################################
