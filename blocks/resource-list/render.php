@@ -45,7 +45,7 @@ $style = '--tti-list-columns: ' . ( $columns > 0 ? $columns : 'auto-fill' ) . ';
 if ( $item_bg ) $style .= ' --tti-item-bg: ' . $item_bg . ';';
 if ( $item_color ) $style .= ' --tti-item-color: ' . $item_color . ';';
 if ( $item_border_color ) $style .= ' --tti-item-border-color: ' . $item_border_color . ';';
-$style .= ' --tti-item-border-width: ' . $item_border_width . ';';
+if ( $item_border_width && '0px' !== $item_border_width ) $style .= ' --tti-item-border-width: ' . $item_border_width . ';';
 $style .= ' --tti-item-border-radius: ' . $item_border_radius . ';';
 $style .= ' --tti-item-padding: ' . $item_padding . ';';
 if ( $item_font_size ) $style .= ' --tti-item-font-size: ' . $item_font_size . ';';
