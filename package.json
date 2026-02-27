@@ -1,6 +1,6 @@
 {
   "name": "tti-resources",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "description": "Organizes resource custom post type items into expandable groupings on a page",
   "main": "index.js",
   "scripts": {

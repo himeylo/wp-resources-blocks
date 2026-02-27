@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: 
+    branches:
       - main
   pull_request:
     branches:
@@ -13,18 +13,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     strategy:
       matrix:
         wpe_env: [ttigroups, airtap]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@v2.2.0
+        uses: actions/setup-node@v4
         with:
-          node-version: '14.6'
+          node-version: '20'
       - run: npm install
 
       - name: Compile production assets
@@ -39,12 +39,10 @@ jobs:
       - name: GitHub Action for WP Engine Git Deployment
         uses: wpengine/github-action-wpe-site-deploy@v3
         with:
-          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }} 
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
           PHP_LINT: FALSE
           CACHE_CLEAR: TRUE
           REMOTE_PATH: "wp-content/plugins/tti-resources/"
 
-          # Branches & Environments 
+          # Branches & Environments
           WPE_ENV: ${{ matrix.wpe_env }}
-
-          

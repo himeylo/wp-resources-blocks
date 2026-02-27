@@ -70,7 +70,7 @@ class TTI_Resources {
 		if ( defined( 'TTI_RESOURCES_VERSION' ) ) {
 			$this->version = TTI_RESOURCES_VERSION;
 		} else {
-			$this->version = '2.0.0';
+			$this->version = '2.3.0';
 		}
 		$this->plugin_name = 'tti-resources';
 
