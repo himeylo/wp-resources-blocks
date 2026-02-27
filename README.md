@@ -1,22 +1,24 @@
 # TTI Resources Plugin
 
-Creates the custom post types, taxonomies, and templates for a Resources archive page.
+Creates a "Resource" custom post type with Gutenberg blocks for display and filtering.
 
 ## Version
-2.0.0
+2.3.0
 
 ## Features
-- Custom "Resource" post type with archive page
-- Resource format groupings (collapsible sections)
-- Topic filtering sidebar
-- Year range filtering with jQuery UI slider
-- Featured resources section
-- Kadence theme integration with Customizer settings
-- Fallback template for non-Kadence themes
+- Custom "Resource" post type with format and topic taxonomies
+- Three Gutenberg blocks for page-builder flexibility:
+  - **Resource List** — Format-grouped cards with collapsible accordion headers
+  - **Resource Filters** — Topic filter buttons and dual-range year slider
+  - **Featured Resources** — Grid of resources tagged as featured
+- Cross-block communication via vanilla JS event bus
+- Topic icons uploaded per term in the admin
+- Kadence theme integration (CSS custom properties with hardcoded fallbacks)
+- WCAG 2.1 AA accessible (focus-visible, aria attributes, 44px touch targets, live regions)
 
 ## Dependencies
-- WordPress 5.0+
-- [ACF (Advanced Custom Fields)](https://www.advancedcustomfields.com/) - Required for resource fields
+- WordPress 6.0+
+- [ACF (Advanced Custom Fields)](https://www.advancedcustomfields.com/) — Required for resource fields
 - Kadence theme (recommended) or any WordPress theme
 
 ## Installation
@@ -24,6 +26,11 @@ Creates the custom post types, taxonomies, and templates for a Resources archive
 2. Activate through WordPress Plugins menu
 3. Install and activate ACF plugin
 4. Go to ACF → Tools → Sync to import field groups
+5. Add the Resource List, Resource Filters, and/or Featured Resources blocks to any page
+
+## Settings
+Available under Resources → Settings in the admin:
+- Disable Archive Page — hides the default `/resources/` archive so a block page can be used instead
 
 ## Development
 
@@ -38,26 +45,22 @@ npm install
 ```
 
 ### Build Commands
-- `npm run build` - Development build (SCSS + JS)
-- `npm run prod` - Production build (minified)
-- `npm run watch` - Watch for changes
+- `npm run build` — Build blocks (development)
+- `npm run prod` — Build blocks (production)
+- `npm run start` — Watch mode with hot reload
 
 ### File Structure
-- `public/scss/` - SCSS source files
-- `public/js/src/` - JavaScript source files
-- `public/css/` - Compiled CSS (do not edit directly)
-- `public/js/` - Compiled JS
+- `blocks/resource-list/` — Resource List block (edit.js, render.php, style.scss, editor.scss, block.json)
+- `blocks/resource-filters/` — Resource Filters block
+- `blocks/featured-resources/` — Featured Resources block
+- `blocks/shared/` — Shared SCSS variables/mixins and vanilla JS view script
+- `build/` — Compiled output (do not edit directly)
+- `includes/` — PHP: post types, blocks registration, template functions
+- `admin/` — Admin class, ACF field JSON, term icon uploader
 
-## Theme Configuration
-
-### Kadence Theme
-Settings available in Customizer → Posts/Pages Layout → Resources Archive:
-- Show Featured Section
-- Show Sidebar
-- Show Year Filter
-
-### Other Themes
-Uses `public/archive-resource.php` fallback template.
+### Styling
+- Only edit SCSS files in `blocks/*/` — never edit compiled CSS in `build/`
+- Plugin CSS provides layout only; fonts, colors, and backgrounds come from the theme via Kadence CSS custom properties
 
 ## Deploy
 Uses GitHub Actions for automatic deployment on push to main branch.
