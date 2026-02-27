@@ -70,7 +70,7 @@ class TTI_Resources {
 		if ( defined( 'TTI_RESOURCES_VERSION' ) ) {
 			$this->version = TTI_RESOURCES_VERSION;
 		} else {
-			$this->version = '2.0.0';
+			$this->version = '2.3.0';
 		}
 		$this->plugin_name = 'tti-resources';
 
@@ -78,6 +78,7 @@ class TTI_Resources {
 		$this->set_locale();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
+		$this->define_block_hooks();
 
 	}
 
@@ -117,11 +118,6 @@ class TTI_Resources {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-tti-resources-admin.php';
 
 		/**
-		 * The class responsible for Kadence Customizer integration.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-tti-resources-customizer.php';
-
-		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
@@ -136,6 +132,11 @@ class TTI_Resources {
 		 * Template functions used by both Kadence hook and fallback template.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/template-functions.php';
+
+		/**
+		 * The class responsible for registering Gutenberg blocks.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-tti-resources-blocks.php';
 
 		$this->loader = new TTI_Resources_Loader();
 
@@ -205,11 +206,7 @@ class TTI_Resources {
 			$this->loader->add_action( 'edited_' . $taxonomy, $plugin_admin, 'save_term_icon' );
 		}
 
-		// Settings - Kadence Customizer or fallback to Resources submenu
-		$plugin_customizer = new TTI_Resources_Customizer();
-		$this->loader->add_action( 'customize_register', $plugin_customizer, 'register' );
-
-		// Fallback settings page (under Resources menu when Kadence not active)
+		// Settings page (under Resources menu)
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_settings_page' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
 
@@ -218,6 +215,9 @@ class TTI_Resources {
 
 		// ACF dependency notice
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'acf_dependency_notice' );
+
+		// Flush rewrite rules when archive setting changes
+		$this->loader->add_action( 'update_option_tti_resources_settings', $this, 'flush_rewrite_on_setting_change', 10, 0 );
 	}
 
 	/**
@@ -231,18 +231,23 @@ class TTI_Resources {
 
 		$plugin_public = new TTI_Resources_Public( $this->get_plugin_name(), $this->get_version() );
 
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
-
-		// Kadence theme: Hook into kadence_archive to provide custom content
-		// Priority 5 runs before Kadence's default handler at priority 10
-		$this->loader->add_action( 'kadence_archive', $plugin_public, 'render_kadence_archive', 5 );
-
 		// Add body class for resources archive (must be registered early, before body tag is output)
 		$this->loader->add_filter( 'body_class', $plugin_public, 'add_resources_body_class' );
 
-		// Non-Kadence themes: Override archive template location for custom post type
-		$this->loader->add_filter( 'archive_template', $plugin_public, 'get_custom_post_type_template' );
+	}
+
+	/**
+	 * Register all of the hooks related to Gutenberg blocks.
+	 *
+	 * @since    2.1.0
+	 * @access   private
+	 */
+	private function define_block_hooks() {
+
+		$plugin_blocks = new TTI_Resources_Blocks();
+
+		$this->loader->add_action( 'init', $plugin_blocks, 'register_blocks' );
+		$this->loader->add_filter( 'block_categories_all', $plugin_blocks, 'register_block_category' );
 
 	}
 
@@ -266,6 +271,11 @@ class TTI_Resources {
 	 */
 	private function maybe_migrate_resource_type() {
 		if ( get_option( 'tti_resources_db_version' ) === '2.1.0' ) {
+			return;
+		}
+
+		// Only run in admin or WP-CLI to avoid frontend performance impact.
+		if ( ! is_admin() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 			return;
 		}
 
@@ -345,6 +355,16 @@ class TTI_Resources {
 	 */
 	public function get_version() {
 		return $this->version;
+	}
+
+	/**
+	 * Flush rewrite rules when the archive setting changes.
+	 *
+	 * @since 2.2.0
+	 */
+	public function flush_rewrite_on_setting_change() {
+		// Schedule flush for next page load (after CPT is re-registered with new args).
+		delete_option( 'rewrite_rules' );
 	}
 
 	/**

@@ -1,0 +1,236 @@
+@use '../shared/shared' as *;
+
+.wp-block-tti-resources-resource-filters {
+	// Flex column for section gap
+	display: flex;
+	flex-direction: column;
+	gap: var( --tti-filter-section-gap, 1.5em );
+
+	// Section headings — simple bold, optional bottom border via editor
+	.tti-topics-section h2,
+	.tti-year-slider h2 {
+		border-left: none;
+		padding-left: 0;
+		font-weight: 700;
+		font-size: 1em;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		margin-bottom: $gap-sm;
+		margin-top: 0;
+		border-bottom-width: var( --tti-filter-heading-bb-width, 0 );
+		border-bottom-style: var( --tti-filter-heading-bb-style, solid );
+		border-bottom-color: var( --tti-filter-heading-bb-color, transparent );
+		padding-bottom: var( --tti-filter-heading-bb-width, 0 );
+	}
+
+	// Topic filters
+	.tti-topic-filters {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+
+		.tti-topic-btn {
+			position: relative;
+			display: flex;
+			align-items: center;
+			padding: 10px 14px;
+			min-height: 44px;
+			width: 100%;
+			cursor: pointer;
+			background: var( --tti-btn-bg, transparent );
+			color: var( --tti-btn-color, inherit );
+			border: var( --tti-btn-border-width, 0 ) solid var( --tti-btn-border-color, transparent );
+			border-radius: var( --tti-btn-border-radius, 4px );
+			font: inherit;
+			text-align: left;
+			box-shadow: none;
+			transition: border-color $transition-fast, background-color $transition-fast;
+
+			@include focus-ring;
+
+			.topic-icon {
+				width: 20px;
+				height: 20px;
+				margin-right: 8px;
+				vertical-align: middle;
+				flex-shrink: 0;
+			}
+
+			&.selected {
+				font-weight: 600;
+				background: var( --tti-btn-selected-bg, #{$color-highlight} );
+				color: var( --tti-btn-selected-color, inherit );
+
+				.topic-icon {
+					width: 26px;
+					height: 26px;
+				}
+			}
+
+			&:hover:not(.selected) {
+				border-color: $color-text-light;
+			}
+
+			&.sponsored-project {
+				margin-block: 1em 0.5em;
+			}
+		}
+	}
+
+	// Horizontal orientation
+	&[data-orientation="horizontal"] .tti-topic-filters {
+		flex-direction: row;
+		flex-wrap: wrap;
+
+		.tti-topic-btn {
+			width: auto;
+		}
+	}
+
+	.tti-topics-section {
+		// Contains heading + buttons so parent gap doesn't split them.
+		.tti-topics-header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: $gap-sm;
+			margin-bottom: 5px;
+
+			h2 {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	// Select / deselect buttons
+	.tti-select-all,
+	.tti-deselect-all {
+		font-size: 0.65em;
+		cursor: pointer;
+		display: inline;
+		background: none;
+		border: none;
+		padding: 0;
+		font-family: inherit;
+		color: inherit;
+		text-decoration: underline;
+
+		@include focus-ring;
+	}
+
+	// Year slider
+	.tti-year-slider {
+		h2 {
+			// heading styles handled above
+		}
+	}
+
+	.tti-year-display {
+		font-weight: bold;
+		margin-bottom: $gap-sm;
+		display: block;
+	}
+
+	.tti-year-slider-inputs {
+		position: relative;
+		height: 30px;
+		margin: $gap-sm 0;
+
+		input[type="range"] {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			appearance: none;
+			background: transparent;
+			pointer-events: none;
+			margin: 0;
+
+			// 44px hit area with padding trick
+			&::-webkit-slider-thumb {
+				appearance: none;
+				width: 20px;
+				height: 20px;
+				border-radius: 50%;
+				background: $color-highlight;
+				border: 2px solid #977119;
+				cursor: pointer;
+				pointer-events: all;
+				position: relative;
+				z-index: 2;
+				// Extend tap target to 44px
+				box-shadow: 0 0 0 12px transparent;
+			}
+
+			&::-moz-range-thumb {
+				width: 20px;
+				height: 20px;
+				border-radius: 50%;
+				background: $color-highlight;
+				border: 2px solid #977119;
+				cursor: pointer;
+				pointer-events: all;
+			}
+
+			@include focus-ring;
+		}
+
+		.tti-year-track-bg {
+			position: absolute;
+			top: 50%;
+			left: 0;
+			right: 0;
+			height: 6px;
+			transform: translateY( -50% );
+			background: $color-bg-alt;
+			border: 1px solid $color-border;
+			border-radius: 4px;
+		}
+
+		.tti-year-track {
+			position: absolute;
+			top: 50%;
+			height: 6px;
+			transform: translateY( -50% );
+			background: $color-highlight;
+			border-radius: 4px;
+		}
+	}
+
+	.tti-year-define,
+	.tti-year-reset,
+	.tti-single-year-toggle {
+		@include pill-button;
+		margin-top: $gap-sm;
+	}
+
+	.tti-single-year-toggle.selected {
+		background: $color-secondary;
+		color: #fff;
+		border-color: $color-secondary;
+	}
+
+	.tti-year-reset {
+		margin-left: $gap-sm;
+	}
+
+	// Undated resources toggle
+	.tti-undated-toggle {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: $gap-sm;
+		font-size: 0.9em;
+		cursor: pointer;
+		min-height: 44px;
+
+		input[type="checkbox"] {
+			width: 18px;
+			height: 18px;
+			margin: 0;
+			cursor: pointer;
+		}
+	}
+}

@@ -4,6 +4,36 @@ All notable changes to this plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-02-27
+
+### Added
+- Three Gutenberg blocks replace legacy archive template: Resource List, Resource Filters, Featured Resources
+- Cross-block communication via vanilla JS event bus (shared `view.js`)
+- `ToolsPanel` / `ToolsPanelItem` editor controls with `BorderControl` and `FontSizePicker`
+- Featured resources block: configurable heading, tag slug selector via `ComboboxControl`
+- Year range dual-slider filter (native, no jQuery dependency)
+- "Undated resources" toggle for resources without a publication year
+- `groupByFormat` attribute — flat grid mode when disabled
+- "Other" group for unassigned resources with `showOtherGroup` toggle
+- Settings page with "Disable Archive" option (replaces Customizer integration)
+- WCAG 2.1 AA accessibility: `focus-visible` outlines, `aria-live` regions, 44px touch targets, screen reader announcements
+- `.sr-only` utility class in shared SCSS
+
+### Changed
+- Block-first architecture — all rendering via Gutenberg blocks, no legacy archive template
+- Theme-agnostic styling: plugin CSS provides layout only; fonts/colors from Kadence CSS custom properties with hardcoded fallbacks
+- `ColorPaletteControl` from `@wordpress/block-editor` replaces manual `ColorPalette` + label pattern
+- CI workflows upgraded: Node 14 → Node 20, `actions/checkout@v4`, `actions/setup-node@v4`
+- Version synced to 2.3.0 across all plugin files and block.json manifests
+
+### Removed
+- Legacy archive template and Customizer integration
+- jQuery UI slider dependency (replaced by native dual-range slider)
+
+### Fixed
+- CI build failure caused by `Object.hasOwn` (Node 16.9+) in `@wordpress/scripts@28` webpack config
+- Accessibility issues across all blocks (WCAG 2.1 AA compliance)
+
 ## [2.0.0] - 2025-02-20
 
 ### Added

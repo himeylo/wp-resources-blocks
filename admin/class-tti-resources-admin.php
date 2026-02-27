@@ -208,6 +208,18 @@ class TTI_Resources_Admin {
 	 * @param int $term_id Term ID.
 	 */
 	public function save_term_icon( $term_id ) {
+		if ( ! current_user_can( 'edit_term', $term_id ) ) {
+			return;
+		}
+
+		// Defense-in-depth nonce check (WP core already verifies before firing this hook).
+		$nonce_valid = wp_verify_nonce( $_POST['_wpnonce'] ?? '', 'update-tag_' . $term_id )
+		            || wp_verify_nonce( $_POST['_wpnonce_add-tag'] ?? '', 'add-tag' );
+
+		if ( ! $nonce_valid ) {
+			return;
+		}
+
 		if ( ! isset( $_POST['tti_topic_icon'] ) ) {
 			return;
 		}
@@ -262,30 +274,11 @@ class TTI_Resources_Admin {
 	}
 
 	/**
-	 * Check if Kadence theme is active
-	 *
-	 * @since 2.0.0
-	 * @return bool
-	 */
-	private function is_kadence_active() {
-		$theme = wp_get_theme();
-		return ( 'kadence' === $theme->get_template() );
-	}
-
-	/**
-	 * Add settings page to admin menu
-	 *
-	 * When Kadence is active, settings are in the Customizer.
-	 * Otherwise, add settings under Resources menu.
+	 * Add settings page to admin menu.
 	 *
 	 * @since 2.0.0
 	 */
 	public function add_settings_page() {
-		// Skip if Kadence is active (settings are in Customizer)
-		if ( $this->is_kadence_active() ) {
-			return;
-		}
-
 		// Add settings under Resources menu
 		add_submenu_page(
 			'edit.php?post_type=resource',
@@ -317,40 +310,18 @@ class TTI_Resources_Admin {
 		);
 
 		add_settings_field(
-			'show_featured',
-			__( 'Show Featured Section', 'tti-resources' ),
+			'disable_archive',
+			__( 'Disable Archive Page', 'tti-resources' ),
 			array( $this, 'render_checkbox_field' ),
 			'tti-resources-settings',
 			'tti_resources_display_section',
 			array(
-				'id'          => 'show_featured',
-				'description' => __( 'Display featured resources at the top of the archive. To feature a resource, assign it the "Featured" tag.', 'tti-resources' ),
+				'id'          => 'disable_archive',
+				'description' => __( 'Disable the default archive at /resources/ so a block page can be used instead. Individual resources remain at /resources/slug/.', 'tti-resources' ),
+				'default'     => true,
 			)
 		);
 
-		add_settings_field(
-			'show_sidebar',
-			__( 'Show Sidebar', 'tti-resources' ),
-			array( $this, 'render_checkbox_field' ),
-			'tti-resources-settings',
-			'tti_resources_display_section',
-			array(
-				'id'          => 'show_sidebar',
-				'description' => __( 'Display the filtering sidebar', 'tti-resources' ),
-			)
-		);
-
-		add_settings_field(
-			'show_year_filter',
-			__( 'Show Year Filter', 'tti-resources' ),
-			array( $this, 'render_checkbox_field' ),
-			'tti-resources-settings',
-			'tti_resources_display_section',
-			array(
-				'id'          => 'show_year_filter',
-				'description' => __( 'Display the publication year range slider in the sidebar', 'tti-resources' ),
-			)
-		);
 	}
 
 	/**
@@ -363,10 +334,17 @@ class TTI_Resources_Admin {
 	public function sanitize_settings( $input ) {
 		$sanitized = array();
 
-		$checkboxes = array( 'show_featured', 'show_sidebar', 'show_year_filter' );
+		$checkboxes = array( 'disable_archive' );
 
 		foreach ( $checkboxes as $key ) {
 			$sanitized[ $key ] = isset( $input[ $key ] ) && $input[ $key ] ? true : false;
+		}
+
+		// Archive toggle changes the CPT has_archive arg — flush rewrite rules on next load.
+		$old = get_option( 'tti_resources_settings', array() );
+		$old_archive = isset( $old['disable_archive'] ) ? $old['disable_archive'] : null;
+		if ( $old_archive !== $sanitized['disable_archive'] ) {
+			delete_option( 'rewrite_rules' );
 		}
 
 		return $sanitized;
@@ -378,7 +356,7 @@ class TTI_Resources_Admin {
 	 * @since 2.0.0
 	 */
 	public function render_display_section() {
-		echo '<p>' . esc_html__( 'Configure which elements are displayed on the Resources archive page.', 'tti-resources' ) . '</p>';
+		echo '<p>' . esc_html__( 'Configure the Resources post type behavior.', 'tti-resources' ) . '</p>';
 	}
 
 	/**
@@ -390,7 +368,8 @@ class TTI_Resources_Admin {
 	public function render_checkbox_field( $args ) {
 		$options = get_option( 'tti_resources_settings', array() );
 		$id      = $args['id'];
-		$checked = isset( $options[ $id ] ) ? $options[ $id ] : true; // Default to true
+		$default = isset( $args['default'] ) ? $args['default'] : true;
+		$checked = isset( $options[ $id ] ) ? $options[ $id ] : $default;
 		?>
 		<label for="tti_resources_<?php echo esc_attr( $id ); ?>">
 			<input
