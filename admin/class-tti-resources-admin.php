@@ -208,6 +208,18 @@ class TTI_Resources_Admin {
 	 * @param int $term_id Term ID.
 	 */
 	public function save_term_icon( $term_id ) {
+		if ( ! current_user_can( 'edit_term', $term_id ) ) {
+			return;
+		}
+
+		// Defense-in-depth nonce check (WP core already verifies before firing this hook).
+		$nonce_valid = wp_verify_nonce( $_POST['_wpnonce'] ?? '', 'update-tag_' . $term_id )
+		            || wp_verify_nonce( $_POST['_wpnonce_add-tag'] ?? '', 'add-tag' );
+
+		if ( ! $nonce_valid ) {
+			return;
+		}
+
 		if ( ! isset( $_POST['tti_topic_icon'] ) ) {
 			return;
 		}
