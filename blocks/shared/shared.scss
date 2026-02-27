@@ -1,0 +1,82 @@
+// Shared variables and mixins for TTI Resources blocks.
+// Uses Kadence CSS custom properties with hardcoded fallbacks.
+
+// Kadence-aware palette with fallbacks
+$color-primary: var(--global-palette1, #003c71);
+$color-secondary: var(--global-palette2, #deac38);
+$color-text: var(--global-palette3, #1a1a1a);
+$color-text-light: var(--global-palette4, #545351);
+$color-bg: var(--global-palette7, #f7f7f7);
+$color-bg-alt: var(--global-palette8, #e6e7e8);
+$color-border: var(--global-palette6, #d1d3d4);
+$color-highlight: var(--global-palette2, #deac38);
+$color-white: #fff;
+
+// Spacing
+$gap-sm: 10px;
+$gap-md: 20px;
+$gap-lg: 25px;
+
+// Transitions
+$transition-fast: 160ms ease;
+
+// Accent
+$accent-border: 4px;
+
+// Breakpoints
+$bp-sm: 600px;
+$bp-md: 768px;
+$bp-lg: 960px;
+$bp-xl: 1200px;
+
+@mixin breakpoint($width) {
+	@media (min-width: $width) {
+		@content;
+	}
+}
+
+// Visually hidden / screen reader only
+@mixin sr-only {
+	border: 0;
+	clip: rect(0 0 0 0);
+	height: 1px;
+	width: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+}
+
+// Focus-visible ring
+@mixin focus-ring {
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}
+
+// Utility class for sr-only (used in render.php templates)
+.sr-only { @include sr-only; }
+
+// Pill button mixin (for controls like "Collapse all", "Reset filters")
+// Uses Kadence outline button variables to match theme styling.
+@mixin pill-button {
+	background: transparent;
+	color: var(--global-palette-btn-bg, #{$color-primary});
+	border: 1px solid var(--global-palette-btn-bg, #{$color-primary});
+	border-radius: 4px;
+	padding: 8px 20px;
+	font: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	transition: background $transition-fast, color $transition-fast;
+
+	@include focus-ring;
+
+	&:hover {
+		background: var(--global-palette-btn-bg-hover, #{$color-primary});
+		color: var(--global-palette-btn-hover, #{$color-white});
+	}
+}

@@ -78,6 +78,7 @@ class TTI_Resources {
 		$this->set_locale();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
+		$this->define_block_hooks();
 
 	}
 
@@ -131,6 +132,11 @@ class TTI_Resources {
 		 * Template functions used by both Kadence hook and fallback template.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/template-functions.php';
+
+		/**
+		 * The class responsible for registering Gutenberg blocks.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-tti-resources-blocks.php';
 
 		$this->loader = new TTI_Resources_Loader();
 
@@ -224,6 +230,21 @@ class TTI_Resources {
 
 		// Add body class for resources archive (must be registered early, before body tag is output)
 		$this->loader->add_filter( 'body_class', $plugin_public, 'add_resources_body_class' );
+
+	}
+
+	/**
+	 * Register all of the hooks related to Gutenberg blocks.
+	 *
+	 * @since    2.1.0
+	 * @access   private
+	 */
+	private function define_block_hooks() {
+
+		$plugin_blocks = new TTI_Resources_Blocks();
+
+		$this->loader->add_action( 'init', $plugin_blocks, 'register_blocks' );
+		$this->loader->add_filter( 'block_categories_all', $plugin_blocks, 'register_block_category' );
 
 	}
 
