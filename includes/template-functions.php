@@ -84,7 +84,7 @@ function tti_resources_get_year_range() {
 	}
 
 	$year_keys = array_keys( $years );
-	if ( count( $year_keys ) < 2 ) {
+	if ( empty( $year_keys ) ) {
 		$result = false;
 		return $result;
 	}

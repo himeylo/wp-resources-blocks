@@ -200,9 +200,16 @@
 	}
 
 	.tti-year-define,
-	.tti-year-reset {
+	.tti-year-reset,
+	.tti-single-year-toggle {
 		@include pill-button;
 		margin-top: $gap-sm;
+	}
+
+	.tti-single-year-toggle.selected {
+		background: $color-secondary;
+		color: #fff;
+		border-color: $color-secondary;
 	}
 
 	.tti-year-reset {

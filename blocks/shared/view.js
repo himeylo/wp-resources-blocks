@@ -499,6 +499,32 @@
 			'.tti-year-slider-inputs'
 		);
 
+		// Single-year mode: toggle button instead of slider
+		const singleYearBtn = sliderWrap.querySelector( '.tti-single-year-toggle' );
+		if ( singleYearBtn ) {
+			const singleYear = parseInt( singleYearBtn.dataset.year, 10 );
+
+			singleYearBtn.addEventListener( 'click', () => {
+				const isActive = singleYearBtn.getAttribute( 'aria-pressed' ) === 'true';
+				if ( isActive ) {
+					singleYearBtn.setAttribute( 'aria-pressed', 'false' );
+					singleYearBtn.classList.remove( 'selected' );
+					state.yearRange = [ null, null ];
+					state.showUndated = true;
+				} else {
+					singleYearBtn.setAttribute( 'aria-pressed', 'true' );
+					singleYearBtn.classList.add( 'selected' );
+					state.yearRange = [ singleYear, singleYear ];
+					state.showUndated = false;
+				}
+				if ( display ) {
+					display.textContent = isActive ? 'All years' : String( singleYear );
+				}
+				bus.emit( 'filtersChanged' );
+			} );
+			return;
+		}
+
 		if ( ! minInput || ! maxInput ) return;
 
 		const globalMin = parseInt( minInput.min, 10 );
@@ -522,13 +548,16 @@
 			track.style.right = right + '%';
 		}
 
+		let sliderActive = false;
+
 		function updateDisplay() {
 			const minVal = parseInt( minInput.value, 10 );
 			const maxVal = parseInt( maxInput.value, 10 );
 
 			if ( minVal === globalMin && maxVal === globalMax ) {
 				if ( display ) display.textContent = 'All years';
-				state.yearRange = [ null, null ];
+				// Keep range set when slider is active so undated check still runs
+				state.yearRange = sliderActive ? [ globalMin, globalMax ] : [ null, null ];
 			} else {
 				if ( display )
 					display.textContent = minVal + ' \u2013 ' + maxVal;
@@ -559,6 +588,7 @@
 
 		if ( defineBtn ) {
 			defineBtn.addEventListener( 'click', () => {
+				sliderActive = true;
 				if ( sliderContainer )
 					sliderContainer.style.display = '';
 				if ( resetBtn ) resetBtn.style.display = '';
@@ -577,6 +607,7 @@
 
 		if ( resetBtn ) {
 			resetBtn.addEventListener( 'click', () => {
+				sliderActive = false;
 				resetYearSliderInternal(
 					minInput,
 					maxInput,
@@ -629,6 +660,21 @@
 	function resetYearSlider( filterBlock ) {
 		const sliderWrap = filterBlock.querySelector( '.tti-year-slider' );
 		if ( ! sliderWrap ) return;
+
+		// Handle single-year toggle reset
+		const singleYearBtn = sliderWrap.querySelector( '.tti-single-year-toggle' );
+		if ( singleYearBtn ) {
+			singleYearBtn.setAttribute( 'aria-pressed', 'false' );
+			singleYearBtn.classList.remove( 'selected' );
+			const display = sliderWrap.querySelector( '.tti-year-display' );
+			if ( display ) display.textContent = 'All years';
+			const undatedToggle = sliderWrap.querySelector( '.tti-undated-toggle' );
+			const undatedCheckbox = sliderWrap.querySelector( '.tti-undated-checkbox' );
+			if ( undatedToggle ) undatedToggle.style.display = 'none';
+			if ( undatedCheckbox ) undatedCheckbox.checked = true;
+			state.showUndated = true;
+			return;
+		}
 
 		const minInput = sliderWrap.querySelector( '.tti-year-min' );
 		const maxInput = sliderWrap.querySelector( '.tti-year-max' );

@@ -68,11 +68,13 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 	if ( $year_range ) :
 		$min_year = $year_range['min'];
 		$max_year = $year_range['max'];
+		$single_year = ( $min_year === $max_year );
 		?>
 		<div class="tti-year-slider">
 			<h2><?php echo esc_html( $year_heading ); ?></h2>
 			<span class="tti-year-display" aria-live="polite" aria-atomic="true"><?php esc_html_e( 'All years', 'tti-resources' ); ?></span>
 
+			<?php if ( ! $single_year ) : ?>
 			<div class="tti-year-slider-inputs">
 				<div class="tti-year-track-bg"></div>
 				<div class="tti-year-track" style="left: 0%; right: 0%;"></div>
@@ -96,10 +98,17 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 
 			<button type="button" class="tti-year-define"><?php esc_html_e( 'Select year(s)', 'tti-resources' ); ?></button>
 			<button type="button" class="tti-year-reset" style="display:none;"><?php esc_html_e( 'Reset dates', 'tti-resources' ); ?></button>
+			<?php else : ?>
+			<button type="button" class="tti-single-year-toggle" data-year="<?php echo esc_attr( $min_year ); ?>" aria-pressed="false">
+				<?php /* translators: %s: year */ printf( esc_html__( 'Show only resources from %s', 'tti-resources' ), esc_html( $min_year ) ); ?>
+			</button>
+			<?php endif; ?>
+			<?php if ( ! $single_year ) : ?>
 			<label class="tti-undated-toggle" style="display:none;">
 				<input type="checkbox" class="tti-undated-checkbox" checked>
 				<?php esc_html_e( 'Show resources without a date', 'tti-resources' ); ?>
 			</label>
+			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 
