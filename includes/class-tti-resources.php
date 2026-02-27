@@ -117,11 +117,6 @@ class TTI_Resources {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-tti-resources-admin.php';
 
 		/**
-		 * The class responsible for Kadence Customizer integration.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-tti-resources-customizer.php';
-
-		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
@@ -205,11 +200,7 @@ class TTI_Resources {
 			$this->loader->add_action( 'edited_' . $taxonomy, $plugin_admin, 'save_term_icon' );
 		}
 
-		// Settings - Kadence Customizer or fallback to Resources submenu
-		$plugin_customizer = new TTI_Resources_Customizer();
-		$this->loader->add_action( 'customize_register', $plugin_customizer, 'register' );
-
-		// Fallback settings page (under Resources menu when Kadence not active)
+		// Settings page (under Resources menu)
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_settings_page' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
 
@@ -231,18 +222,8 @@ class TTI_Resources {
 
 		$plugin_public = new TTI_Resources_Public( $this->get_plugin_name(), $this->get_version() );
 
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
-
-		// Kadence theme: Hook into kadence_archive to provide custom content
-		// Priority 5 runs before Kadence's default handler at priority 10
-		$this->loader->add_action( 'kadence_archive', $plugin_public, 'render_kadence_archive', 5 );
-
 		// Add body class for resources archive (must be registered early, before body tag is output)
 		$this->loader->add_filter( 'body_class', $plugin_public, 'add_resources_body_class' );
-
-		// Non-Kadence themes: Override archive template location for custom post type
-		$this->loader->add_filter( 'archive_template', $plugin_public, 'get_custom_post_type_template' );
 
 	}
 
