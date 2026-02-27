@@ -315,7 +315,7 @@
 		} );
 
 		// Attach event listeners to server-rendered control buttons
-		attachControlButtons( list, headers );
+		attachControlButtons( list );
 
 		// Create live region
 		if ( ! document.getElementById( 'tti-resources-live' ) ) {
