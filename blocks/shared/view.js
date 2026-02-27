@@ -680,6 +680,7 @@
 			} );
 			state.topicsSelected = [];
 			state.yearRange = [ null, null ];
+			state.collapsedGroups = {};
 			bus.emit( 'filtersChanged' );
 		} );
 	}
