@@ -19,8 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 $show_topics     = isset( $attributes['showTopicFilters'] ) ? (bool) $attributes['showTopicFilters'] : true;
 $show_year       = isset( $attributes['showYearFilter'] ) ? (bool) $attributes['showYearFilter'] : true;
 $show_select_all = isset( $attributes['showSelectAll'] ) ? (bool) $attributes['showSelectAll'] : true;
-$topic_heading   = isset( $attributes['topicHeading'] ) ? esc_html( $attributes['topicHeading'] ) : __( 'Topics', 'tti-resources' );
-$year_heading    = isset( $attributes['yearHeading'] ) ? esc_html( $attributes['yearHeading'] ) : __( 'Publication Years', 'tti-resources' );
+$topic_heading   = isset( $attributes['topicHeading'] ) ? $attributes['topicHeading'] : __( 'Topics', 'tti-resources' );
+$year_heading    = isset( $attributes['yearHeading'] ) ? $attributes['yearHeading'] : __( 'Publication Years', 'tti-resources' );
 $orientation     = isset( $attributes['orientation'] ) ? esc_attr( $attributes['orientation'] ) : 'vertical';
 $section_gap     = isset( $attributes['sectionGap'] ) ? esc_attr( $attributes['sectionGap'] ) : '1.5em';
 
@@ -81,11 +81,12 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 			}
 		}
 		$year_keys = array_keys( $years );
+		if ( ! empty( $year_keys ) ) :
 		$min_year  = min( $year_keys );
 		$max_year  = max( $year_keys );
 		?>
 		<div class="tti-year-slider">
-			<h2><?php echo $year_heading; ?></h2>
+			<h2><?php echo esc_html( $year_heading ); ?></h2>
 			<span class="tti-year-display" aria-live="polite" aria-atomic="true"><?php esc_html_e( 'All years', 'tti-resources' ); ?></span>
 
 			<div class="tti-year-slider-inputs">
@@ -116,6 +117,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 				<?php esc_html_e( 'Show resources without a date', 'tti-resources' ); ?>
 			</label>
 		</div>
+	<?php endif; // ! empty( $year_keys ) ?>
 	<?php endif; ?>
 
 	<?php
@@ -141,7 +143,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 			?>
 			<div class="tti-topics-section">
 				<div class="tti-topics-header">
-					<h2><?php echo $topic_heading; ?></h2>
+					<h2><?php echo esc_html( $topic_heading ); ?></h2>
 					<?php if ( $show_select_all ) : ?>
 						<button type="button" class="tti-select-all"><?php esc_html_e( 'Select All', 'tti-resources' ); ?></button>
 						<button type="button" class="tti-deselect-all" style="display:none;"><?php esc_html_e( 'Deselect All', 'tti-resources' ); ?></button>
